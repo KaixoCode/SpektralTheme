@@ -1,0 +1,62 @@
+
+// ------------------------------------------------
+
+background: {
+  translate: [-924, -600]
+  layers: {
+    sections: {
+      rect-fill: $section-background-color
+      rects: [
+        [924, 692, 52, 52]
+        [1264, 692, 52, 52]
+        [976, 668, 288, 32]
+        [972, 736, 296, 8]
+        [972, 692, 296, 8]
+      ]
+    }
+    patterns: {
+      rect-fill: $section-pattern-color
+      rects: [
+        [936, 708, 28, 4]
+        [936, 716, 28, 4]
+        [936, 724, 28, 4]
+        [1276, 708, 28, 4]
+        [1276, 716, 28, 4]
+        [1276, 724, 28, 4]
+      ]
+    }
+  }
+}
+foreground: {}
+
+// ------------------------------------------------
+
+modulation-handle: {
+  $icon: images/macro-icons.png
+  $frames: 4
+  extends: components/button/mod-source.json
+}
+
+// ------------------------------------------------
+
+edit-name: components/text-area.json
+
+// ------------------------------------------------
+
+$macro-roller: {
+  extends: components/param/big-roller-top.json
+  layers: {
+    text: {
+      text: ""
+    }
+  }
+}
+
+parameters: {
+  macro1: $macro-roller
+  macro2: $macro-roller
+  macro3: $macro-roller
+  macro4: $macro-roller
+}
+
+// ------------------------------------------------

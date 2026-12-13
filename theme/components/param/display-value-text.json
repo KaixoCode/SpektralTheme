@@ -1,0 +1,25 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  name: {
+    extends: components/text-base.json
+    text: $short-name
+    text-position: [0, 10]
+    text-align: top-center
+  }
+  
+  value: {
+    extends: components/text-base.json
+    text-color: $dark-text-color
+    text: $value
+    text-position: [0, 25]
+    text-align: top-center
+  }
+}
+
+// ------------------------------------------------

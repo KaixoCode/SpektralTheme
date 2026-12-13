@@ -1,0 +1,18 @@
+
+// ------------------------------------------------
+
+background: {
+  background-color: $display-color
+  rect: {
+    dimensions: [0, 492, 512, 20]
+    fill: $display-dark-color
+  }
+}
+
+extends: components/list/list.json
+
+// ------------------------------------------------
+
+frame-display: sections/body/main-section/edit-table-tab/frame-display.json
+
+// ------------------------------------------------

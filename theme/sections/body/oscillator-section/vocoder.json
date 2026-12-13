@@ -1,0 +1,97 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-fill: $display-color
+  rects: [
+    [16, 372, 200, 112]
+    [224, 260, 64, 224]
+  ]
+}
+
+foreground: {
+  rect-fill: $display-pattern-color
+  rects: [
+    [40, 460, 4, 16]
+    [48, 460, 4, 16]
+    [56, 460, 4, 16]
+    [246, 268, 4, 16]
+    [254, 268, 4, 16]
+    [262, 268, 4, 16]
+  ]
+}
+
+// ------------------------------------------------
+
+vocoder-tab: {
+  background: {
+    rect-fill: $display-color
+    rect-dimensions: [16, 352, 200, 132]
+  }
+  foreground: {
+    rect-fill: $display-pattern-color
+    rects: [
+      [40, 360, 4, 16]
+      [48, 360, 4, 16]
+      [56, 360, 4, 16]
+    ]
+  }
+}
+
+// ------------------------------------------------
+
+tabs: {
+  $tab-content: ["Waveform", "Noise", "Vocoder"]
+  extends: components/button/small-tab.json
+}
+
+// ------------------------------------------------
+
+noise-eq: components/eq-display.json
+waveform-eq: components/eq-display.json
+
+// ------------------------------------------------
+
+vocoder-display: {
+  stroke-weight: 0
+
+  fill: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      disabled: $disabled
+      a: {
+        value: 128
+        disabled: 16
+      }
+    }, {
+      value: $main-color
+      disabled: $disabled
+      a: {
+        value: 64
+        disabled: 12
+      }
+    }]
+  }
+}
+
+// ------------------------------------------------
+
+parameters: {
+  extends: sections/body/oscillator-section/waveform-parameters.json
+
+  frequency-link-on-trigger: {
+    $toggle-name: Trigger
+    extends: components/param/toggle/display.json
+  }
+
+  resonance: components/param/display-value.json
+  keytrack: components/param/display-value.json
+  resonance-link: components/param/display-value.json
+  frequency-link: components/param/display-value-bi.json
+  offset: components/param/display-value.json
+  shift: components/param/display-value-bi.json
+}
+
+// ------------------------------------------------

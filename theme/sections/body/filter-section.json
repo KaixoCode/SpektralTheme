@@ -1,0 +1,60 @@
+
+// ------------------------------------------------
+
+background: {
+  translate: [-604, -500]
+  layers: {
+    sections: {
+      rect-fill: $section-background-color
+      rects: [
+        [604, 500, 52, 60]
+        [604, 556, 296, 32]
+        [604, 620, 296, 124]
+      ]
+    }
+    patterns: {
+      rect-fill: $section-pattern-color
+      rects: [
+        [616, 516, 28, 4]
+        [616, 524, 28, 4]
+        [616, 532, 28, 4]
+      ]
+    }
+    dark-displays: {
+      rect-fill: $display-dark-color
+      rects: [
+        [612, 628, 280, 108] 
+      ]
+    }
+  }
+}
+foreground: {}
+
+// ------------------------------------------------
+
+tab-button: {
+  $icon: images/filter-tab-icon.png
+  extends: components/button/tab.json
+}
+
+// ------------------------------------------------
+
+graph: components/filter-graph.json
+spectrum: components/spectrum.json
+
+// ------------------------------------------------
+
+parameters: {
+  enable: components/button/power.json
+  morph: components/param/filter-morph.json
+  frequency: components/param/filter-frequency.json
+  drive: components/param/roller-top.json
+  resonance: components/param/roller-top.json
+  type: components/param/toggle/four.json
+  steep: {
+    $icon: images/filter-steep-overlay.png
+    extends: components/param/toggle/small-bottom.json
+  }
+}
+
+// ------------------------------------------------

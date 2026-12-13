@@ -1,0 +1,20 @@
+
+// ------------------------------------------------
+
+background: {
+  background-color: $display-color
+  rect-fill: $display-dark-color
+  rects: [
+    [8, 8, 240, 184]
+    [8, 248, 496, 256]
+  ]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+preset-table: sections/body/main-section/presets-tab/preset-table.json
+preset-bank: sections/body/main-section/presets-tab/preset-bank.json
+save-preset: sections/body/main-section/presets-tab/save-preset.json
+
+// ------------------------------------------------

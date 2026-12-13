@@ -1,0 +1,43 @@
+
+// ------------------------------------------------
+
+layers: {
+
+  connect: {
+    translate: ["$sign-width + 4", 16]
+    rects: [{
+      rect-dimensions: [0, 0, 8, 20]
+      rect-fill: $tab-button-connect-outer-color
+    }, {
+      rect-dimensions: [0, 4, 8, 12]
+      rect-fill: $tab-button-connect-inner-color
+    }]
+  }
+
+  handle: {
+    translate: {
+      transition: $transition
+      value: [0, 0]
+      hovering: [4, 0]
+      selected: [4, 0]
+    }
+
+    layers: {
+      sign: {
+        translate: [4, 4]
+        extends: components/button/light-sign.json
+      }
+
+      icon: {
+        image-color: {
+          transition: $transition
+          value: $tab-button-dark-text-color
+          selected: $tab-button-text-color
+        }
+        image: $icon
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

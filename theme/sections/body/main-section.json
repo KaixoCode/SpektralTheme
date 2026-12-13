@@ -1,0 +1,77 @@
+
+// ------------------------------------------------
+
+background: {
+  layers: {
+    main: {
+      rect-fill: $main-section-color
+      rects: [
+        [60, 60, 540, 540]
+        [4, 472, 60, 116]
+      ]
+    }
+    sections: {
+      rect-fill: $section-background-color
+      rects: [
+        [4, 4, 52, 52]
+        [64, 64, 520, 520]
+        [260, 8, 340, 44]
+      ]
+    }
+    patterns: {
+      rect-fill: $section-pattern-color
+      rects: [
+        [16, 20, 28, 4]
+        [16, 28, 28, 4]
+        [16, 36, 28, 4]
+      ]
+    }
+    displays: {
+      rect-fill: $display-color
+      rects: [
+        [264, 12, 332, 36] // Title
+        [8, 476, 52, 108] // Table record settings
+      ]
+    }
+  }
+}
+foreground: {
+  images: [{
+    image: images/logo-banner.png
+    image-color: $tab-button-text-color
+    image-position: [320, 20]
+  }, {
+    image: images/logo-icon.png
+    image-color: $dark-text-color
+    image-position: [272, 20]
+  }, {
+    image: images/logo-icon.png
+    image-color: $dark-text-color
+    image-position: [568, 20]
+  }]
+}
+
+// ------------------------------------------------
+
+tab-button: components/button/main.json
+
+// ------------------------------------------------
+
+spectral-table: sections/body/main-section/spectral-table.json
+alterant-tab: sections/body/main-section/alterant-tab.json
+routing-tab: sections/body/main-section/routing-tab.json
+matrix-tab: sections/body/main-section/matrix-tab.json
+presets-tab: sections/body/main-section/presets-tab.json
+settings-tab: sections/body/main-section/settings-tab.json
+edit-table-tab: sections/body/main-section/edit-table-tab.json
+
+// ------------------------------------------------
+
+spectral-display: sections/body/main-section/spectral-display.json
+spectral-position: sections/body/main-section/spectral-position.json
+spectral-indicator: {
+  background: $main-color-dark
+  fill: $main-color
+}
+
+// ------------------------------------------------

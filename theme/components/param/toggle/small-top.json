@@ -1,0 +1,94 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  rails: {
+    rect-dimensions: [16, 48, 28, 8]
+    rect-fill: $background-color
+  }
+
+  display: {
+    rect-dimensions: [8, 8, 44, 24]
+    rect-fill: $tab-button-background-color
+    rect-stroke: $parameter-value-edge-color
+    rect-stroke-weight: 4
+  }
+
+  light-border: {
+    rect-dimensions: [8, 20, 16, 12]
+    rect-fill: $parameter-value-edge-color
+  }
+
+  light: {
+    extends: components/toggle-light/green.json
+    rect-position: [8, 24]
+  }
+
+  handle-1: {
+    translate: {
+      x: {
+        transition: $transition
+        value: 4
+        hovering: 8
+        selected: 24
+        hovering-selected: 20
+      }
+    }
+    rect-dimensions: [4, 44, 24, 16]
+    rect-fill: $wheel-light-color
+  }
+
+  handle-2: {
+    translate: {
+      x: {
+        transition: $transition
+        value: 4
+        hovering: 8
+        selected: 24
+        hovering-selected: 20
+      }
+    }
+    rect-dimensions: [4, 40, 4, 24]
+    rect-fill: $wheel-border-color
+  }
+
+  handle-3: {
+    translate: {
+      x: {
+        transition: $transition
+        value: 4
+        hovering: 8
+        selected: 24
+        hovering-selected: 20
+      }
+    }
+    rect-dimensions: [24, 40, 4, 24]
+    rect-fill: $wheel-border-color
+  }
+
+  handle-4: {
+    translate: {
+      x: {
+        transition: $transition
+        value: 4
+        hovering: 8
+        selected: 24
+        hovering-selected: 20
+      }
+    }
+    rect-dimensions: [12, 44, 8, 16]
+    rect-fill: $wheel-border-color
+  }
+
+  overlay-content: {
+    image-color: $tab-button-text-color
+    image: $icon
+    image-position: [28, 16]
+  }
+}
+
+// ------------------------------------------------

@@ -1,0 +1,64 @@
+
+// ------------------------------------------------
+
+extends: components/param/toggle/small-top.json
+
+// ------------------------------------------------
+
+layers: {
+  rails: {
+    rect-dimensions: [16, 12, 28, 8]
+  }
+
+  connect-1: {
+    rect-dimensions: [32, 28, 4, 8]
+  }
+  
+  connect-2: {
+    rect-dimensions: [40, 28, 4, 8]
+  }
+
+  display: {
+    rect-dimensions: [8, 36, 44, 24]
+  }
+
+  light-border: {
+    rect-dimensions: [8, 48, 16, 12]
+  }
+
+  light: {
+    rect-position: [8, 52]
+  }
+
+  handle-1: {
+    translate: {
+      y: -36
+    }
+  }
+
+  handle-2: {
+    translate: {
+      y: -36
+    }
+  }
+
+  handle-3: {
+    translate: {
+      y: -36
+    }
+  }
+
+  handle-4: {
+    translate: {
+      y: -36
+    }
+  }
+
+  overlay-content: {
+    image-color: $tab-button-text-color
+    image: $icon
+    image-position: [28, 44]
+  }
+}
+
+// ------------------------------------------------

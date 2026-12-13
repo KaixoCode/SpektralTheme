@@ -1,0 +1,87 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rects: [{
+      stroke: $main-section-color
+      stroke-weight: 4
+      fill: $display-color
+      dimensions: [0, 24, 52, 28]
+    }]
+  }
+  
+  name: {
+    extends: components/text-base.json
+    text-align: center
+    text-position: [2, 0]
+    text: ["CHRS", "FLNG", "DELY", "RVRB", "SHPR", "FLTR", "CMPR"]
+  }
+
+  indicator: {
+    layers: {
+      background: {
+        rects: [{
+          fill: $parameter-value-edge-color
+          dimensions: [4, 56, 40, 16]
+        }]
+      }
+
+      green-background: {
+        rect-fill: {
+          transition: $transition
+          value: $toggle-color-dark
+          disabled: $disabled-dark
+        }
+        rects: [
+          [8, 60, 8, 8]
+          [20, 60, 8, 8]
+          [32, 60, 8, 8]
+        ]
+      }
+
+      green: {
+        rect-fill: {
+          transition: $transition
+        }
+        rects: [{
+          dimensions: [8, 60, 8, 8]
+          fill: {
+            value: $toggle-color
+            a: 255 * ((trunc($value * 6) + 1) % 8 >= 4)
+            disabled: {
+              value: $disabled
+              a: 255 * ((trunc($value * 6) + 1) % 8 >= 4)
+            }
+          }
+        }, {
+          dimensions: [20, 60, 8, 8]
+          fill: {
+            value: $toggle-color
+            a: 255 * ((trunc($value * 6) + 1) % 4 >= 2)
+            disabled: {
+              value: $disabled
+              a: 255 * ((trunc($value * 6) + 1) % 4 >= 2)
+            }
+          }
+        }, {
+          dimensions: [32, 60, 8, 8]
+          fill: {
+            value: $toggle-color
+            a: 255 * ((trunc($value * 6) + 1) % 2 >= 1)
+            disabled: {
+              value: $disabled
+              a: 255 * ((trunc($value * 6) + 1) % 2 >= 1)
+            }
+          }
+        }]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

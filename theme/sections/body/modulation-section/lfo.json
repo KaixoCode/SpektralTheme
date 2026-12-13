@@ -1,0 +1,59 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-fill: $display-color
+  rect-dimensions: [16, 80, 328, 64]
+}
+
+foreground: {}
+
+// ------------------------------------------------
+
+tab-button: components/button/lfo-tab.json
+
+// ------------------------------------------------
+
+graph: components/graph.json
+
+// ------------------------------------------------
+
+parameters: {
+  grid-x: components/param/grid-x.json
+  grid-y: components/param/grid-y.json
+  
+  time: components/param/display-value.json
+  tempo: components/param/display-value.json
+  transpose: components/param/lfo-transpose.json
+  smooth: components/param/display-value.json
+  mix: components/param/display-value.json
+  phase: components/param/lfo-phase.json
+
+  sync: {
+    extends: [
+      components/param/param.json
+      components/text-base.json
+    ]
+    text: ["Seconds", "Tempo", "Key Trk"]
+    text-color: $dark-text-color
+    text-align: center
+    text-position: [0, -1]
+  }
+
+  mode: {
+    extends: components/param/display-value-text.json
+    layers: {
+      value: {
+        text-align: center
+        text-position: [0, 14]
+      }
+
+      name: {
+        text-align: center
+        text-position: [0, -2]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

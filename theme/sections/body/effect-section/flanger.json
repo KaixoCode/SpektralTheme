@@ -1,0 +1,33 @@
+
+// ------------------------------------------------
+
+background: {}
+foreground: {}
+
+// ------------------------------------------------
+
+display-color: {
+  value: $main-color
+  disabled: $disabled
+}
+
+stroke-weight: 2
+
+// ------------------------------------------------
+
+parameters: {
+  invert-phase: {
+    image: images/invert-phase.png
+    image-color: {
+      value: $dark-text-color
+      selected: $text-color
+    }
+    image-align: center
+  }
+  rate: components/param/display-value.json
+  depth: components/param/display-value.json
+  feedback: components/param/roller-top.json
+  mix: components/param/roller-top.json
+}
+
+// ------------------------------------------------

@@ -1,0 +1,78 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  center: {
+    translate: [8, 8]
+    rect-height: {
+      transition: $transition
+    }
+    rects: [{
+      dimensions: [0, 24, 56, 32]
+      height: { value: 32, hovering: 28 }
+      fill: $wheel-border-color
+    }, {
+      dimensions: [4, 24, 48, 28]
+      height: { value: 28, hovering: 24 }
+      fill: $wheel-light-color
+    }, {
+      dimensions: [12, 24, 32, 20]
+      height: { value: 20, hovering: 16 }
+      fill: $wheel-border-color
+    }, {
+      dimensions: [16, 24, 24, 16]
+      height: { value: 16, hovering: 12 }
+      fill: $wheel-center-dark-color
+    }, {
+      dimensions: [20, 24, 16, 12]
+      height: { value: 12, hovering: 8 }
+      fill: $wheel-center-light-color
+    }]
+  }
+    
+  wheel: {
+    link: $value
+    translate: [8, 8]
+    frames: 8
+    frames-per-row: 8
+    image-position: [0, 24]
+    image-clip: {
+      transition: $transition
+      value: [0, 24, 56, 56]
+      hovering: [0, 28, 56, 52]
+    }
+    frames-repeat: 10
+    image-color: $wheel-dark-color
+    image: images/big-wheel-dark.png
+  }
+
+  background: {
+    rects: [ {
+      dimensions: [8, 0, 56, 24]
+      fill: $parameter-name-background
+    }]
+  }
+  
+  handle: {
+    rect-fill: $wheel-modulation-handle-color
+    rect-dimensions:  {
+      transition: $transition
+      value: [32, 32, 8, 8]
+      hovering: [32, 32, 8, 4]
+    }
+  }
+  
+  text: {
+    extends: components/text-base.json
+    text: $short-name
+    text-position: [0, -22]
+  }
+
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

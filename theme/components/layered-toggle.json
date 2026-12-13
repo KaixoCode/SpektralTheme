@@ -1,0 +1,51 @@
+layers: {
+  background: {
+    rect-fill: $main-color-dark
+    rects: [
+      [3, 3, 2, 2] 
+      [3, 6, 2, 2] 
+      [3, 9, 2, 2] 
+      [6, 3, 2, 2] 
+      [6, 6, 2, 2] 
+      [6, 9, 2, 2] 
+      [9, 3, 2, 2] 
+      [9, 6, 2, 2] 
+      [9, 9, 2, 2] 
+    ]
+  }
+
+  values: {
+    rects: [
+      { dimensions: [3, 3, 2, 2], rect-fill: { value: "$main-color", a: "$layer0to0 * 255" } }
+      { dimensions: [3, 6, 2, 2], rect-fill: { value: "$main-color", a: "$layer0to1 * 255" } }
+      { dimensions: [3, 9, 2, 2], rect-fill: { value: "$main-color", a: "$layer0to2 * 255" } }
+      { dimensions: [6, 3, 2, 2], rect-fill: { value: "$main-color", a: "$layer1to0 * 255" } }
+      { dimensions: [6, 6, 2, 2], rect-fill: { value: "$main-color", a: "$layer1to1 * 255" } }
+      { dimensions: [6, 9, 2, 2], rect-fill: { value: "$main-color", a: "$layer1to2 * 255" } }
+      { dimensions: [9, 3, 2, 2], rect-fill: { value: "$main-color", a: "$layer2to0 * 255" } }
+      { dimensions: [9, 6, 2, 2], rect-fill: { value: "$main-color", a: "$layer2to1 * 255" } }
+      { dimensions: [9, 9, 2, 2], rect-fill: { value: "$main-color", a: "$layer2to2 * 255" } }
+    ]
+  }
+}
+
+context-menu: {
+  extends: components/tooltip.json
+  combiner: {
+    extends: components/param/spectral-combiner.json
+    rect-fill: $display-color
+  }
+  
+  toggle: {
+    rect-dimensions: [3, 3, 8, 8] 
+    rects: [{
+      rect-fill: $main-color-dark
+    }, {
+      rect-fill: {
+        transition: $transition
+        value: $main-color
+        a: $value * 255
+      }
+    }]
+  }
+}

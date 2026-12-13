@@ -1,0 +1,126 @@
+
+// ------------------------------------------------
+
+extends: components/param/big-roller-top.json
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rects: [{
+      dimensions: [12, 24, 48, 16]
+      stroke: $parameter-name-edge
+      stroke-weight: 4
+      fill: $tab-button-background-color
+    }, {
+      dimensions: [8, 8, 56, 20]
+      fill: $parameter-name-background
+    }, ]
+  }
+
+  led-bg: {
+    rect-dimensions: [16, 28, 40, 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      disabled: $disabled-dark
+    }
+  }
+
+  led: {
+    if: $value < 0.5 && $modulations == 0
+    rect-dimensions: ["$value * 40 + 16", 28, "20 - $value * 40", 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      disabled: $disabled
+    }
+  }
+  
+  led-2: {
+    if: $value >= 0.5 && $modulations == 0
+    rect-dimensions: [36, 28, "$value * 40 - 20", 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      disabled: $disabled
+    }
+  }
+
+  led-pressed: {
+    if: $value < 0.5 && $modulations != 0
+    rect-dimensions: ["$value * 40 + 16", 28, "20 - $value * 40", 8]
+    rect-fill: {
+      value: [0, 0]
+      pressed: $main-color
+      disabled-pressed: $disabled
+    }
+  }
+
+  led-2-pressed: {
+    if: $value >= 0.5 && $modulations != 0
+    rect-dimensions: [36, 28, "$value * 40 - 20", 8]
+    rect-fill: {
+      value: [0, 0]
+      pressed: $main-color
+      disabled-pressed: $disabled
+    }
+  }
+
+  modulation-led-background: {
+    if: $modulations != 0
+    rect-fill: {
+      transition: $transition
+      value: $modulation-color-dark
+      disabled: $disabled-dark
+    }
+    rect-dimensions: {
+      value: [16, 28, 40, 8]
+      pressed: [0, 0, 0, 0]
+    }
+  }
+
+  modulation-led: {
+    if: $modulations != 0 && $modulated-value < 0.5
+    rect-fill:  {
+      transition: $transition
+      value: $modulation-color
+      disabled: $disabled
+    }
+    rect-dimensions: {
+      value: ["$modulated-value * 40 + 16", 28, "20 - $modulated-value * 40", 8]
+      pressed: [0, 0, 0, 0]
+    }
+  }
+  
+  modulation-led-2: {
+    if: $modulations != 0 && $modulated-value >= 0.5
+    rect-fill:  {
+      transition: $transition
+      value: $modulation-color
+      disabled: $disabled
+    }
+    rect-dimensions: {
+      value: [36, 28, "$modulated-value * 40 - 20", 8]
+      pressed: [0, 0, 0, 0]
+    }
+  }
+  
+  modulating-light: {
+    $mod-x: 16
+    $mod-y: 28
+    $mod-width: 40
+    $mod-height: 8
+    extends: components/modulating-overlay.json
+  }
+
+  text: {
+    extends: components/text-base.json
+    text: $short-name
+    text-position: [0, -18]
+  }
+
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

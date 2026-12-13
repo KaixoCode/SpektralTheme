@@ -1,0 +1,71 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-fill: $display-color
+  rects: [
+    [16, 352, 200, 132]
+    [224, 260, 64, 224]
+  ]
+}
+
+foreground: {
+  rect-fill: $display-pattern-color
+  rects: [
+    [246, 268, 4, 16]
+    [254, 268, 4, 16]
+    [262, 268, 4, 16]
+  ]
+}
+
+// ------------------------------------------------
+
+partial-display: {
+  color: {
+    value: $main-color
+    disabled: $disabled
+  }
+  grid-color: $grid-color
+}
+
+// ------------------------------------------------
+
+parameters: {
+  extends: sections/body/oscillator-section/waveform-parameters.json
+  
+  frequency-skew: components/param/display-value-bi.json
+  frequency-stretch: components/param/display-value.json
+  frequency-link: components/param/display-value-bi.json
+
+  frequency-link-on-trigger: {
+    $toggle-name: Trigger
+    extends: components/param/toggle/display.json
+  }
+
+  phase-mode: {
+    layers: {
+      name: {
+        extends: components/text-base.json
+        text: Phse Lnk
+        text-position: [0, -12]
+      }
+      
+      trigger: {
+        translate: [0, 8]
+        $toggle-name: Trigger
+        extends: components/param/toggle/display.json
+      }
+    }
+  }
+
+  phase-dispersion: {
+    extends: components/param/display-value.json
+    layers: {
+      name: {
+        text: Disperse
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

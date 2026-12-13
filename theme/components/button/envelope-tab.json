@@ -1,0 +1,88 @@
+
+// ------------------------------------------------
+
+layers: {
+  connect: {
+    translate: [24, 16]
+    rects: [{
+      rect-dimensions: [0, 0, 28, 56]
+      rect-fill: $tab-button-connect-outer-color
+    }, {
+      rect-dimensions: [4, 0, 20, 56]
+      rect-fill: $tab-button-connect-inner-color
+    }]
+  }
+
+  handle: {
+    translate: {
+      transition: $transition
+      value: [0, 0]
+      hovering: [0, 4]
+      selected: [0, 4]
+    }
+
+    layers: {
+      background: {
+        rect-dimensions: [4, 20, 64, 44]
+        rect-fill: $tab-button-background-color
+        rect-stroke: $tab-button-edge-color
+        rect-stroke-weight: 4
+      }
+
+      light-border: {
+        translate: [4, 64]
+        rect-dimensions: [0, -12, 16, 12]
+        rect-fill: $tab-button-edge-color
+      }
+
+      light: {
+        translate: [4, 64]
+        extends: components/toggle-light/green.json
+        rect-position: [0, -8]
+      }
+
+      icon: {
+        image: images/envelope-icons.png
+        frames: 5
+        frames-per-row: 5
+        image-position: [8, 24, 56, 28]
+        image-color: {
+          transition: $transition
+          value: $tab-button-dark-text-color
+          selected: $tab-button-text-color
+        }
+      }
+
+      top-handle: {
+        rect-fill: $tab-button-top-handle-color
+        rects: [
+          [4, 4, 64, 12]
+        ]
+      }
+
+      level-indicator: {
+        if: !$modulations
+        rects: [{
+          rect-dimensions: [8, 4, 56, 8]
+          rect-fill: $main-color-dark
+        }, {
+          rect-dimensions: [8, 4, "56 * $level", 8]
+          rect-fill: $main-color
+        }]
+      }
+      
+      level-indicator-2: {
+        if: $modulations
+        rects: [{
+          rect-dimensions: [8, 4, 56, 8]
+          rect-fill: $modulation-color-dark
+        }, {
+          rect-dimensions: [8, 4, "56 * $level", 8]
+          rect-fill: $modulation-color
+        }]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

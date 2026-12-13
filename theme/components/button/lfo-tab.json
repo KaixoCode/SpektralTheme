@@ -1,0 +1,102 @@
+
+// ------------------------------------------------
+
+layers: {
+  connect: {
+    translate: [20, 4]
+    rects: [{
+      rect-dimensions: [0, 0, 24, 56]
+      rect-fill: $tab-button-connect-outer-color
+    }, {
+      rect-dimensions: [4, 0, 16, 56]
+      rect-fill: $tab-button-connect-inner-color
+    }]
+  }
+
+  handle: {
+    translate: {
+      transition: $transition
+      value: [0, 4]
+      hovering: [0, 0]
+      selected: [0, 0]
+    }
+
+    layers: {
+      background: {
+        rect-dimensions: [4, 8, 64, 44]
+        rect-fill: $tab-button-background-color
+        rect-stroke: $tab-button-edge-color
+        rect-stroke-weight: 4
+      }
+
+      top-handle: {
+        rect-fill: $tab-button-top-handle-color
+        rects: [
+          [4, 56, 64, 12]
+        ]
+      }
+
+      light-border: {
+        translate: [4, 52]
+        rect-dimensions: [0, -12, 16, 12]
+        rect-fill: $tab-button-edge-color
+      }
+
+      light: {
+        translate: [4, 52]
+        extends: components/toggle-light/green.json
+        rect-position: [0, -8]
+      }
+
+      icon: {
+        image: images/lfo-icons.png
+        frames: 5
+        frames-per-row: 5
+        image-position: [8, 12, 56, 28]
+        image-color: {
+          transition: $transition
+          value: $tab-button-dark-text-color
+          selected: $tab-button-text-color
+        }
+      }
+      
+      level-indicator-bg: {
+        if: !$modulations
+        rect-dimensions: [8, 60, 56, 8]
+        rect-fill: $main-color-dark
+      }
+      
+      level-indicator: {
+        if: $level < 0.5 && !$modulations
+        rect-dimensions: ["$level * 56 + 8", 60, "0.5 * 56 - $level * 56", 8]
+        rect-fill: $main-color
+      }
+
+      level-indicator-2: {
+        if: $level >= 0.5 && !$modulations
+        rect-dimensions: ["0.5 * 56 + 8", 60, "$level * 56 - 0.5 * 56", 8]
+        rect-fill: $main-color
+      }
+      
+      level-indicator-bg-2: {
+        if: $modulations
+        rect-dimensions: [8, 60, 56, 8]
+        rect-fill: $modulation-color-dark
+      }
+      
+      level-indicator-3: {
+        if: $level < 0.5 && $modulations
+        rect-dimensions: ["$level * 56 + 8", 60, "0.5 * 56 - $level * 56", 8]
+        rect-fill: $modulation-color
+      }
+
+      level-indicator-4: {
+        if: $level >= 0.5 && $modulations
+        rect-dimensions: ["0.5 * 56 + 8", 60, "$level * 56 - 0.5 * 56", 8]
+        rect-fill: $modulation-color
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

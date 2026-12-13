@@ -1,0 +1,52 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  name: {
+    extends: components/text-base.json
+    text: $short-identifier
+    text-position: [0, -6]
+  }
+
+  led-background: {
+    rect-dimensions: [0, 22, 64, 8]
+    rect-fill: $main-color-dark
+  }
+
+  led: {
+    rect-dimensions: [0, 22, "$value * 64", 8]
+    rect-fill: $main-color
+  }
+
+  modulation-light-background: {
+    if: $modulations != 0
+    rect-dimensions: {
+      value: [0, 22, 64, 8]
+      pressed: [0, 0, 0, 0]
+    }
+    rect-fill: $modulation-color-dark
+  }
+
+  modulation-light: {
+    if: $modulations != 0
+    rect-dimensions: {
+      value: [0, 22, "$modulated-value * 64", 8]
+      pressed: [0, 0, 0, 0]
+    }
+    rect-fill: $modulation-color
+  }
+
+  modulating-light: {
+    $mod-x: 0
+    $mod-y: 22
+    $mod-width: 64
+    $mod-height: 8
+    extends: components/modulating-overlay.json
+  }
+}
+
+// ------------------------------------------------

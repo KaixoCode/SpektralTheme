@@ -1,0 +1,71 @@
+
+// ------------------------------------------------
+
+background: {
+  rects: [{ // Background
+    dimensions: [0, 360, 512, 152]
+    fill: $display-dark-color
+  }, { // Graph background
+    dimensions: [0, 0, 512, 360]
+    fill: [0]
+  }, { // Parameter background
+    dimensions: [8, 384, 496, 64]
+    fill: $display-color
+  }]
+}
+
+foreground: {}
+
+// ------------------------------------------------
+
+tab-button: sections/body/main-section/alterant-tab/tab-button.json
+
+// ------------------------------------------------
+
+chain-tabs: {
+  $tab-content: [ "Chain 1", "Chain 2", "Chain 3" ]
+  extends: components/button/small-tab.json
+}
+
+param-chain-tabs: {
+  $tab-content: $text
+  extends: components/button/small-tab.json
+}
+
+table-chain-tabs: {
+  $tab-content: [ "Table 1", "Table 2", "Table 3" ]
+  extends: components/button/small-tab.json
+}
+
+chain-type-tabs: {
+  $tab-content: [ "Table", "Chain", "Param" ]
+  extends: components/button/small-tab.json
+}
+
+// ------------------------------------------------
+
+add-button: sections/body/main-section/alterant-tab/add-button.json
+delete-button: sections/body/main-section/alterant-tab/delete-button.json
+
+// ------------------------------------------------
+
+table-input: sections/body/main-section/alterant-tab/table-input.json
+input-toggles: sections/body/main-section/alterant-tab/input-toggles.json
+param-input-toggles: sections/body/main-section/alterant-tab/input-toggles.json
+
+output-toggles: {
+  $pre: ""
+  extends: sections/body/main-section/alterant-tab/output-toggles.json
+}
+
+table-output-toggles: {
+  $pre: "Chn "
+  extends: sections/body/main-section/alterant-tab/output-toggles.json
+}
+
+param-output: sections/body/main-section/alterant-tab/param-output.json
+ordering-view: sections/body/main-section/alterant-tab/ordering-view.json
+graph: sections/body/main-section/alterant-tab/graph.json
+parameter: components/param/alterant-parameter.json
+
+// ------------------------------------------------

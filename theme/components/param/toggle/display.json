@@ -1,0 +1,47 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  name: {
+    extends: components/text-base.json
+    text: $toggle-name
+    text-align: center-left
+    text-position: [16, -1]
+    text-color: {
+      transition: $transition
+      value: $dark-text-color
+      selected: $text-color
+      disabled: $dark-text-color
+    }
+  }
+
+  led-background: {
+    rect-align: center-left
+    rect-dimensions: [4, -2, 8, 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      disabled: $disabled-dark
+    }
+  }
+
+  led: {
+    rect-align: center-left
+    rect-dimensions: [4, -2, 8, 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      a: $value * 255
+      disabled: {
+        value: $disabled
+        a: $value * 255
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

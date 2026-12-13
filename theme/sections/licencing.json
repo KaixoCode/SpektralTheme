@@ -1,0 +1,22 @@
+
+// ------------------------------------------------
+
+background: [25, 200]
+
+// ------------------------------------------------
+
+activate-licence-button: {
+  extends: components/text-base.json
+  text: Activate Product
+  rect-align: center
+  rect-dimensions: [0, 0, 160, 40]
+  rect-stroke: $main-section-color
+  rect-stroke-weight: 4
+  rect-fill: {
+    transition: $transition
+    value: [25, 25, 25]
+    hovering: [40, 40, 40]
+  }
+}
+
+// ------------------------------------------------

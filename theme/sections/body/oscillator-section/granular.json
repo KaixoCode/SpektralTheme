@@ -1,0 +1,70 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-fill: $display-color
+  rects: [
+    [16, 372, 200, 112]
+    [224, 260, 64, 224]
+  ]
+}
+
+foreground: {
+  rect-fill: $display-pattern-color
+  rects: [
+    [40, 380, 4, 16]
+    [48, 380, 4, 16]
+    [56, 380, 4, 16]
+    [176, 380, 4, 16]
+    [184, 380, 4, 16]
+    [192, 380, 4, 16]
+    [246, 268, 4, 16]
+    [254, 268, 4, 16]
+    [262, 268, 4, 16]
+  ]
+}
+
+// ------------------------------------------------
+
+waveform-display: {
+  history-color: {
+    value: $main-color
+    a: 15
+    disabled: {
+      value: $disabled
+      a: 15
+    }
+  }
+
+  color: {
+    value: $main-color
+    disabled: $disabled
+  }
+
+  stroke-weight: 2
+}
+
+// ------------------------------------------------
+
+parameters: {
+  extends: sections/body/oscillator-section/waveform-parameters.json
+  distortion-amount: components/param/display-value.json
+  phase-offset: components/param/display-value-bi.json
+  phase-distortion: {
+    extends: components/param/display-value-text.json
+    layers: {
+      name: {
+        text: Distort
+        text-position: [0, -2]
+        text-align: center
+      }
+
+      value: {
+        text-position: [0, 13]
+        text-align: center
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

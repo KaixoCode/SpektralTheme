@@ -1,0 +1,98 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+rect-dimensions: [4, 4, 12, 12]
+rect-stroke-weight: 2
+rect-stroke: {
+    transition: $transition
+    value: $main-color-dark
+    disabled: $disabled-dark
+  }
+
+// ------------------------------------------------
+
+layers: {
+  value: {
+    translate: [2, 2]
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      disabled: $disabled
+    }
+    rects: [
+      ["8 - clamp($value * 8, 0, 1) * 5", 12, "clamp($value * 8, 0, 1) * 5", 2]
+      [2, "14 - clamp($value * 8 - 1, 0, 2) * 6", 2, "clamp($value * 8 - 1, 0, 2) * 6"]
+      [2, 2, "clamp($value * 8 - 3, 0, 2) * 6", 2]
+      [12, 2, 2, "clamp($value * 8 - 5, 0, 2) * 6"]
+      ["13 - clamp($value * 8 - 7, 0, 1) * 5", 12, "clamp($value * 8 - 7, 0, 1) * 5", 2]
+    ]
+  }
+
+  modulated-background: {
+    if: $modulations != 0
+    rect-dimensions: [4, 4, 12, 12]
+    rect-stroke-weight: 2
+    rect-stroke: {
+      transition: $transition
+      value: $modulation-color-dark
+      disabled: $disabled-dark
+      a: {
+        value: 255
+        pressed: 0
+      }
+    }
+  }
+
+  modulated-value: {
+    if: $modulations != 0
+    translate: [2, 2]
+    rect-fill: {
+      transition: $transition
+      value: $modulation-color
+      disabled: $disabled
+      a: {
+        value: 255
+        pressed: 0
+      }
+    }
+    rects: [
+      ["8 - clamp($modulated-value * 8, 0, 1) * 5", 12, "clamp($modulated-value * 8, 0, 1) * 5", 2]
+      [2, "14 - clamp($modulated-value * 8 - 1, 0, 2) * 6", 2, "clamp($modulated-value * 8 - 1, 0, 2) * 6"]
+      [2, 2, "clamp($modulated-value * 8 - 3, 0, 2) * 6", 2]
+      [12, 2, 2, "clamp($modulated-value * 8 - 5, 0, 2) * 6"]
+      ["13 - clamp($modulated-value * 8 - 7, 0, 1) * 5", 12, "clamp($modulated-value * 8 - 7, 0, 1) * 5", 2]
+    ]
+  }
+
+  modulating-light: {
+    if: $modulating != 0
+    translate: [2, 2]
+    rect-fill: {
+      transition: $transition
+      value: $modulation-color
+      disabled: $disabled
+    }
+    rects: [
+      [
+        "0 - (floor(clamp($modulating-begin, 0, 1) * 4 + 7.5) % 2 == 0) * 2 + 7 - 5 * clamp($modulating-begin * 8, 0, 1) + 10 * clamp($modulating-begin * 4 - 1.5, 0, 1) - 5 * clamp($modulating-begin * 8 - 7, 0, 1)"
+        "0 - (floor(clamp($modulating-begin, 0, 1) * 4 + 7.5) % 2 == 1) * 2 + 12 - 10 * clamp($modulating-begin * 4 - 0.5, 0, 1) + 10 * clamp($modulating-begin * 4 - 2.5, 0, 1)"
+        "(floor(clamp($modulating-begin, 0, 1) * 4 + 7.5) % 2 == 0) * 4 + 2"
+        "(floor(clamp($modulating-begin, 0, 1) * 4 + 7.5) % 2 == 1) * 4 + 2"
+      ]
+      [
+        "0 - (floor(clamp($modulating-end, 0, 1) * 4 + 7.5) % 2 == 0) * 2 + 7 - 5 * clamp($modulating-end * 8, 0, 1) + 10 * clamp($modulating-end * 4 - 1.5, 0, 1) - 5 * clamp($modulating-end * 8 - 7, 0, 1)"
+        "0 - (floor(clamp($modulating-end, 0, 1) * 4 + 7.5) % 2 == 1) * 2 + 12 - 10 * clamp($modulating-end * 4 - 0.5, 0, 1) + 10 * clamp($modulating-end * 4 - 2.5, 0, 1)"
+        "(floor(clamp($modulating-end, 0, 1) * 4 + 7.5) % 2 == 0) * 4 + 2"
+        "(floor(clamp($modulating-end, 0, 1) * 4 + 7.5) % 2 == 1) * 4 + 2"
+      ]
+    ]
+  }
+
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

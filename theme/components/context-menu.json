@@ -1,0 +1,53 @@
+
+// ------------------------------------------------
+
+extends: components/tooltip.json
+
+// ------------------------------------------------
+
+button: components/context-menu/button.json
+small-button: components/context-menu/small-button.json
+radio-button: components/context-menu/radio-button.json
+knob: components/context-menu/knob.json
+divider: components/context-menu/divider.json
+vertical-divider: components/context-menu/vertical-divider.json
+title: components/context-menu/title.json
+
+// ------------------------------------------------
+
+small-add: {
+  $offset: 0
+  extends: components/context-menu/small-button-icon.json
+}
+
+small-undo: {
+  $offset: 110
+  extends: components/context-menu/small-button-icon.json
+}
+
+small-redo: {
+  $offset: 132
+  extends: components/context-menu/small-button-icon.json
+}
+
+small-delete: {
+  $offset: 88
+  extends: components/context-menu/small-button-icon.json
+}
+
+small-copy: {
+  $offset: 22
+  extends: components/context-menu/small-button-icon.json
+}
+
+small-cut: {
+  $offset: 154
+  extends: components/context-menu/small-button-icon.json
+}
+
+small-paste: {
+  $offset: 44
+  extends: components/context-menu/small-button-icon.json
+}
+
+// ------------------------------------------------

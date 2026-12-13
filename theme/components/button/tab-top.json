@@ -1,0 +1,60 @@
+
+// ------------------------------------------------
+
+layers: {
+  connect: {
+    translate: [20, "$sign-height + 4"]
+    rects: [{
+      rect-dimensions: [0, 0, 24, 8]
+      rect-fill: $tab-button-connect-outer-color
+    }, {
+      rect-dimensions: [4, 0, 16, 8]
+      rect-fill: $tab-button-connect-inner-color
+    }]
+  }
+
+  handle: {
+    translate: {
+      transition: $transition
+      value: [0, 0]
+      hovering: [0, 4]
+      selected: [0, 4]
+    }
+
+    layers: {
+
+      sign: {
+        translate: [4, 4]
+        $sign-width: 44
+        $sign-height: 44
+        extends: components/button/light-sign.json
+      }
+
+      number: {
+        translate: [0, 0]
+        image-color: {
+          transition: $transition
+          value: $tab-button-dark-text-color
+          selected: $tab-button-text-color
+        }
+        image: images/tab-button-numbers.png
+        frames: 3
+        frames-per-row: 3
+        image-position: [28, 16, 12, 18]
+      }
+
+      icon: {
+        translate: [0, 0]
+        image-color: {
+          transition: $transition
+          value: $tab-button-dark-text-color
+          selected: $tab-button-text-color
+        }
+        image-position: [12, 16]
+        image: $icon
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

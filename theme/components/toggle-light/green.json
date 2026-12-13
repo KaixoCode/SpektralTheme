@@ -1,0 +1,13 @@
+
+// ------------------------------------------------
+
+rect-size: [12, 8]
+rect-fill: {
+  transition: $transition
+  value: $toggle-color-dark
+  disabled: $disabled-dark
+  selected: $toggle-color
+  selected-disabled: $disabled
+}
+
+// ------------------------------------------------

@@ -1,0 +1,134 @@
+
+// ------------------------------------------------
+
+background: {
+  translate: [-4, -600]
+  layers: {
+    sections: {
+      rect-fill: $section-background-color
+      rects: [
+        [4, 692, 52, 52]
+        [488, 692, 52, 52]
+        [56, 668, 432, 32]
+        [52, 692, 440, 8]
+        [52, 736, 440, 8]
+        [200, 696, 144, 44]
+      ]
+    }
+    patterns: {
+      rect-fill: $section-pattern-color
+      rects: [
+        [16, 708, 28, 4]
+        [16, 716, 28, 4]
+        [16, 724, 28, 4]
+        [500, 708, 28, 4]
+        [500, 716, 28, 4]
+        [500, 724, 28, 4]
+      ]
+    }
+    displays: {
+      rect-fill: $display-color
+      rects: [
+        [204, 676, 136, 60]
+      ]
+    }
+  }
+}
+foreground: {}
+
+// ------------------------------------------------
+
+parameters: {
+  pitch-bend: components/param/big-roller-midi.json
+  mod-wheel: components/param/big-roller-midi.json
+  volume: components/param/big-roller-bottom.json
+  voices: components/param/display-value-text.json
+
+  transpose: {
+    $short-name: Pitch
+    extends: components/param/big-roller-bottom-bi.json
+  }
+
+  glide: {
+    value-position: [0, 14]
+    extends: components/param/display-value-text.json
+  }
+
+  glide-mode: {
+    translate: [0, 1]
+    $toggle-name: Always
+    extends: components/param/toggle/display.json
+  }
+
+  legato: {
+    translate: [0, 1]
+    $toggle-name: $short-name
+    extends: components/param/toggle/display.json
+  }
+}
+
+// ------------------------------------------------
+
+sources: {
+  random: {
+    $icon: images/midi-icons.png
+    extends: components/button/mod-source-bi.json
+    layers: {
+      icon: {
+        image-offset: [111, 0]
+      }
+    }
+  }
+
+  velocity: {
+    $icon: images/midi-icons.png
+    extends: components/button/mod-source.json
+    layers: {
+      icon: {
+        image-offset: [0, 0]
+      }
+    }
+  }
+
+  pitch-bend: {
+    $icon: images/midi-icons.png
+    extends: components/button/mod-source-bi.json
+    layers: {
+      icon: {
+        image-offset: [56, 0]
+      }
+    }
+  }
+
+  note: {
+    $icon: images/midi-icons.png
+    extends: components/button/mod-source-bi.json
+    layers: {
+      icon: {
+        image-offset: [169, 0]
+      }
+    }
+  }
+
+  aftertouch: {
+    $icon: images/midi-icons.png
+    extends: components/button/mod-source.json
+    layers: {
+      icon: {
+        image-offset: [224, 0]
+      }
+    }
+  }
+
+  mod-wheel: {
+    $icon: images/midi-icons.png
+    extends: components/button/mod-source.json
+    layers: {
+      icon: {
+        image-offset: [279, 0]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

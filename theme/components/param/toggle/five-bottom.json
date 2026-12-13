@@ -1,0 +1,101 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  
+  value-text: {
+    extends: components/text-base.json
+    text: $value
+    text-align: bottom-center
+    text-position: [5, -10]
+  }
+
+  indicator: {
+    layers: {
+      lights-bg: {
+        rect-dimensions: [8, 16, 68, 16]
+        rect-fill: $parameter-value-edge-color
+      }
+
+      green-background: {
+        rect-fill: {
+          transition: $transition
+          value: $toggle-color-dark
+          disabled: $disabled-dark
+        }
+        rects: [
+          [12, 20, 8, 8]
+          [24, 20, 8, 8]
+          [36, 20, 8, 8]
+          [48, 20, 8, 8]
+          [60, 20, 8, 8]
+        ]
+      }
+
+      lights: {
+        rects: [{
+          dimensions: [12, 20, 8, 8]
+          fill: {
+            transition: $transition
+            value: $toggle-color
+            a: 255 * ($frame == 0)
+            disabled: {
+              value: $disabled
+              a: 255 * ($frame == 0)
+            }
+          }
+        }, {
+          dimensions: [24, 20, 8, 8]
+          fill: {
+            transition: $transition
+            value: $toggle-color
+            a: 255 * ($frame == 1)
+            disabled: {
+              value: $disabled
+              a: 255 * ($frame == 1)
+            }
+          }
+        }, {
+          dimensions: [36, 20, 8, 8]
+          fill: {
+            transition: $transition
+            value: $toggle-color
+            a: 255 * ($frame == 2)
+            disabled: {
+              value: $disabled
+              a: 255 * ($frame == 2)
+            }
+          }
+        }, {
+          dimensions: [48, 20, 8, 8]
+          fill: {
+            transition: $transition
+            value: $toggle-color
+            a: 255 * ($frame == 3)
+            disabled: {
+              value: $disabled
+              a: 255 * ($frame == 3)
+            }
+          }
+        }, {
+          dimensions: [60, 20, 8, 8]
+          fill: {
+            transition: $transition
+            value: $toggle-color
+            a: 255 * ($frame == 4)
+            disabled: {
+              value: $disabled
+              a: 255 * ($frame == 4)
+            }
+          }
+        }]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

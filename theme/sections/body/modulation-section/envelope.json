@@ -1,0 +1,44 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-fill: $display-color
+  rect-dimensions: [16, 104, 328, 64]
+}
+
+foreground: {
+  rect-fill: $section-background-color
+  rect-dimensions: [8, 296, 344, 8]
+}
+
+// ------------------------------------------------
+
+tab-button: components/button/envelope-tab.json
+
+// ------------------------------------------------
+
+tabs: {
+  $tab-content: ["Time", "Level", "Curve"]
+  extends: components/button/small-tab.json
+}
+
+// ------------------------------------------------
+
+graph: components/envelope-graph.json
+
+// ------------------------------------------------
+
+parameters: {
+  delay: components/param/display-value.json
+  attack: components/param/display-value.json
+  attack-level: components/param/display-value.json
+  attack-curve: components/param/display-value.json
+  decay: components/param/display-value.json
+  decay-level: components/param/display-value.json
+  decay-curve: components/param/display-value.json
+  sustain: components/param/display-value.json
+  release: components/param/display-value.json
+  release-curve: components/param/display-value.json
+}
+
+// ------------------------------------------------

@@ -1,0 +1,13 @@
+
+// ------------------------------------------------
+
+layers: {
+  display: {
+    rect-dimensions: [0, 0, "$sign-width", "$sign-height"]
+    rect-fill: $tab-button-background-color
+    rect-stroke: $tab-button-edge-color
+    rect-stroke-weight: 4
+  }
+}
+
+// ------------------------------------------------

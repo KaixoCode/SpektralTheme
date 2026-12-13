@@ -1,0 +1,30 @@
+
+// ------------------------------------------------
+
+$sign-width: 36
+$sign-height: 36
+extends: components/button/tab-left.json
+
+layers: {
+  slots: {}
+
+  handle: {
+    layers: {
+      connect: {}
+      sign: {
+        translate: [4, 8]
+      }
+      icon: {
+        image-color: {
+          transition: $transition
+          value: $tab-button-disabled-text-color
+          selected: $tab-button-text-color
+        }
+        image: images/power-icon.png
+        image-position: [12, 16]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

@@ -1,0 +1,132 @@
+
+// ------------------------------------------------
+
+background: {
+  translate: [-604, -4]
+  layers: {
+    sections: {
+      rect-fill: $section-background-color
+      rects: [
+        [604, 4, 52, 60]
+        [604, 232, 296, 264]
+        [604, 128, 296, 32]
+        [604, 60, 248, 32]
+        [684, 88, 88, 44]
+        [844, 88, 8, 44]
+        [604, 88, 8, 44]
+        [604, 156, 8, 80]
+      ]
+    }
+    patterns: {
+      rect-fill: $section-pattern-color
+      rects: [
+        [616, 20, 28, 4]
+        [616, 28, 28, 4]
+        [616, 36, 28, 4]
+        [868, 136, 4, 16]
+        [876, 136, 4, 16]
+        [884, 136, 4, 16]
+        [868, 240, 4, 16]
+        [876, 240, 4, 16]
+        [884, 240, 4, 16]
+      ]
+    }
+    dark-displays: {
+      rect-fill: $display-dark-color
+      rects: [
+        [612, 264, 280, 224] // Osc display
+        [612, 236, 96, 32]
+      ]
+    }
+    displays: {
+      rect-fill: $display-color
+      rects: [
+        [692, 68, 72, 60] // Pitch knob
+      ]
+    }
+  }
+}
+foreground: {}
+
+// ------------------------------------------------
+
+tab-button: {
+  $icon: images/oscillator-tab-icon.png
+  extends: components/button/tab.json
+
+  cepstral-window: {
+    background: {
+      layers: {
+        background: {
+          rect-stroke: $tooltip-border-color
+          rect-stroke-weight: 2
+          rect-dimensions: [0, 0, "$width", "$height"]
+          rect-fill: $tooltip-background-color
+        }
+        
+        graph-background: {
+          rect-dimensions: [4, 24, "$width - 8", "$height - 28"]
+          rect-fill: $display-dark-color
+        }
+
+        title-bar: {
+          extends: components/text-base.json
+          text: Oscillator Cepstral Window
+          text-position: [8, 8]
+          text-align: top-left
+        }
+      }
+    }
+
+    spectral-display: {
+      left-color: $red
+      right-color: $green
+      overlap-color: $yellow
+      left-stroke: $red
+      right-stroke: $green
+      overlap-stroke: $yellow
+      stroke-weight: 0
+    }
+
+    close: {
+      image: images/remove.png
+      image-align: center 
+      image-position: [3, -3]
+      image-color: {
+        value: $text-color
+        hovering: $dark-text-color
+      }
+    }
+
+    graph: sections/body/main-section/alterant-tab/line-graph.json
+  }
+}
+
+// ------------------------------------------------
+
+additive: sections/body/oscillator-section/additive.json
+granular: sections/body/oscillator-section/granular.json
+wavetable: sections/body/oscillator-section/wavetable.json
+vocoder: sections/body/oscillator-section/vocoder.json
+resonator: sections/body/oscillator-section/resonator.json
+
+// ------------------------------------------------
+
+parameters: {
+  transpose: components/param/transpose.json
+  level: components/param/big-roller-bottom.json
+  pan: components/param/big-roller-bottom-bi.json
+  enable: components/button/power-mirror.json
+  algorithm: components/param/toggle/five-bottom.json
+  attack: components/param/roller-bottom.json
+  release: components/param/roller-bottom.json
+  offset: components/param/roller-top-bi.json
+  shift: components/param/roller-top-bi.json
+  
+  normalize: {
+    $icon: images/normalize-overlay.png
+    extends: components/param/toggle/small-bottom.json
+  }
+}
+
+// ------------------------------------------------

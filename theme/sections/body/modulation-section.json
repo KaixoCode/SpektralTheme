@@ -1,0 +1,39 @@
+
+// ------------------------------------------------
+
+background: {
+  translate: [-904, -224]
+  layers: {
+    sections: {
+      rect-fill: $section-background-color
+      rects: [
+        [904, 296, 360, 232]
+      ]
+    }
+    patterns: {
+      rect-fill: $section-pattern-color
+      rects: [
+        [1276, 320, 28, 4]
+        [1276, 328, 28, 4]
+        [1276, 336, 28, 4]
+        [1276, 484, 28, 4]
+        [1276, 492, 28, 4]
+        [1276, 500, 28, 4]
+      ]
+    }
+    dark-displays: {
+      rect-fill: $display-dark-color
+      rects: [
+        [912, 304, 344, 216]
+      ]
+    }
+  }
+}
+foreground: {}
+
+// ------------------------------------------------
+
+envelope: sections/body/modulation-section/envelope.json
+lfo: sections/body/modulation-section/lfo.json
+
+// ------------------------------------------------

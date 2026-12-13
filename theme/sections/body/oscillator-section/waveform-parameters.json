@@ -1,0 +1,77 @@
+
+// ------------------------------------------------
+
+unison-amount: components/param/display-value.json
+
+unison-mode: {
+  extends: [
+    components/param/param.json
+    components/text-base.json
+  ]
+  text: $value
+  text-color: $dark-text-color
+  text-align: center
+  text-position: [0, -1]
+}
+
+unison-voices: {
+  extends: components/param/param.json
+    
+  layers: {
+    title: {
+      extends: components/text-base.json
+      text: Unison
+      text-position: [0, -2]
+      text-align: center
+    }
+
+    value: {
+      extends: components/text-base.json
+      text: $value
+      text-color: $dark-text-color
+      text-position: [0, 15]
+    }
+  }
+}
+
+// ------------------------------------------------
+
+width: components/param/display-value.json
+freeze: components/param/display-value.json
+feedback: components/param/display-value.json
+
+// ------------------------------------------------
+
+waveform: components/param/display-value-text.json
+waveform-level: components/param/display-value.json
+waveform-lowpass: components/param/display-value-compressed.json
+
+waveform-filter: {
+  translate: [4, 5]
+  $toggle-name: Filter
+  extends: components/param/toggle/display.json
+}
+
+// ------------------------------------------------
+
+noise-highpass: components/param/display-value-compressed.json
+noise-lowpass: components/param/display-value-compressed.json
+noise-width: components/param/display-value.json
+noise-shaping: components/param/display-value.json
+
+noise-level: {
+  extends: components/param/display-value.json
+  layers: {
+    name: {
+      text: Level
+    }
+  }
+}
+
+noise-filter: {
+  translate: [4, 5]
+  $toggle-name: Filter
+  extends: components/param/toggle/display.json
+}
+
+// ------------------------------------------------

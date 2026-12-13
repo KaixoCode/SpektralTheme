@@ -1,0 +1,21 @@
+
+// ------------------------------------------------
+
+rect-fill: {
+  transition: $transition
+  value: [30]
+  hovering: [65]
+}
+
+rect-dimensions: {
+  y: {
+    transition: $transition
+  }
+  height: {
+    transition: $transition
+  }
+  value: [4, 8, "$width - 8", "$height - 16"]
+  hovering: [4, 4, "$width - 8", "$height - 8"]
+}
+
+// ------------------------------------------------

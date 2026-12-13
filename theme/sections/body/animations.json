@@ -1,0 +1,210 @@
+
+// ------------------------------------------------
+
+flask1: {
+  image: images/flask-liquid.png
+  image-color: $orange
+  frames: 128
+  frames-per-row: 32
+  image-size: [36, 76]
+  layers: {
+    overlay: {
+      image: images/flask-overlay.png
+    }
+  }
+}
+
+flask2: {
+  image: images/flask-liquid2.png
+  image-color: $orange
+  frames: 180
+  frames-per-row: 9
+  image-size: [36, 48]
+  layers: {
+    overlay: {
+      image: images/flask-overlay2.png
+    }
+  }
+}
+
+flask3: {
+  background-color: $background-color
+  image: images/flask-liquid3.png
+  image-color: $orange
+  frames: 80
+  frames-per-row: 16
+  image-size: [28, 80]
+  layers: {
+    overlay: {
+      image: images/flask-overlay3.png
+    }
+  }
+}
+
+// ------------------------------------------------
+
+$link-background: {
+  layers: {
+    decoration: {
+      rect-fill: $decoration-background-color
+      rects: [
+        [0, 0, 36, 36] // Animatable
+      ]
+    }
+    decoration-displays: {
+      rect-fill: $decoration-display-color
+      rects: [
+        [8, 8, 20, 20] // Animatable
+      ]
+    }
+  }  
+}
+
+link1: {
+  extends: $link-background
+  layers: {
+    red-background: {
+      rect-fill: $green-dark
+      rects: [
+        [12, 12, 4, 4]
+        [20, 12, 4, 4]
+        [12, 20, 4, 4]
+        [20, 20, 4, 4]
+      ]
+    }
+    r1: {
+      rect-dimensions: [12, 12, 4, 4]
+      rect-fill: {
+        value: $green
+        a: 255 * ($frame % 60 < 15) * ($frame != 0)
+      }
+    }
+    r2: {
+      rect-dimensions: [20, 12, 4, 4]
+      rect-fill: {
+        value: $green
+        a: 255 * ($frame % 65 < 25) * ($frame != 0)
+      }
+    }
+    r3: {
+      rect-dimensions: [12, 20, 4, 4]
+      rect-fill: {
+        value: $green
+        a: 255 * ($frame % 70 < 35) * ($frame != 0)
+      }
+    }
+    r4: {
+      rect-dimensions: [20, 20, 4, 4]
+      rect-fill: {
+        value: $green
+        a: 255 * ($frame % 80 < 15) * ($frame != 0)
+      }
+    }
+  }
+}
+
+link2: {
+  extends: $link-background
+  layers: {
+    red-background: {
+      rect-fill: $green-dark
+      rects: [
+        [12, 12, 4, 4]
+        [20, 12, 4, 4]
+        [12, 20, 4, 4]
+        [20, 20, 4, 4]
+      ]
+    }
+    r1: {
+      rect-dimensions: [12, 12, 4, 4]
+      rect-fill: {
+        value: $green
+        a: 255 * ($frame % 80 < 15) * ($frame != 0)
+      }
+    }
+    r2: {
+      rect-dimensions: [20, 12, 4, 4]
+      rect-fill: {
+        value: $green
+        a: 255 * ($frame % 95 < 45) * ($frame != 0)
+      }
+    }
+    r3: {
+      rect-dimensions: [12, 20, 4, 4]
+      rect-fill: {
+        value: $green
+        a: 255 * ($frame % 70 < 35) * ($frame != 0)
+      }
+    }
+    r4: {
+      rect-dimensions: [20, 20, 4, 4]
+      rect-fill: {
+        value: $green
+        a: 255 * ($frame % 60 < 15) * ($frame != 0)
+      }
+    }
+  }
+}
+
+link5: {
+  extends: $link-background
+  layers: {
+    r1b: {
+      rect-dimensions: [12, 12, 4, 12]
+      rect-fill: $orange-dark
+    }
+    r2b: {
+      rect-dimensions: [20, 12, 4, 12]
+      rect-fill: $orange-dark
+    }
+    r1: {
+      rect-dimensions: [12, "24 - (0.5 + 0.5 * cos(pi + 2 * pi * $frame / 128)) * 12", 4, "(0.5 + 0.5 * cos(pi + 2 * pi * $frame / 128)) * 12"]
+      rect-fill: $orange
+    }
+    r2: {
+      rect-dimensions: [20, "24 - (0.5 + 0.5 * cos(pi + 2 * pi * $frame / 80)) * 12", 4, "(0.5 + 0.5 * cos(pi + 2 * pi * $frame / 80)) * 12"]
+      rect-fill: $orange
+    }
+  }
+}
+
+link3: {
+  extends: $link-background
+  layers: {
+    r1b: {
+      rect-dimensions: [12, 12, 4, 12]
+      rect-fill: $orange-dark
+    }
+    r2b: {
+      rect-dimensions: [20, 12, 4, 12]
+      rect-fill: $orange-dark
+    }
+    r1: {
+      rect-dimensions: [12, "24 - (0.5 + 0.5 * sin(1.5 * pi + 2 * pi * $frame / 128)) * 12", 4, "(0.5 + 0.5 * sin(1.5 * pi + 2 * pi * $frame / 128)) * 12"]
+      rect-fill: $orange
+    }
+    r2: {
+      rect-dimensions: [20, "24 - (0.5 + 0.5 * sin(1.5 * pi + 2 * pi * $frame / 160)) * 12", 4, "(0.5 + 0.5 * sin(1.5 * pi + 2 * pi * $frame / 160)) * 12"]
+      rect-fill: $orange
+    }
+  }
+}
+
+link4: {
+  extends: $link-background
+  layers: {
+    r1b: {
+      rect-dimensions: [12, 12, 12, 12]
+      rect-fill: $blue-dark
+    }
+    r1: {
+      rect-dimensions: [12, 12, 12, 12]
+      rect-fill: {
+        value: $blue
+        a: 128 + 128 * sin(1.5 * pi + 2 * pi * $frame / 320)
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

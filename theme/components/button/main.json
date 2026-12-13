@@ -1,0 +1,30 @@
+
+// ------------------------------------------------
+
+$sign-width: 44
+$sign-height: 44
+extends: components/button/tab-left.json
+
+layers: {
+  slots: {}
+
+  handle: {
+    layers: {
+      connect: {}
+      sign: {}
+      icon: {
+        image: images/main-tab-icons.png
+        frames: 5
+        frames-per-row: 5
+        image-color: {
+          transition: $transition
+          value: $tab-button-dark-text-color
+          selected: $tab-button-text-color
+        }
+        image-position: [12, 12, 28, 28]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

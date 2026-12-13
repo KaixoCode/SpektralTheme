@@ -1,0 +1,91 @@
+
+// ------------------------------------------------
+
+extends: components/param/roller-top.json
+
+// ------------------------------------------------
+
+layers: {
+  led: {
+    if: $value < 0.5 && $modulations == 0
+    rect-dimensions: ["$value * 44 + 20", 40, "22 - $value * 44", 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      disabled: $disabled
+    }
+  }
+
+  led-2: {
+    if: $value >= 0.5 && $modulations == 0
+    rect-dimensions: [42, 40, "$value * 44 - 22", 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      disabled: $disabled
+    }
+  }
+
+  led-pressed: {
+    if: $value < 0.5 && $modulations != 0
+    rect-dimensions: ["$value * 44 + 20", 40, "22 - $value * 44", 8]
+    rect-fill: {
+      value: [0, 0]
+      pressed: $main-color
+      disabled-pressed: $disabled
+    }
+  }
+
+  led-2-pressed: {
+    if: $value >= 0.5 && $modulations != 0
+    rect-dimensions: [42, 40, "$value * 44 - 22", 8]
+    rect-fill: {
+      value: [0, 0]
+      pressed: $main-color
+      disabled-pressed: $disabled
+    }
+  }
+
+  modulation-led-background: {
+    if: $modulations != 0
+    rect-fill: {
+      transition: $transition
+      value: $modulation-color-dark
+      disabled: $disabled-dark
+    }
+    rect-dimensions: {
+      value: [20, 40, 44, 8]
+      pressed: [0, 0, 0, 0]
+    }
+  }
+
+  modulation-led: {
+    if: $modulations != 0 && $modulated-value < 0.5
+    rect-fill:  {
+      transition: $transition
+      value: $modulation-color
+      disabled: $disabled
+    }
+    rect-dimensions: {
+      value: ["$modulated-value * 44 + 20", 40, "22 - $modulated-value * 44", 8]
+      pressed: [0, 0, 0, 0]
+    }
+  }
+
+  modulation-led-2: {
+    if: $modulations != 0 && $modulated-value >= 0.5
+    rect-fill:  {
+      transition: $transition
+      value: $modulation-color
+      disabled: $disabled
+    }
+    rect-dimensions: {
+      value: [42, 40, "$modulated-value * 44 - 22", 8]
+      pressed: [0, 0, 0, 0]
+    }
+  }
+
+  modulating-light: {}
+}
+
+// ------------------------------------------------

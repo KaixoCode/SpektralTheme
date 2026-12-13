@@ -1,0 +1,40 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-fill: $display-color
+  rects: [
+    [16, 372, 200, 112]
+    [224, 260, 64, 224]
+  ]
+}
+
+foreground: {
+  rect-fill: $display-pattern-color
+  rects: [
+    [40, 460, 4, 16]
+    [48, 460, 4, 16]
+    [56, 460, 4, 16]
+    [246, 268, 4, 16]
+    [254, 268, 4, 16]
+    [262, 268, 4, 16]
+  ]
+}
+
+// ------------------------------------------------
+
+tabs: {
+  $tab-content: ["Waveform", "Noise"]
+  extends: components/button/small-tab.json
+}
+
+// ------------------------------------------------
+
+noise-eq: components/eq-display.json
+waveform-eq: components/eq-display.json
+
+// ------------------------------------------------
+
+parameters: sections/body/oscillator-section/waveform-parameters.json
+
+// ------------------------------------------------

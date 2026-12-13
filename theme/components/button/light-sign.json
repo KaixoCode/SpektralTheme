@@ -1,0 +1,22 @@
+
+// ------------------------------------------------
+
+layers: {
+  display: {
+    extends: components/button/sign.json
+  }
+
+  light-border: {
+    translate: [0, "$sign-height"]
+    rect-dimensions: [0, -12, 16, 12]
+    rect-fill: $tab-button-edge-color
+  }
+
+  light: {
+    translate: [0, "$sign-height"]
+    extends: components/toggle-light/green.json
+    rect-position: [0, -8]
+  }
+}
+
+// ------------------------------------------------

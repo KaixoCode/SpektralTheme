@@ -1,0 +1,63 @@
+
+// ------------------------------------------------
+
+background: {
+  translate: [-900, -88]
+  layers: {
+    sections: {
+      rect-fill: $section-background-color
+      rects: [
+        [952, 92, 156, 128]
+        [1104, 148, 212, 32]
+      ]
+    }
+    patterns: {
+      rect-fill: $section-pattern-color
+      rects: [
+        [1280, 156, 4, 16]
+        [1288, 156, 4, 16]
+        [1296, 156, 4, 16]
+      ]
+    }
+    dark-displays: {
+      rect-fill: $display-dark-color
+      rects: [
+        [960, 100, 92, 40]
+      ]
+    }
+    displays: {
+      rect-fill: $display-color
+      rects: [
+        [1060, 100, 40, 40]
+        [960, 148, 140, 64]
+      ]
+    }
+  }
+}
+foreground: {}
+
+// ------------------------------------------------
+
+tab-button: {
+  $icon: images/effect-tab-icon.png
+  extends: components/button/tab.json
+}
+
+// ------------------------------------------------
+
+parameters: {
+  enable: components/button/power.json
+  effect: components/param/effect-type.json
+}
+
+// ------------------------------------------------
+
+chorus: sections/body/effect-section/chorus.json
+flanger: sections/body/effect-section/flanger.json
+delay: sections/body/effect-section/delay.json
+reverb: sections/body/effect-section/reverb.json
+distortion: sections/body/effect-section/distortion.json
+filter: sections/body/effect-section/filter.json
+compressor: sections/body/effect-section/compressor.json
+
+// ------------------------------------------------

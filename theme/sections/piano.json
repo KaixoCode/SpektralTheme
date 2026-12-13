@@ -1,0 +1,22 @@
+
+// ------------------------------------------------
+
+white-key: {
+  background-color: {
+    value: [200]
+    hovering: [180]
+    pressed: [150]
+    transition: $transition
+  }
+}
+
+black-key: {
+  background-color: {
+    value: [22]
+    hovering: [32]
+    pressed: [44]
+    transition: $transition
+  }
+}
+
+// ------------------------------------------------

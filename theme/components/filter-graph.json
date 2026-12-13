@@ -1,0 +1,65 @@
+
+// ------------------------------------------------
+
+extends: components/graph.json
+
+// ------------------------------------------------
+
+line: {
+  stroke-weight: 2
+  stroke: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      disabled: $disabled
+      a: {
+        value: 200
+        disabled: 100
+      }
+    }, {
+      value: $main-color
+      disabled: $disabled
+      a: {
+        value: 255
+        disabled: 128
+      }
+    }]
+  }
+  fill: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      disabled: $disabled
+      a: {
+        value: 44
+        disabled: 16
+      }
+    }, {
+      value: $main-color
+      disabled: $disabled
+      a: {
+        value: 32
+        disabled: 12
+      }
+    }]
+  }
+}
+
+main-point: {
+  extends: components/large-point.json
+  layers: {
+    value: {
+      extends: components/text-base.json
+      hovering: {
+        text: $x
+        text-color: $text-color
+        text-position-x: max(10 * (abs($x - 0.5) - 0.5) + 1, 0) * (($x < 0.5) * 56 - 28)
+        text-position-y: ($y > 0.65) * 32 - 15
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

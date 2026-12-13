@@ -1,0 +1,61 @@
+
+// ------------------------------------------------
+
+layers: {
+  connect: {
+    translate: [24, 12]
+    rects: [{
+      rect-dimensions: [0, 0, 28, 56]
+      rect-fill: $tab-button-connect-outer-color
+    }, {
+      rect-dimensions: [4, 0, 20, 56]
+      rect-fill: $tab-button-connect-inner-color
+    }]
+  }
+
+  background: {
+    rect-dimensions: [4, 20, 64, 44]
+    rect-fill: $tab-button-background-color
+    rect-stroke: $tab-button-edge-color
+    rect-stroke-weight: 4
+  }
+
+  top-handle: {
+    rect-fill: $tab-button-top-handle-color
+    rects: [
+      [4, 4, 64, 12]
+    ]
+  }
+
+  icon: {
+    image: $icon
+    image-position: [8, 24, 56, 36]
+    image-color: $tab-button-text-color
+    frames: $frames
+    frames-per-row: $frames
+  }
+  
+  level-indicator: {
+    if: !$modulations
+    rects: [{
+      rect-dimensions: [8, 4, 56, 8]
+      rect-fill: $main-color-dark
+    }, {
+      rect-dimensions: [8, 4, "56 * $level", 8]
+      rect-fill: $main-color
+    }]
+  }
+  
+  level-indicator-2: {
+    if: $modulations
+    rects: [{
+      rect-dimensions: [8, 4, 56, 8]
+      rect-fill: $modulation-color-dark
+    }, {
+      rect-dimensions: [8, 4, "56 * $level", 8]
+      rect-fill: $modulation-color
+    }]
+  }
+}
+
+// ------------------------------------------------

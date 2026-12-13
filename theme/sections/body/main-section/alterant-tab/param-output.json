@@ -1,0 +1,32 @@
+
+// ------------------------------------------------
+
+layers: {
+  name: {
+    if: $active
+    extends: components/text-base.json
+    text: $name
+    text-align: top-left
+    text-position: [71, 27]
+    text-color: {
+      transition: $transition
+      value: $text-color
+      l: $value * 21 + 39
+    }
+  }
+
+  line: {
+    rect-dimensions: [0, 31, 66, 2]
+    rects: [{
+      rect-fill: $main-color-dark
+    }, {
+      fill: {
+        transition: $transition
+        value: $main-color
+        a: $value * 255
+      }
+    }]
+  }
+}
+
+// ------------------------------------------------

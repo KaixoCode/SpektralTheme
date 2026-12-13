@@ -1,0 +1,27 @@
+
+// ------------------------------------------------
+
+rect-dimensions: [0, 0, "$width - 0", "$height - 0"]
+rect-fill: {
+  transition: $transition
+  value: $modulation-color
+  a: $modulation-overlay * ($modulating-other == 0) * ($modulating == 0) * 40
+}
+
+rects: [{
+  dimensions: ["$width - 7", 0, 2, 12]
+  fill: {
+    transition: $transition
+    value: $modulation-color
+    a: $modulation-overlay * ($modulating-other == 0) * 255
+  }
+}, {
+  dimensions: ["$width - 12", 5, 12, 2]
+  fill: {
+    transition: $transition
+    value: $modulation-color
+    a: $modulation-overlay * ($modulating-other == 0) * 255
+  }
+}]
+
+// ------------------------------------------------

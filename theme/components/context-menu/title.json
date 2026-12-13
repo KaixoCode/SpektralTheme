@@ -1,0 +1,11 @@
+
+// ------------------------------------------------
+
+extends: components/text-base.json
+text-align: center-left
+text-overflow: dots
+text-position: [8, 0]
+text: $text
+text-color: $text-color
+
+// ------------------------------------------------

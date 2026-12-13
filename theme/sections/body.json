@@ -1,0 +1,20 @@
+
+// ------------------------------------------------
+
+background: sections/body/background.json
+decoration: sections/body/decoration.json
+animations: sections/body/animations.json
+new-version: sections/body/new-version.json
+description: components/text-area.json
+
+// ------------------------------------------------
+
+main-section: sections/body/main-section.json
+macro-section: sections/body/macro-section.json
+filter-section: sections/body/filter-section.json
+oscillator-section: sections/body/oscillator-section.json
+effect-section: sections/body/effect-section.json
+midi-section: sections/body/midi-section.json
+modulation-section: sections/body/modulation-section.json
+
+// ------------------------------------------------

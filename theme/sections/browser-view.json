@@ -1,0 +1,65 @@
+
+// ------------------------------------------------
+
+background: $tooltip-background-color
+
+foreground: {
+  rect-stroke: $tooltip-border-color
+  rect-stroke-weight: 2
+  rect-dimensions: [0, 0, "$width", "$height"]
+  rect-fill: [0, 0]
+}
+
+// ------------------------------------------------
+
+tables: components/table/table.json
+
+alterants: {
+  extends: components/table/table.json
+
+  row: {
+    name: {
+      text-position: [24, 2]
+
+      layers: {
+        icon: {
+          image: images/alterant-type-small.png
+          image-align: center-left
+          image-position: [4, 0]
+          image-clip: ["$type * 12", 0, 12, 12]
+          image-color: $text-color
+        }
+      }
+    }
+  }
+}
+
+graphs: {
+  extends: components/table/table.json
+
+  preview: {
+    background: $display-dark-color
+    extends: components/graph.json
+  }
+}
+
+// ------------------------------------------------
+
+entries: {
+  background: {
+    rect-dimensions: [0, 48, "$width", "$height - 48"]
+    rect-fill: $display-dark-color
+  }
+
+  search-bar: components/table/search-bar.json
+  scrollbar: components/scrollbar.json
+}
+
+// ------------------------------------------------
+
+filters: {
+  extends: components/folder-list.json
+  background: $display-dark-color
+}
+
+// ------------------------------------------------

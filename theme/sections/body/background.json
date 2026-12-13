@@ -1,0 +1,79 @@
+
+// ------------------------------------------------
+
+background-color: $background-color
+
+// ------------------------------------------------
+
+layers: {
+  body: {
+    layers: {
+      modulation-section: {
+        layers: {
+          sections: {
+            rect-fill: $section-background-color
+            rects: [
+              [1260, 304, 56, 216]
+            ]
+          }
+        }
+      }
+      
+      description-section: {
+        layers: {
+          sections: {
+            rect-fill: $section-background-color
+            rects: [
+              [900, 4, 52, 52]
+              [956, 8, 304, 76]
+              [1264, 4, 52, 84]
+            ]
+          }
+          patterns: {
+            rect-fill: $section-pattern-color
+            rects: [
+              [912, 20, 28, 4]
+              [912, 28, 28, 4]
+              [912, 36, 28, 4]
+            ]
+          }
+          displays: {
+            rect-fill: $display-color
+            rects: [
+              [960, 12, 296, 68] 
+            ]
+          }
+        }
+      }
+
+      piano-section: {
+        layers: {
+          sections: {
+            rect-fill: $section-background-color
+            rects: [
+              [4, 748, 52, 52]
+              [1264, 748, 52, 52]
+              [52, 748, 1216, 8]
+            ]
+          }
+          patterns: {
+            rect-fill: $section-pattern-color
+            rects: [
+              [16, 764, 28, 4]
+              [16, 772, 28, 4]
+              [16, 780, 28, 4]
+              [1276, 764, 28, 4]
+              [1276, 772, 28, 4]
+              [1276, 780, 28, 4]
+            ]
+          }
+        }
+      }
+    }
+  }
+
+  foreground: {
+  }
+}
+
+// ------------------------------------------------

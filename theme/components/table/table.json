@@ -1,0 +1,74 @@
+
+// ------------------------------------------------
+
+search-bar: components/table/search-bar.json
+
+// ------------------------------------------------
+
+column: {
+  favorite: {
+    image: images/favorite-button.png
+    image-align: center
+    image-color: $text-color
+    image-position: [1, -2]
+    rect-dimensions: [0, "$height - 2", "$width", 2]
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      focused: $main-color
+    }
+  }
+  name: components/table/column.json
+  author: components/table/column.json
+  type: components/table/column.json
+}
+
+// ------------------------------------------------
+
+scrollbar: components/scrollbar.json
+
+// ------------------------------------------------
+
+rows: {
+  background: {}
+}
+
+row: {
+  background: {
+    rect-dimensions: [0, 0, 2, "$height"]
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      hovering: $main-color
+      selected: $main-color
+    }
+  
+    background-color: {
+      transition: $transition
+      a: 0
+      value: $main-color-dark
+      hovering: {
+        value: $main-color
+        a: 20
+      }
+    }
+  }
+
+  favorite: {
+    image: images/favorite-button.png
+    image-align: center
+    image-position: [1, 0]
+    image-color: {
+      transition: $transition
+      value: $disabled-text-color
+      hovering: $dark-text-color
+      selected: $text-color
+    }
+  }
+
+  name: components/table/row.json
+  author: components/table/row.json
+  type: components/table/row.json
+}
+
+// ------------------------------------------------

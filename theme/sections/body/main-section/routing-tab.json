@@ -1,0 +1,1026 @@
+
+// ------------------------------------------------
+
+background: {
+  background-color: $display-dark-color
+
+  layers: {
+    lines: {
+      image: images/routing-tab-lines.png
+      image-color: $disabled-text-color
+    }
+
+    sections: {
+      extends: components/text-base.json
+      text-color: $text-color
+      text-align: top-left
+
+      texts: [
+        { content: "Table", position: [8, 8] },
+        { content: "Chain", position: [8, 94] },
+        { content: "Osc", position: [8, 228] },
+        { content: "Osc", position: [246, 180] },
+        { content: "Filter", position: [8, 278] },
+        { content: "Effect", position: [8, 412] },
+        { content: "Feedback", position: [440, 321] },
+      ]
+    }
+
+    filter-icons: { 
+      image-color: $text-color
+      images: [{
+        position: [178, 352]
+        source: images/filter-tab-icon.png
+      }, {
+        position: [194, 352]
+        clip: [0, 0, 12, 18]
+        source: images/tab-button-numbers.png
+      }, {
+        position: [242, 330]
+        source: images/filter-tab-icon.png
+      }, {
+        position: [258, 330]
+        clip: [14, 0, 12, 18]
+        source: images/tab-button-numbers.png
+      }, {
+        position: [306, 308]
+        source: images/filter-tab-icon.png
+      }, {
+        position: [322, 308]
+        clip: [28, 0, 12, 18]
+        source: images/tab-button-numbers.png
+      }]
+    }
+
+    effect-icons: {
+      image-color: $text-color
+      images: [{
+        position: [178, 486]
+        source: images/effect-tab-icon.png
+      }, {
+        position: [194, 486]
+        clip: [0, 0, 12, 18]
+        source: images/tab-button-numbers.png
+      }, {
+        position: [242, 464]
+        source: images/effect-tab-icon.png
+      }, {
+        position: [258, 464]
+        clip: [14, 0, 12, 18]
+        source: images/tab-button-numbers.png
+      }, {
+        position: [306, 442]
+        source: images/effect-tab-icon.png
+      }, {
+        position: [322, 442]
+        clip: [28, 0, 12, 18]
+        source: images/tab-button-numbers.png
+      }]
+    }
+
+    spectral-parameters: {
+      extends: components/text-base.json
+      text-color: {
+        transition: $transition
+        value: $text-color
+      }
+      text-align: top-center
+      translate: [-256, 0]
+
+      texts: [
+        { content: "$osc0param0", position: [64, 180], color: { l: "$osc0param0 * 21 + 39" } },
+        { content: "$osc0param1", position: [128, 180], color: { l: "$osc0param1 * 21 + 39" } },
+        { content: "$osc0param2", position: [192, 180], color: { l: "$osc0param2 * 21 + 39" } },
+        { content: "$osc1param0", position: [320, 180], color: { l: "$osc1param0 * 21 + 39" } },
+        { content: "$osc1param1", position: [384, 180], color: { l: "$osc1param1 * 21 + 39" } },
+        { content: "$osc1param2", position: [448, 180], color: { l: "$osc1param2 * 21 + 39" } },
+      ]
+    }
+
+    wires-off: {
+      image: images/routing-tab-wires.png
+      image-color: $main-color-dark
+    }
+
+    wires: {
+      rect-fill: {
+        transition: $transition
+        value: $main-color
+      }
+      rects: [
+        { dimensions: [63, 77, 2, 15], rect-fill: { a: "max($table0chain0, max($table1chain0, $table2chain0)) * 255" }},
+        { dimensions: [60, 90, 8, 2], rect-fill: { a: "max($table0chain0, max($table1chain0, $table2chain0)) * 255" }},
+        { dimensions: [127, 77, 2, 15], rect-fill: { a: "max($table0chain1, max($table1chain1, $table2chain1)) * 255" }},
+        { dimensions: [124, 90, 8, 2], rect-fill: { a: "max($table0chain1, max($table1chain1, $table2chain1)) * 255" }},
+        { dimensions: [191, 77, 2, 15], rect-fill: { a: "max($table0chain2, max($table1chain2, $table2chain2)) * 255" }},
+        { dimensions: [188, 90, 8, 2], rect-fill: { a: "max($table0chain2, max($table1chain2, $table2chain2)) * 255" }},
+        { dimensions: [319, 77, 2, 15], rect-fill: { a: "max($table0chain3, max($table1chain3, $table2chain3)) * 255" }},
+        { dimensions: [316, 90, 8, 2], rect-fill: { a: "max($table0chain3, max($table1chain3, $table2chain3)) * 255" }},
+        { dimensions: [383, 77, 2, 15], rect-fill: { a: "max($table0chain4, max($table1chain4, $table2chain4)) * 255" }},
+        { dimensions: [380, 90, 8, 2], rect-fill: { a: "max($table0chain4, max($table1chain4, $table2chain4)) * 255" }},
+        { dimensions: [447, 77, 2, 15], rect-fill: { a: "max($table0chain5, max($table1chain5, $table2chain5)) * 255" }},
+        { dimensions: [444, 90, 8, 2], rect-fill: { a: "max($table0chain5, max($table1chain5, $table2chain5)) * 255" }},
+
+        // Table 0
+        { dimensions: [207, 20, 2, 8], rect-fill: { a: "$table0 * 255" }},
+        { dimensions: [204, 20, 8, 2], rect-fill: { a: "$table0 * 255" }},
+        { dimensions: [207, 0, 2, 4], rect-fill: { a: "$table0 * 255" }},
+        { dimensions: [204, 4, 8, 2], rect-fill: { a: "$table0 * 255" }},
+
+        { dimensions: [47, 26, 162, 2], rect-fill: { a: "$table0chain0 * 255" }},
+        { dimensions: [47, 26, 2, 14], rect-fill: { a: "$table0chain0 * 255" }},
+        { dimensions: [44, 38, 8, 2], rect-fill: { a: "$table0chain0 * 255" }},
+        { dimensions: [47, 66, 2, 13], rect-fill: { a: "$table0chain0 * 255" }},
+        { dimensions: [47, 77, 18, 2], rect-fill: { a: "$table0chain0 * 255" }},
+
+        { dimensions: [111, 26, 98, 2], rect-fill: { a: "$table0chain1 * 255" }},
+        { dimensions: [111, 26, 2, 14], rect-fill: { a: "$table0chain1 * 255" }},
+        { dimensions: [108, 38, 8, 2], rect-fill: { a: "$table0chain1 * 255" }},
+        { dimensions: [111, 66, 2, 13], rect-fill: { a: "$table0chain1 * 255" }},
+        { dimensions: [111, 77, 18, 2], rect-fill: { a: "$table0chain1 * 255" }},
+
+        { dimensions: [175, 26, 34, 2], rect-fill: { a: "$table0chain2 * 255" }},
+        { dimensions: [175, 26, 2, 14], rect-fill: { a: "$table0chain2 * 255" }},
+        { dimensions: [172, 38, 8, 2], rect-fill: { a: "$table0chain2 * 255" }},
+        { dimensions: [175, 66, 2, 13], rect-fill: { a: "$table0chain2 * 255" }},
+        { dimensions: [175, 77, 18, 2], rect-fill: { a: "$table0chain2 * 255" }},
+
+        { dimensions: [207, 26, 98, 2], rect-fill: { a: "$table0chain3 * 255" }},
+        { dimensions: [303, 26, 2, 14], rect-fill: { a: "$table0chain3 * 255" }},
+        { dimensions: [300, 38, 8, 2], rect-fill: { a: "$table0chain3 * 255" }},
+        { dimensions: [303, 66, 2, 13], rect-fill: { a: "$table0chain3 * 255" }},
+        { dimensions: [303, 77, 18, 2], rect-fill: { a: "$table0chain3 * 255" }},
+
+        { dimensions: [207, 26, 162, 2], rect-fill: { a: "$table0chain4 * 255" }},
+        { dimensions: [367, 26, 2, 14], rect-fill: { a: "$table0chain4 * 255" }},
+        { dimensions: [364, 38, 8, 2], rect-fill: { a: "$table0chain4 * 255" }},
+        { dimensions: [367, 66, 2, 13], rect-fill: { a: "$table0chain4 * 255" }},
+        { dimensions: [367, 77, 18, 2], rect-fill: { a: "$table0chain4 * 255" }},
+
+        { dimensions: [207, 26, 226, 2], rect-fill: { a: "$table0chain5 * 255" }},
+        { dimensions: [431, 26, 2, 14], rect-fill: { a: "$table0chain5 * 255" }},
+        { dimensions: [428, 38, 8, 2], rect-fill: { a: "$table0chain5 * 255" }},
+        { dimensions: [431, 66, 2, 13], rect-fill: { a: "$table0chain5 * 255" }},
+        { dimensions: [431, 77, 18, 2], rect-fill: { a: "$table0chain5 * 255" }},
+
+        // Table 1
+        { dimensions: [255, 20, 2, 11], rect-fill: { a: "$table1 * 255" }},
+        { dimensions: [252, 20, 8, 2], rect-fill: { a: "$table1 * 255" }},
+        { dimensions: [255, 0, 2, 4], rect-fill: { a: "$table1 * 255" }},
+        { dimensions: [252, 4, 8, 2], rect-fill: { a: "$table1 * 255" }},
+
+        { dimensions: [63, 29, 194, 2], rect-fill: { a: "$table1chain0 * 255" }},
+        { dimensions: [63, 29, 2, 11], rect-fill: { a: "$table1chain0 * 255" }},
+        { dimensions: [60, 38, 8, 2], rect-fill: { a: "$table1chain0 * 255" }},
+        { dimensions: [63, 66, 2, 13], rect-fill: { a: "$table1chain0 * 255" }},
+
+        { dimensions: [127, 29, 130, 2], rect-fill: { a: "$table1chain1 * 255" }},
+        { dimensions: [127, 29, 2, 11], rect-fill: { a: "$table1chain1 * 255" }},
+        { dimensions: [124, 38, 8, 2], rect-fill: { a: "$table1chain1 * 255" }},
+        { dimensions: [127, 66, 2, 13], rect-fill: { a: "$table1chain1 * 255" }},
+
+        { dimensions: [191, 29, 64, 2], rect-fill: { a: "$table1chain2 * 255" }},
+        { dimensions: [191, 29, 2, 11], rect-fill: { a: "$table1chain2 * 255" }},
+        { dimensions: [188, 38, 8, 2], rect-fill: { a: "$table1chain2 * 255" }},
+        { dimensions: [191, 66, 2, 13], rect-fill: { a: "$table1chain2 * 255" }},
+        
+        { dimensions: [255, 29, 64, 2], rect-fill: { a: "$table1chain3 * 255" }},
+        { dimensions: [319, 29, 2, 11], rect-fill: { a: "$table1chain3 * 255" }},
+        { dimensions: [316, 38, 8, 2], rect-fill: { a: "$table1chain3 * 255" }},
+        { dimensions: [319, 66, 2, 13], rect-fill: { a: "$table1chain3 * 255" }},
+        
+        { dimensions: [255, 29, 128, 2], rect-fill: { a: "$table1chain4 * 255" }},
+        { dimensions: [383, 29, 2, 11], rect-fill: { a: "$table1chain4 * 255" }},
+        { dimensions: [380, 38, 8, 2], rect-fill: { a: "$table1chain4 * 255" }},
+        { dimensions: [383, 66, 2, 13], rect-fill: { a: "$table1chain4 * 255" }},
+        
+        { dimensions: [255, 29, 192, 2], rect-fill: { a: "$table1chain5 * 255" }},
+        { dimensions: [447, 29, 2, 11], rect-fill: { a: "$table1chain5 * 255" }},
+        { dimensions: [444, 38, 8, 2], rect-fill: { a: "$table1chain5 * 255" }},
+        { dimensions: [447, 66, 2, 13], rect-fill: { a: "$table1chain5 * 255" }},
+
+        // Table 2
+        { dimensions: [303, 20, 2, 14], rect-fill: { a: "$table2 * 255" }},
+        { dimensions: [300, 20, 8, 2], rect-fill: { a: "$table2 * 255" }},
+        { dimensions: [303, 0, 2, 4], rect-fill: { a: "$table2 * 255" }},
+        { dimensions: [300, 4, 8, 2], rect-fill: { a: "$table2 * 255" }},
+
+        { dimensions: [79, 32, 226, 2], rect-fill: { a: "$table2chain0 * 255" }},
+        { dimensions: [79, 32, 2, 8], rect-fill: { a: "$table2chain0 * 255" }},
+        { dimensions: [76, 38, 8, 2], rect-fill: { a: "$table2chain0 * 255" }},
+        { dimensions: [79, 66, 2, 13], rect-fill: { a: "$table2chain0 * 255" }},
+        { dimensions: [63, 77, 18, 2], rect-fill: { a: "$table2chain0 * 255" }},
+
+        { dimensions: [143, 32, 160, 2], rect-fill: { a: "$table2chain1 * 255" }},
+        { dimensions: [143, 32, 2, 8], rect-fill: { a: "$table2chain1 * 255" }},
+        { dimensions: [140, 38, 8, 2], rect-fill: { a: "$table2chain1 * 255" }},
+        { dimensions: [143, 66, 2, 13], rect-fill: { a: "$table2chain1 * 255" }},
+        { dimensions: [127, 77, 18, 2], rect-fill: { a: "$table2chain1 * 255" }},
+
+        { dimensions: [207, 32, 96, 2], rect-fill: { a: "$table2chain2 * 255" }},
+        { dimensions: [207, 32, 2, 8], rect-fill: { a: "$table2chain2 * 255" }},
+        { dimensions: [204, 38, 8, 2], rect-fill: { a: "$table2chain2 * 255" }},
+        { dimensions: [207, 66, 2, 13], rect-fill: { a: "$table2chain2 * 255" }},
+        { dimensions: [191, 77, 18, 2], rect-fill: { a: "$table2chain2 * 255" }},
+
+        { dimensions: [303, 32, 32, 2], rect-fill: { a: "$table2chain3 * 255" }},
+        { dimensions: [335, 32, 2, 8], rect-fill: { a: "$table2chain3 * 255" }},
+        { dimensions: [332, 38, 8, 2], rect-fill: { a: "$table2chain3 * 255" }},
+        { dimensions: [335, 66, 2, 13], rect-fill: { a: "$table2chain3 * 255" }},
+        { dimensions: [319, 77, 18, 2], rect-fill: { a: "$table2chain3 * 255" }},
+        
+        { dimensions: [303, 32, 96, 2], rect-fill: { a: "$table2chain4 * 255" }},
+        { dimensions: [399, 32, 2, 8], rect-fill: { a: "$table2chain4 * 255" }},
+        { dimensions: [396, 38, 8, 2], rect-fill: { a: "$table2chain4 * 255" }},
+        { dimensions: [399, 66, 2, 13], rect-fill: { a: "$table2chain4 * 255" }},
+        { dimensions: [383, 77, 18, 2], rect-fill: { a: "$table2chain4 * 255" }},
+        
+        { dimensions: [303, 32, 160, 2], rect-fill: { a: "$table2chain5 * 255" }},
+        { dimensions: [463, 32, 2, 8], rect-fill: { a: "$table2chain5 * 255" }},
+        { dimensions: [460, 38, 8, 2], rect-fill: { a: "$table2chain5 * 255" }},
+        { dimensions: [463, 66, 2, 13], rect-fill: { a: "$table2chain5 * 255" }},
+        { dimensions: [447, 77, 18, 2], rect-fill: { a: "$table2chain5 * 255" }},
+
+        // Chain 0
+        { dimensions: [60, 106, 8, 2], rect-fill: { a: "max($chain0param0, max($chain0param1, $chain0param2)) * 255" }},
+        { dimensions: [63, 106, 2, 8], rect-fill: { a: "max($chain0param0, max($chain0param1, $chain0param2)) * 255" }},
+
+        { dimensions: [44, 124, 8, 2], rect-fill: { a: "$chain0param0 * 255" }},
+        { dimensions: [47, 112, 2, 14], rect-fill: { a: "$chain0param0 * 255" }},
+        { dimensions: [47, 112, 18, 2], rect-fill: { a: "$chain0param0 * 255" }},
+        { dimensions: [47, 152, 2, 13], rect-fill: { a: "$chain0param0 * 255" }},
+        { dimensions: [47, 163, 18, 2], rect-fill: { a: "$chain0param0 * 255" }},
+
+        { dimensions: [108, 124, 8, 2], rect-fill: { a: "$chain0param1 * 255" }},
+        { dimensions: [111, 112, 2, 14], rect-fill: { a: "$chain0param1 * 255" }},
+        { dimensions: [63, 112, 50, 2], rect-fill: { a: "$chain0param1 * 255" }},
+        { dimensions: [111, 152, 2, 13], rect-fill: { a: "$chain0param1 * 255" }},
+        { dimensions: [111, 163, 18, 2], rect-fill: { a: "$chain0param1 * 255" }},
+
+        { dimensions: [172, 124, 8, 2], rect-fill: { a: "$chain0param2 * 255" }},
+        { dimensions: [175, 112, 2, 14], rect-fill: { a: "$chain0param2 * 255" }},
+        { dimensions: [63, 112, 114, 2], rect-fill: { a: "$chain0param2 * 255" }},
+        { dimensions: [175, 152, 2, 13], rect-fill: { a: "$chain0param2 * 255" }},
+        { dimensions: [175, 163, 18, 2], rect-fill: { a: "$chain0param2 * 255" }},
+
+        // Chain 1
+        { dimensions: [124, 106, 8, 2], rect-fill: { a: "max($chain1param0, max($chain1param1, $chain1param2)) * 255" }},
+        { dimensions: [127, 106, 2, 11], rect-fill: { a: "max($chain1param0, max($chain1param1, $chain1param2)) * 255" }},
+
+        { dimensions: [60, 124, 8, 2], rect-fill: { a: "$chain1param0 * 255" }},
+        { dimensions: [63, 115, 2, 11], rect-fill: { a: "$chain1param0 * 255" }},
+        { dimensions: [63, 115, 66, 2], rect-fill: { a: "$chain1param0 * 255" }},
+        { dimensions: [63, 152, 2, 13], rect-fill: { a: "$chain1param0 * 255" }},
+
+        { dimensions: [124, 124, 8, 2], rect-fill: { a: "$chain1param1 * 255" }},
+        { dimensions: [127, 115, 2, 11], rect-fill: { a: "$chain1param1 * 255" }},
+        { dimensions: [127, 152, 2, 13], rect-fill: { a: "$chain1param1 * 255" }},
+
+        { dimensions: [188, 124, 8, 2], rect-fill: { a: "$chain1param2 * 255" }},
+        { dimensions: [191, 115, 2, 11], rect-fill: { a: "$chain1param2 * 255" }},
+        { dimensions: [127, 115, 66, 2], rect-fill: { a: "$chain1param2 * 255" }},
+        { dimensions: [191, 152, 2, 13], rect-fill: { a: "$chain1param2 * 255" }},
+
+        // Chain 2
+        { dimensions: [188, 106, 8, 2], rect-fill: { a: "max($chain2param0, max($chain2param1, $chain2param2)) * 255" }},
+        { dimensions: [191, 106, 2, 14], rect-fill: { a: "max($chain2param0, max($chain2param1, $chain2param2)) * 255" }},
+
+        { dimensions: [76, 124, 8, 2], rect-fill: { a: "$chain2param0 * 255" }},
+        { dimensions: [79, 118, 2, 8], rect-fill: { a: "$chain2param0 * 255" }},
+        { dimensions: [79, 118, 114, 2], rect-fill: { a: "$chain2param0 * 255" }},
+        { dimensions: [79, 152, 2, 13], rect-fill: { a: "$chain2param0 * 255" }},
+        { dimensions: [63, 163, 18, 2], rect-fill: { a: "$chain2param0 * 255" }},
+
+        { dimensions: [140, 124, 8, 2], rect-fill: { a: "$chain2param1 * 255" }},
+        { dimensions: [143, 118, 2, 8], rect-fill: { a: "$chain2param1 * 255" }},
+        { dimensions: [143, 118, 50, 2], rect-fill: { a: "$chain2param1 * 255" }},
+        { dimensions: [143, 152, 2, 13], rect-fill: { a: "$chain2param1 * 255" }},
+        { dimensions: [127, 163, 18, 2], rect-fill: { a: "$chain2param1 * 255" }},
+
+        { dimensions: [204, 124, 8, 2], rect-fill: { a: "$chain2param2 * 255" }},
+        { dimensions: [207, 118, 2, 8], rect-fill: { a: "$chain2param2 * 255" }},
+        { dimensions: [191, 118, 16, 2], rect-fill: { a: "$chain2param2 * 255" }},
+        { dimensions: [207, 152, 2, 13], rect-fill: { a: "$chain2param2 * 255" }},
+        { dimensions: [191, 163, 18, 2], rect-fill: { a: "$chain2param2 * 255" }},
+
+        // Chain 3
+        { dimensions: [316, 106, 8, 2], rect-fill: { a: "max($chain3param0, max($chain3param1, $chain3param2)) * 255" }},
+        { dimensions: [319, 106, 2, 8], rect-fill: { a: "max($chain3param0, max($chain3param1, $chain3param2)) * 255" }},
+
+        { dimensions: [300, 124, 8, 2], rect-fill: { a: "$chain3param0 * 255" }},
+        { dimensions: [303, 112, 2, 14], rect-fill: { a: "$chain3param0 * 255" }},
+        { dimensions: [303, 112, 18, 2], rect-fill: { a: "$chain3param0 * 255" }},
+        { dimensions: [303, 152, 2, 13], rect-fill: { a: "$chain3param0 * 255" }},
+        { dimensions: [303, 163, 18, 2], rect-fill: { a: "$chain3param0 * 255" }},
+
+        { dimensions: [364, 124, 8, 2], rect-fill: { a: "$chain3param1 * 255" }},
+        { dimensions: [367, 112, 2, 14], rect-fill: { a: "$chain3param1 * 255" }},
+        { dimensions: [319, 112, 50, 2], rect-fill: { a: "$chain3param1 * 255" }},
+        { dimensions: [367, 152, 2, 13], rect-fill: { a: "$chain3param1 * 255" }},
+        { dimensions: [367, 163, 18, 2], rect-fill: { a: "$chain3param1 * 255" }},
+
+        { dimensions: [428, 124, 8, 2], rect-fill: { a: "$chain3param2 * 255" }},
+        { dimensions: [431, 112, 2, 14], rect-fill: { a: "$chain3param2 * 255" }},
+        { dimensions: [319, 112, 114, 2], rect-fill: { a: "$chain3param2 * 255" }},
+        { dimensions: [431, 152, 2, 13], rect-fill: { a: "$chain3param2 * 255" }},
+        { dimensions: [431, 163, 18, 2], rect-fill: { a: "$chain3param2 * 255" }},
+
+        // Chain 1
+        { dimensions: [380, 106, 8, 2], rect-fill: { a: "max($chain4param0, max($chain4param1, $chain4param2)) * 255" }},
+        { dimensions: [383, 106, 2, 11], rect-fill: { a: "max($chain4param0, max($chain4param1, $chain4param2)) * 255" }},
+
+        { dimensions: [316, 124, 8, 2], rect-fill: { a: "$chain4param0 * 255" }},
+        { dimensions: [319, 115, 2, 11], rect-fill: { a: "$chain4param0 * 255" }},
+        { dimensions: [319, 115, 66, 2], rect-fill: { a: "$chain4param0 * 255" }},
+        { dimensions: [319, 152, 2, 13], rect-fill: { a: "$chain4param0 * 255" }},
+
+        { dimensions: [380, 124, 8, 2], rect-fill: { a: "$chain4param1 * 255" }},
+        { dimensions: [383, 115, 2, 11], rect-fill: { a: "$chain4param1 * 255" }},
+        { dimensions: [383, 152, 2, 13], rect-fill: { a: "$chain4param1 * 255" }},
+
+        { dimensions: [444, 124, 8, 2], rect-fill: { a: "$chain4param2 * 255" }},
+        { dimensions: [447, 115, 2, 11], rect-fill: { a: "$chain4param2 * 255" }},
+        { dimensions: [383, 115, 66, 2], rect-fill: { a: "$chain4param2 * 255" }},
+        { dimensions: [447, 152, 2, 13], rect-fill: { a: "$chain4param2 * 255" }},
+
+        // Chain 2
+        { dimensions: [444, 106, 8, 2], rect-fill: { a: "max($chain5param0, max($chain5param1, $chain5param2)) * 255" }},
+        { dimensions: [447, 106, 2, 14], rect-fill: { a: "max($chain5param0, max($chain5param1, $chain5param2)) * 255" }},
+
+        { dimensions: [332, 124, 8, 2], rect-fill: { a: "$chain5param0 * 255" }},
+        { dimensions: [335, 118, 2, 8], rect-fill: { a: "$chain5param0 * 255" }},
+        { dimensions: [335, 118, 114, 2], rect-fill: { a: "$chain5param0 * 255" }},
+        { dimensions: [335, 152, 2, 13], rect-fill: { a: "$chain5param0 * 255" }},
+        { dimensions: [319, 163, 18, 2], rect-fill: { a: "$chain5param0 * 255" }},
+
+        { dimensions: [396, 124, 8, 2], rect-fill: { a: "$chain5param1 * 255" }},
+        { dimensions: [399, 118, 2, 8], rect-fill: { a: "$chain5param1 * 255" }},
+        { dimensions: [399, 118, 50, 2], rect-fill: { a: "$chain5param1 * 255" }},
+        { dimensions: [399, 152, 2, 13], rect-fill: { a: "$chain5param1 * 255" }},
+        { dimensions: [383, 163, 18, 2], rect-fill: { a: "$chain5param1 * 255" }},
+
+        { dimensions: [460, 124, 8, 2], rect-fill: { a: "$chain5param2 * 255" }},
+        { dimensions: [463, 118, 2, 8], rect-fill: { a: "$chain5param2 * 255" }},
+        { dimensions: [447, 118, 16, 2], rect-fill: { a: "$chain5param2 * 255" }},
+        { dimensions: [463, 152, 2, 13], rect-fill: { a: "$chain5param2 * 255" }},
+        { dimensions: [447, 163, 18, 2], rect-fill: { a: "$chain5param2 * 255" }},
+
+        // Osc 0 Param 0
+        { dimensions: [63, 163, 2, 13], rect-fill: { a: "$osc0param0 * 255" }},
+        { dimensions: [63, 196, 2, 6], rect-fill: { a: "$osc0param0 * 255" }},
+        { dimensions: [63, 200, 157, 2], rect-fill: { a: "$osc0param0 * 255" }},
+
+        // Osc 0 Param 1
+        { dimensions: [127, 163, 2, 13], rect-fill: { a: "$osc0param1 * 255" }},
+        { dimensions: [127, 196, 2, 6], rect-fill: { a: "$osc0param1 * 255" }},
+        { dimensions: [127, 200, 93, 2], rect-fill: { a: "$osc0param1 * 255" }},
+
+        // Osc 0 Param 2
+        { dimensions: [191, 163, 2, 13], rect-fill: { a: "$osc0param2 * 255" }},
+        { dimensions: [191, 196, 2, 6], rect-fill: { a: "$osc0param2 * 255" }},
+        { dimensions: [191, 200, 29, 2], rect-fill: { a: "$osc0param2 * 255" }},
+
+        // Osc 1 Param 0
+        { dimensions: [319, 163, 2, 13], rect-fill: { a: "$osc1param0 * 255" }},
+        { dimensions: [319, 196, 2, 6], rect-fill: { a: "$osc1param0 * 255" }},
+        { dimensions: [292, 200, 29, 2], rect-fill: { a: "$osc1param0 * 255" }},
+
+        // Osc 1 Param 1
+        { dimensions: [383, 163, 2, 13], rect-fill: { a: "$osc1param1 * 255" }},
+        { dimensions: [383, 196, 2, 6], rect-fill: { a: "$osc1param1 * 255" }},
+        { dimensions: [292, 200, 92, 2], rect-fill: { a: "$osc1param1 * 255" }},
+
+        // Osc 1 Param 2
+        { dimensions: [447, 163, 2, 13], rect-fill: { a: "$osc1param2 * 255" }},
+        { dimensions: [447, 196, 2, 6], rect-fill: { a: "$osc1param2 * 255" }},
+        { dimensions: [292, 200, 156, 2], rect-fill: { a: "$osc1param2 * 255" }},
+
+        // osc 0 combiner
+        { dimensions: [236, 208, 8, 2], rect-fill: { a: "max($osc0combiner0, max($osc0combiner1, $osc0combiner2)) * 255" }},
+        { dimensions: [239, 208, 2, 6], rect-fill: { a: "max($osc0combiner0, max($osc0combiner1, $osc0combiner2)) * 255" }},
+
+        { dimensions: [143, 214, 98, 2], rect-fill: { a: "$osc0combiner0 * 255" }},
+        { dimensions: [143, 214, 2, 12], rect-fill: { a: "$osc0combiner0 * 255" }},
+        { dimensions: [140, 224, 8, 2], rect-fill: { a: "$osc0combiner0 * 255" }},
+
+        { dimensions: [239, 214, 2, 12], rect-fill: { a: "$osc0combiner1 * 255" }},
+        { dimensions: [236, 224, 8, 2], rect-fill: { a: "$osc0combiner1 * 255" }},
+
+        { dimensions: [239, 214, 98, 2], rect-fill: { a: "$osc0combiner2 * 255" }},
+        { dimensions: [335, 214, 2, 12], rect-fill: { a: "$osc0combiner2 * 255" }},
+        { dimensions: [332, 224, 8, 2], rect-fill: { a: "$osc0combiner2 * 255" }},
+
+        // osc 1 combiner
+        { dimensions: [268, 208, 8, 2], rect-fill: { a: "max($osc1combiner0, max($osc1combiner1, $osc1combiner2)) * 255" }},
+        { dimensions: [271, 208, 2, 12], rect-fill: { a: "max($osc1combiner0, max($osc1combiner1, $osc1combiner2)) * 255" }},
+
+        { dimensions: [175, 218, 98, 2], rect-fill: { a: "$osc1combiner0 * 255" }},
+        { dimensions: [175, 218, 2, 8], rect-fill: { a: "$osc1combiner0 * 255" }},
+        { dimensions: [172, 224, 8, 2], rect-fill: { a: "$osc1combiner0 * 255" }},
+
+        { dimensions: [271, 220, 2, 6], rect-fill: { a: "$osc1combiner1 * 255" }},
+        { dimensions: [268, 224, 8, 2], rect-fill: { a: "$osc1combiner1 * 255" }},
+
+        { dimensions: [271, 218, 98, 2], rect-fill: { a: "$osc1combiner2 * 255" }},
+        { dimensions: [367, 218, 2, 8], rect-fill: { a: "$osc1combiner2 * 255" }},
+        { dimensions: [364, 224, 8, 2], rect-fill: { a: "$osc1combiner2 * 255" }},
+
+        // Combiner 0 -> Filter
+        { dimensions: [143, 257, 9, 2], rect-fill: { a: "$combiner0filter0 * 255" }},
+        { dimensions: [143, 257, 2, 7], rect-fill: { a: "$combiner0filter0 * 255" }},
+        { dimensions: [140, 290, 8, 2], rect-fill: { a: "$combiner0filter0 * 255" }},
+        { dimensions: [143, 292, 2, 6], rect-fill: { a: "$combiner0filter0 * 255" }},
+        { dimensions: [123, 296, 22, 2], rect-fill: { a: "$combiner0filter0 * 255" }},
+  
+        { dimensions: [156, 290, 8, 2], rect-fill: { a: "$combiner0filter1 * 255" }},
+        { dimensions: [159, 292, 2, 8], rect-fill: { a: "$combiner0filter1 * 255" }},
+        { dimensions: [126, 299, 35, 2], rect-fill: { a: "$combiner0filter1 * 255" }},
+        
+        { dimensions: [168, 257, 9, 2], rect-fill: { a: "$combiner0filter2 * 255" }},
+        { dimensions: [175, 257, 2, 7], rect-fill: { a: "$combiner0filter2 * 255" }},
+        { dimensions: [172, 290, 8, 2], rect-fill: { a: "$combiner0filter2 * 255" }},
+        { dimensions: [175, 292, 2, 10], rect-fill: { a: "$combiner0filter2 * 255" }},
+        { dimensions: [129, 302, 48, 2], rect-fill: { a: "$combiner0filter2 * 255" }},
+        
+        // Combiner 1 -> Filter
+        { dimensions: [239, 257, 9, 2], rect-fill: { a: "$combiner1filter0 * 255" }},
+        { dimensions: [239, 257, 2, 7], rect-fill: { a: "$combiner1filter0 * 255" }},
+        { dimensions: [236, 290, 8, 2], rect-fill: { a: "$combiner1filter0 * 255" }},
+        { dimensions: [239, 292, 2, 6], rect-fill: { a: "$combiner1filter0 * 255" }},
+        { dimensions: [123, 296, 118, 2], rect-fill: { a: "$combiner1filter0 * 255" }},
+  
+        { dimensions: [252, 290, 8, 2], rect-fill: { a: "$combiner1filter1 * 255" }},
+        { dimensions: [255, 292, 2, 8], rect-fill: { a: "$combiner1filter1 * 255" }},
+        { dimensions: [126, 299, 131, 2], rect-fill: { a: "$combiner1filter1 * 255" }},
+        
+        { dimensions: [264, 257, 9, 2], rect-fill: { a: "$combiner1filter2 * 255" }},
+        { dimensions: [271, 257, 2, 7], rect-fill: { a: "$combiner1filter2 * 255" }},
+        { dimensions: [268, 290, 8, 2], rect-fill: { a: "$combiner1filter2 * 255" }},
+        { dimensions: [271, 292, 2, 10], rect-fill: { a: "$combiner1filter2 * 255" }},
+        { dimensions: [129, 302, 144, 2], rect-fill: { a: "$combiner1filter2 * 255" }},
+        
+        // Combiner 2 -> Filter
+        { dimensions: [335, 257, 9, 2], rect-fill: { a: "$combiner2filter0 * 255" }},
+        { dimensions: [335, 257, 2, 7], rect-fill: { a: "$combiner2filter0 * 255" }},
+        { dimensions: [332, 290, 8, 2], rect-fill: { a: "$combiner2filter0 * 255" }},
+        { dimensions: [335, 292, 2, 6], rect-fill: { a: "$combiner2filter0 * 255" }},
+        { dimensions: [123, 296, 214, 2], rect-fill: { a: "$combiner2filter0 * 255" }},
+  
+        { dimensions: [348, 290, 8, 2], rect-fill: { a: "$combiner2filter1 * 255" }},
+        { dimensions: [351, 292, 2, 8], rect-fill: { a: "$combiner2filter1 * 255" }},
+        { dimensions: [126, 299, 227, 2], rect-fill: { a: "$combiner2filter1 * 255" }},
+        
+        { dimensions: [360, 257, 9, 2], rect-fill: { a: "$combiner2filter2 * 255" }},
+        { dimensions: [367, 257, 2, 7], rect-fill: { a: "$combiner2filter2 * 255" }},
+        { dimensions: [364, 290, 8, 2], rect-fill: { a: "$combiner2filter2 * 255" }},
+        { dimensions: [367, 292, 2, 10], rect-fill: { a: "$combiner2filter2 * 255" }},
+        { dimensions: [129, 302, 240, 2], rect-fill: { a: "$combiner2filter2 * 255" }},
+        
+        // Filter 0 input
+        { dimensions: [123, 296, 2, 66], rect-fill: { a: "max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+        { dimensions: [123, 360, 12, 2], rect-fill: { a: "max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+        { dimensions: [135, 357, 2, 8], rect-fill: { a: "max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+        { dimensions: [167, 360, 7, 2], rect-fill: { a: "max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+        { dimensions: [167, 357, 2, 8], rect-fill: { a: "max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+
+        // Filter 1 input
+        { dimensions: [126, 299, 2, 40], rect-fill: { a: "max($combiner0filter1, max($combiner1filter1, $combiner2filter1)) * 255" }},
+        { dimensions: [126, 338, 10, 2], rect-fill: { a: "max($combiner0filter1, max($combiner1filter1, $combiner2filter1)) * 255" }},
+        { dimensions: [135, 335, 2, 8], rect-fill: { a: "max($combiner0filter1, max($combiner1filter1, $combiner2filter1)) * 255" }},
+        { dimensions: [167, 338, 71, 2], rect-fill: { a: "max($combiner0filter1, max($combiner1filter1, $combiner2filter1)) * 255" }},
+        { dimensions: [167, 335, 2, 8], rect-fill: { a: "max($combiner0filter1, max($combiner1filter1, $combiner2filter1)) * 255" }},
+
+        // Filter 2 input
+        { dimensions: [129, 302, 2, 14], rect-fill: { a: "max($combiner0filter2, max($combiner1filter2, $combiner2filter2)) * 255" }},
+        { dimensions: [129, 316, 8, 2], rect-fill: { a: "max($combiner0filter2, max($combiner1filter2, $combiner2filter2)) * 255" }},
+        { dimensions: [135, 313, 2, 8], rect-fill: { a: "max($combiner0filter2, max($combiner1filter2, $combiner2filter2)) * 255" }},
+        { dimensions: [167, 316, 135, 2], rect-fill: { a: "max($combiner0filter2, max($combiner1filter2, $combiner2filter2)) * 255" }},
+        { dimensions: [167, 313, 2, 8], rect-fill: { a: "max($combiner0filter2, max($combiner1filter2, $combiner2filter2)) * 255" }},
+
+        // Filter topo
+        // Filter 1 - 2
+        { dimensions: [210, 360, 15, 2], rect-fill: { a: "max($filterseries, $filterdiverge) * max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+        { dimensions: [223, 338, 2, 24], rect-fill: { a: "max($filterseries, $filterdiverge) * max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+        { dimensions: [223, 338, 15, 2], rect-fill: { a: "max($filterseries, $filterdiverge) * max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+
+        // Filter 1 - 2 - 3
+        { dimensions: [223, 316, 79, 2], rect-fill: { a: "$filterdiverge * max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+        { dimensions: [223, 316, 2, 24], rect-fill: { a: "$filterdiverge * max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+
+        // Filter 1 - 3
+        { dimensions: [287, 316, 15, 2], rect-fill: { a: "$filterconverge * max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+        { dimensions: [287, 316, 2, 46], rect-fill: { a: "$filterconverge * max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+        { dimensions: [210, 360, 79, 2], rect-fill: { a: "$filterconverge * max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 255" }},
+       
+        // Filter 2 - 3
+        { dimensions: [274, 338, 15, 2], rect-fill: { a: "max($filterconverge * max($combiner0filter1, max($combiner1filter1, $combiner2filter1)), $filterseries * max($combiner0filter0, max($combiner1filter0, max($combiner2filter0, max($combiner0filter1, max($combiner1filter1, $combiner2filter1)))))) * 255" }},
+        { dimensions: [287, 316, 2, 24], rect-fill: { a: "max($filterconverge * max($combiner0filter1, max($combiner1filter1, $combiner2filter1)), $filterseries * max($combiner0filter0, max($combiner1filter0, max($combiner2filter0, max($combiner0filter1, max($combiner1filter1, $combiner2filter1)))))) * 255" }},
+        { dimensions: [287, 316, 15, 2], rect-fill: { a: "max($filterconverge * max($combiner0filter1, max($combiner1filter1, $combiner2filter1)), $filterseries * max($combiner0filter0, max($combiner1filter0, max($combiner2filter0, max($combiner0filter1, max($combiner1filter1, $combiner2filter1)))))) * 255" }},
+
+        // Filter 0 output
+        { dimensions: [375, 357, 2, 8], rect-fill: { a: "max($filter0effect0, max($filter0effect1, $filter0effect2)) * 255" }},
+        { dimensions: [377, 360, 6, 2], rect-fill: { a: "max($filter0effect0, max($filter0effect1, $filter0effect2)) * 255" }},
+        { dimensions: [381, 360, 2, 16], rect-fill: { a: "max($filter0effect0, max($filter0effect1, $filter0effect2)) * 255" }},
+
+        { dimensions: [210, 360, 135, 2], rect-fill: { a: "max($filter0feedback, max($filter0effect0, max($filter0effect1, $filter0effect2))) * 255" }},
+        { dimensions: [343, 357, 2, 8], rect-fill: { a: "max($filter0feedback, max($filter0effect0, max($filter0effect1, $filter0effect2))) * 255" }},
+
+        // Filter 1 output
+        { dimensions: [375, 335, 2, 8], rect-fill: { a: "max($filter1effect0, max($filter1effect1, $filter1effect2)) * 255" }},
+        { dimensions: [377, 338, 9, 2], rect-fill: { a: "max($filter1effect0, max($filter1effect1, $filter1effect2)) * 255" }},
+        { dimensions: [384, 338, 2, 41], rect-fill: { a: "max($filter1effect0, max($filter1effect1, $filter1effect2)) * 255" }},
+
+        { dimensions: [274, 338, 71, 2], rect-fill: { a: "max($filter1feedback, max($filter1effect0, max($filter1effect1, $filter1effect2))) * 255" }},
+        { dimensions: [343, 335, 2, 8], rect-fill: { a: "max($filter1feedback, max($filter1effect0, max($filter1effect1, $filter1effect2))) * 255" }},
+
+        // Filter 2 output
+        { dimensions: [375, 313, 2, 8], rect-fill: { a: "max($filter2effect0, max($filter2effect1, $filter2effect2)) * 255" }},
+        { dimensions: [377, 316, 12, 2], rect-fill: { a: "max($filter2effect0, max($filter2effect1, $filter2effect2)) * 255" }},
+        { dimensions: [387, 316, 2, 66], rect-fill: { a: "max($filter2effect0, max($filter2effect1, $filter2effect2)) * 255" }},
+
+        { dimensions: [338, 316, 7, 2], rect-fill: { a: "max($filter2feedback, max($filter2effect0, max($filter2effect1, $filter2effect2))) * 255" }},
+        { dimensions: [343, 313, 2, 8], rect-fill: { a: "max($filter2feedback, max($filter2effect0, max($filter2effect1, $filter2effect2))) * 255" }},
+
+        // Filter feedback
+        { dimensions: [427, 338, 85, 2], rect-fill: { a: "max($filter0feedback, max($filter1feedback, $filter2feedback)) * 255" }},
+
+        // Filter 0 feedback
+        { dimensions: [375, 360, 20, 2], rect-fill: { a: "$filter0feedback * 255" }},
+        { dimensions: [375, 357, 2, 8], rect-fill: { a: "$filter0feedback * 255" }},
+        { dimensions: [393, 357, 2, 8], rect-fill: { a: "$filter0feedback * 255" }},
+
+        { dimensions: [421, 360, 6, 2], rect-fill: { a: "$filter0feedback * 255" }},
+        { dimensions: [425, 338, 2, 24], rect-fill: { a: "$filter0feedback * 255" }},
+
+        // Filter 1 feedback
+        { dimensions: [375, 338, 20, 2], rect-fill: { a: "$filter1feedback * 255" }},
+        { dimensions: [375, 335, 2, 8], rect-fill: { a: "$filter1feedback * 255" }},
+        { dimensions: [393, 335, 2, 8], rect-fill: { a: "$filter1feedback * 255" }},
+
+        { dimensions: [421, 338, 6, 2], rect-fill: { a: "$filter1feedback * 255" }},
+
+        // Filter 2 feedback
+        { dimensions: [375, 316, 20, 2], rect-fill: { a: "$filter2feedback * 255" }},
+        { dimensions: [375, 313, 2, 8], rect-fill: { a: "$filter2feedback * 255" }},
+        { dimensions: [393, 313, 2, 8], rect-fill: { a: "$filter2feedback * 255" }},
+
+        { dimensions: [421, 316, 6, 2], rect-fill: { a: "$filter2feedback * 255" }},
+        { dimensions: [425, 316, 2, 24], rect-fill: { a: "$filter2feedback * 255" }},
+
+
+        // Effect 0 inputs
+        { dimensions: [143, 374, 240, 2], rect-fill: { a: "$filter0effect0 * 255" }},
+        { dimensions: [143, 374, 2, 12], rect-fill: { a: "$filter0effect0 * 255" }},
+        { dimensions: [140, 386, 8, 2], rect-fill: { a: "$filter0effect0 * 255" }},
+        
+        { dimensions: [159, 377, 227, 2], rect-fill: { a: "$filter1effect0 * 255" }},
+        { dimensions: [159, 377, 2, 9], rect-fill: { a: "$filter1effect0 * 255" }},
+        { dimensions: [156, 386, 8, 2], rect-fill: { a: "$filter1effect0 * 255" }},
+        
+        { dimensions: [175, 380, 214, 2], rect-fill: { a: "$filter2effect0 * 255" }},
+        { dimensions: [175, 380, 2, 6], rect-fill: { a: "$filter2effect0 * 255" }},
+        { dimensions: [172, 386, 8, 2], rect-fill: { a: "$filter2effect0 * 255" }},
+
+        // Effect 1 inputs
+        { dimensions: [239, 374, 144, 2], rect-fill: { a: "$filter0effect1 * 255" }},
+        { dimensions: [239, 374, 2, 12], rect-fill: { a: "$filter0effect1 * 255" }},
+        { dimensions: [236, 386, 8, 2], rect-fill: { a: "$filter0effect1 * 255" }},
+        
+        { dimensions: [255, 377, 131, 2], rect-fill: { a: "$filter1effect1 * 255" }},
+        { dimensions: [255, 377, 2, 9], rect-fill: { a: "$filter1effect1 * 255" }},
+        { dimensions: [252, 386, 8, 2], rect-fill: { a: "$filter1effect1 * 255" }},
+        
+        { dimensions: [271, 380, 118, 2], rect-fill: { a: "$filter2effect1 * 255" }},
+        { dimensions: [271, 380, 2, 6], rect-fill: { a: "$filter2effect1 * 255" }},
+        { dimensions: [268, 386, 8, 2], rect-fill: { a: "$filter2effect1 * 255" }},
+        
+        // Effect 2 inputs
+        { dimensions: [335, 374, 48, 2], rect-fill: { a: "$filter0effect2 * 255" }},
+        { dimensions: [335, 374, 2, 12], rect-fill: { a: "$filter0effect2 * 255" }},
+        { dimensions: [332, 386, 8, 2], rect-fill: { a: "$filter0effect2 * 255" }},
+        
+        { dimensions: [351, 377, 35, 2], rect-fill: { a: "$filter1effect2 * 255" }},
+        { dimensions: [351, 377, 2, 9], rect-fill: { a: "$filter1effect2 * 255" }},
+        { dimensions: [348, 386, 8, 2], rect-fill: { a: "$filter1effect2 * 255" }},
+        
+        { dimensions: [367, 380, 22, 2], rect-fill: { a: "$filter2effect2 * 255" }},
+        { dimensions: [367, 380, 2, 6], rect-fill: { a: "$filter2effect2 * 255" }},
+        { dimensions: [364, 386, 8, 2], rect-fill: { a: "$filter2effect2 * 255" }},
+                
+        // Effect 0 input
+        { dimensions: [123, 430, 2, 66], rect-fill: { a: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [123, 494, 12, 2], rect-fill: { a: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [135, 491, 2, 8], rect-fill: { a: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [123, 430, 38, 2], rect-fill: { a: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [156, 424, 8, 2], rect-fill: { a: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [159, 426, 2, 6], rect-fill: { a: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [167, 494, 7, 2], rect-fill: { a: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [167, 491, 2, 8], rect-fill: { a: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+
+        { dimensions: [143, 414, 2, 4], rect-fill: { a: "$filter0effect0 * 255" }},
+        { dimensions: [143, 416, 10, 2], rect-fill: { a: "$filter0effect0 * 255" }},
+
+        { dimensions: [175, 414, 2, 4], rect-fill: { a: "$filter2effect0 * 255" }},
+        { dimensions: [167, 416, 10, 2], rect-fill: { a: "$filter2effect0 * 255" }},
+
+        // Effect 1 input
+        { dimensions: [126, 433, 2, 40], rect-fill: { a: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 255" }},
+        { dimensions: [126, 472, 10, 2], rect-fill: { a: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 255" }},
+        { dimensions: [135, 469, 2, 8], rect-fill: { a: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 255" }},
+        { dimensions: [126, 433, 131, 2], rect-fill: { a: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 255" }},
+        { dimensions: [252, 424, 8, 2], rect-fill: { a: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 255" }},
+        { dimensions: [255, 426, 2, 9], rect-fill: { a: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 255" }},
+        { dimensions: [167, 472, 71, 2], rect-fill: { a: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 255" }},
+        { dimensions: [167, 469, 2, 8], rect-fill: { a: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 255" }},
+
+        { dimensions: [239, 414, 2, 4], rect-fill: { a: "$filter0effect1 * 255" }},
+        { dimensions: [239, 416, 10, 2], rect-fill: { a: "$filter0effect1 * 255" }},
+
+        { dimensions: [271, 414, 2, 4], rect-fill: { a: "$filter2effect1 * 255" }},
+        { dimensions: [263, 416, 10, 2], rect-fill: { a: "$filter2effect1 * 255" }},
+
+        // Effect 2 input
+        { dimensions: [129, 436, 2, 14], rect-fill: { a: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 255" }},
+        { dimensions: [129, 450, 8, 2], rect-fill: { a: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 255" }},
+        { dimensions: [135, 447, 2, 8], rect-fill: { a: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 255" }},
+        { dimensions: [129, 436, 224, 2], rect-fill: { a: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 255" }},
+        { dimensions: [348, 424, 8, 2], rect-fill: { a: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 255" }},
+        { dimensions: [351, 426, 2, 12], rect-fill: { a: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 255" }},
+        { dimensions: [167, 450, 135, 2], rect-fill: { a: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 255" }},
+        { dimensions: [167, 447, 2, 8], rect-fill: { a: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 255" }},
+
+        { dimensions: [335, 414, 2, 4], rect-fill: { a: "$filter0effect2 * 255" }},
+        { dimensions: [335, 416, 10, 2], rect-fill: { a: "$filter0effect2 * 255" }},
+
+        { dimensions: [367, 414, 2, 4], rect-fill: { a: "$filter2effect2 * 255" }},
+        { dimensions: [359, 416, 10, 2], rect-fill: { a: "$filter2effect2 * 255" }},
+
+        // Effect topo
+        // Effect 1 - 2
+        { dimensions: [210, 494, 15, 2], rect-fill: { a: "max($effectseries, $effectdiverge) * max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [223, 472, 2, 24], rect-fill: { a: "max($effectseries, $effectdiverge) * max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [223, 472, 15, 2], rect-fill: { a: "max($effectseries, $effectdiverge) * max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+
+        // Effect 1 - 2 - 3
+        { dimensions: [223, 450, 79, 2], rect-fill: { a: "$effectdiverge * max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [223, 450, 2, 24], rect-fill: { a: "$effectdiverge * max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+
+        // Effect 1 - 3
+        { dimensions: [287, 450, 15, 2], rect-fill: { a: "$effectconverge * max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [287, 450, 2, 46], rect-fill: { a: "$effectconverge * max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+        { dimensions: [210, 494, 79, 2], rect-fill: { a: "$effectconverge * max($filter0effect0, max($filter1effect0, $filter2effect0)) * 255" }},
+       
+        // Effect 2 - 3
+        { dimensions: [274, 472, 15, 2], rect-fill: { a: "max($effectconverge * max($filter0effect1, max($filter1effect1, $filter2effect1)), $effectseries * max($filter0effect0, max($filter1effect0, max($filter2effect0, max($filter0effect1, max($filter1effect1, $filter2effect1)))))) * 255" }},
+        { dimensions: [287, 450, 2, 24], rect-fill: { a: "max($effectconverge * max($filter0effect1, max($filter1effect1, $filter2effect1)), $effectseries * max($filter0effect0, max($filter1effect0, max($filter2effect0, max($filter0effect1, max($filter1effect1, $filter2effect1)))))) * 255" }},
+        { dimensions: [287, 450, 15, 2], rect-fill: { a: "max($effectconverge * max($filter0effect1, max($filter1effect1, $filter2effect1)), $effectseries * max($filter0effect0, max($filter1effect0, max($filter2effect0, max($filter0effect1, max($filter1effect1, $filter2effect1)))))) * 255" }},
+
+        // Effect 0 output
+        { dimensions: [210, 494, 135, 2], rect-fill: { a: "$effect0out * 255" }},
+        { dimensions: [343, 491, 2, 8], rect-fill: { a: "$effect0out * 255" }},
+        { dimensions: [375, 491, 2, 8], rect-fill: { a: "$effect0out * 255" }},
+        { dimensions: [375, 494, 6, 2], rect-fill: { a: "$effect0out * 255" }},
+        { dimensions: [397, 494, 6, 2], rect-fill: { a: "$effect0out * 255" }},
+        { dimensions: [401, 472, 2, 24], rect-fill: { a: "$effect0out * 255" }},
+
+        // Effect 1 output
+        { dimensions: [274, 472, 71, 2], rect-fill: { a: "$effect1out * 255" }},
+        { dimensions: [343, 469, 2, 8], rect-fill: { a: "$effect1out * 255" }},
+        { dimensions: [375, 469, 2, 8], rect-fill: { a: "$effect1out * 255" }},
+        { dimensions: [375, 472, 6, 2], rect-fill: { a: "$effect1out * 255" }},
+        { dimensions: [397, 472, 6, 2], rect-fill: { a: "$effect1out * 255" }},
+
+        // Effect 2 output
+        { dimensions: [338, 450, 7, 2], rect-fill: { a: "$effect2out * 255" }},
+        { dimensions: [343, 447, 2, 8], rect-fill: { a: "$effect2out * 255" }},
+        { dimensions: [375, 447, 2, 8], rect-fill: { a: "$effect2out * 255" }},
+        { dimensions: [375, 450, 6, 2], rect-fill: { a: "$effect2out * 255" }},
+        { dimensions: [397, 450, 6, 2], rect-fill: { a: "$effect2out * 255" }},
+        { dimensions: [401, 450, 2, 24], rect-fill: { a: "$effect2out * 255" }},
+
+        { dimensions: [403, 472, 109, 2], rect-fill: { a: "max($effect0out, max($effect1out, $effect2out)) * 255" }},
+
+      ]
+    }
+
+    numbers: {
+      extends: components/text-base.json
+      text-align: top-left
+      text-color: {
+        transition: $transition
+        value: $text-color
+      }
+      texts: [
+        { content: "1", position: [205, 8], color: { l: "$table0 * 21 + 39" } },
+        { content: "2", position: [253, 8], color: { l: "$table1 * 21 + 39" } },
+        { content: "3", position: [301, 8], color: { l: "$table2 * 21 + 39" } },
+
+        { content: "1", position: [61, 94], color: { l: "max($table0chain0, max($table1chain0, $table2chain0)) * 21 + 39" } },
+        { content: "2", position: [125, 94], color: { l: "max($table0chain1, max($table1chain1, $table2chain1)) * 21 + 39" } },
+        { content: "3", position: [189, 94], color: { l: "max($table0chain2, max($table1chain2, $table2chain2)) * 21 + 39" } },
+
+        { content: "1", position: [317, 94], color: { l: "max($table0chain3, max($table1chain3, $table2chain3)) * 21 + 39" } },
+        { content: "2", position: [381, 94], color: { l: "max($table0chain4, max($table1chain4, $table2chain4)) * 21 + 39" } },
+        { content: "3", position: [445, 94], color: { l: "max($table0chain5, max($table1chain5, $table2chain5)) * 21 + 39" } },
+
+        { content: "1", position: [45, 42], color: { l: "$table0chain0 * 21 + 39" } },
+        { content: "2", position: [61, 42], color: { l: "$table1chain0 * 21 + 39" } },
+        { content: "3", position: [77, 42], color: { l: "$table2chain0 * 21 + 39" } },
+        { content: "1", position: [109, 42], color: { l: "$table0chain1 * 21 + 39" } },
+        { content: "2", position: [125, 42], color: { l: "$table1chain1 * 21 + 39" } },
+        { content: "3", position: [141, 42], color: { l: "$table2chain1 * 21 + 39" } },
+        { content: "1", position: [173, 42], color: { l: "$table0chain2 * 21 + 39" } },
+        { content: "2", position: [189, 42], color: { l: "$table1chain2 * 21 + 39" } },
+        { content: "3", position: [205, 42], color: { l: "$table2chain2 * 21 + 39" } },
+
+        { content: "1", position: [301, 42], color: { l: "$table0chain3 * 21 + 39" } },
+        { content: "2", position: [317, 42], color: { l: "$table1chain3 * 21 + 39" } },
+        { content: "3", position: [333, 42], color: { l: "$table2chain3 * 21 + 39" } },
+        { content: "1", position: [365, 42], color: { l: "$table0chain4 * 21 + 39" } },
+        { content: "2", position: [381, 42], color: { l: "$table1chain4 * 21 + 39" } },
+        { content: "3", position: [397, 42], color: { l: "$table2chain4 * 21 + 39" } },
+        { content: "1", position: [429, 42], color: { l: "$table0chain5 * 21 + 39" } },
+        { content: "2", position: [445, 42], color: { l: "$table1chain5 * 21 + 39" } },
+        { content: "3", position: [461, 42], color: { l: "$table2chain5 * 21 + 39" } },
+
+        { content: "1", position: [45, 128], color: { l: "$chain0param0 * 21 + 39" } },
+        { content: "2", position: [61, 128], color: { l: "$chain1param0 * 21 + 39" } },
+        { content: "3", position: [77, 128], color: { l: "$chain2param0 * 21 + 39" } },
+        { content: "1", position: [109, 128], color: { l: "$chain0param1 * 21 + 39" } },
+        { content: "2", position: [125, 128], color: { l: "$chain1param1 * 21 + 39" } },
+        { content: "3", position: [141, 128], color: { l: "$chain2param1 * 21 + 39" } },
+        { content: "1", position: [173, 128], color: { l: "$chain0param2 * 21 + 39" } },
+        { content: "2", position: [189, 128], color: { l: "$chain1param2 * 21 + 39" } },
+        { content: "3", position: [205, 128], color: { l: "$chain2param2 * 21 + 39" } },
+
+        { content: "1", position: [301, 128], color: { l: "$chain3param0 * 21 + 39" } },
+        { content: "2", position: [317, 128], color: { l: "$chain4param0 * 21 + 39" } },
+        { content: "3", position: [333, 128], color: { l: "$chain5param0 * 21 + 39" } },
+        { content: "1", position: [365, 128], color: { l: "$chain3param1 * 21 + 39" } },
+        { content: "2", position: [381, 128], color: { l: "$chain4param1 * 21 + 39" } },
+        { content: "3", position: [397, 128], color: { l: "$chain5param1 * 21 + 39" } },
+        { content: "1", position: [429, 128], color: { l: "$chain3param2 * 21 + 39" } },
+        { content: "2", position: [445, 128], color: { l: "$chain4param2 * 21 + 39" } },
+        { content: "3", position: [461, 128], color: { l: "$chain5param2 * 21 + 39" } },
+
+        { content: "1", position: [237, 197], color: { l: "$osc0 * 21 + 39" } },
+        { content: "2", position: [269, 197], color: { l: "$osc1 * 21 + 39" } },
+
+        // Osc -> Combiner
+        { content: "1", position: [141, 228], color: { l: "$osc0combiner0 * 21 + 39" } },
+        { content: "2", position: [173, 228], color: { l: "$osc1combiner0 * 21 + 39" } },
+
+        { content: "1", position: [237, 228], color: { l: "$osc0combiner1 * 21 + 39" } },
+        { content: "2", position: [269, 228], color: { l: "$osc1combiner1 * 21 + 39" } },
+
+        { content: "1", position: [333, 228], color: { l: "$osc0combiner2 * 21 + 39" } },
+        { content: "2", position: [365, 228], color: { l: "$osc1combiner2 * 21 + 39" } },
+
+        // Combiner -> Filter
+        { content: "1", position: [141, 278], color: { l: "$combiner0filter0 * 21 + 39" } },
+        { content: "2", position: [157, 278], color: { l: "$combiner0filter1 * 21 + 39" } },
+        { content: "3", position: [173, 278], color: { l: "$combiner0filter2 * 21 + 39" } },
+
+        { content: "1", position: [237, 278], color: { l: "$combiner1filter0 * 21 + 39" } },
+        { content: "2", position: [253, 278], color: { l: "$combiner1filter1 * 21 + 39" } },
+        { content: "3", position: [269, 278], color: { l: "$combiner1filter2 * 21 + 39" } },
+
+        { content: "1", position: [333, 278], color: { l: "$combiner2filter0 * 21 + 39" } },
+        { content: "2", position: [349, 278], color: { l: "$combiner2filter1 * 21 + 39" } },
+        { content: "3", position: [365, 278], color: { l: "$combiner2filter2 * 21 + 39" } },
+
+        // Filter
+        { content: "1", position: [141, 356], color: { l: "max($combiner0filter0, max($combiner1filter0, $combiner2filter0)) * 21 + 39" } },
+        { content: "2", position: [141, 334], color: { l: "max($combiner0filter1, max($combiner1filter1, $combiner2filter1)) * 21 + 39" } },
+        { content: "3", position: [141, 312], color: { l: "max($combiner0filter2, max($combiner1filter2, $combiner2filter2)) * 21 + 39" } },
+        
+        { content: "1", position: [365, 356], color: { l: "max($filter0feedback, max($filter0effect0, max($filter0effect1, $filter0effect2))) * 21 + 39" } },
+        { content: "2", position: [365, 334], color: { l: "max($filter1feedback, max($filter1effect0, max($filter1effect1, $filter1effect2))) * 21 + 39" } },
+        { content: "3", position: [365, 312], color: { l: "max($filter2feedback, max($filter2effect0, max($filter2effect1, $filter2effect2))) * 21 + 39" } },
+
+        // Filter feedback
+        { content: "1", position: [399, 356], color: { l: "$filter0feedback * 21 + 39" } },
+        { content: "2", position: [399, 334], color: { l: "$filter1feedback * 21 + 39" } },
+        { content: "3", position: [399, 312], color: { l: "$filter2feedback * 21 + 39" } },
+
+        // Filter -> Effect
+        { content: "1", position: [141, 390], color: { l: "$filter0effect0 * 21 + 39" } },
+        { content: "2", position: [157, 390], color: { l: "$filter1effect0 * 21 + 39" } },
+        { content: "3", position: [173, 390], color: { l: "$filter2effect0 * 21 + 39" } },
+
+        { content: "1", position: [237, 390], color: { l: "$filter0effect1 * 21 + 39" } },
+        { content: "2", position: [253, 390], color: { l: "$filter1effect1 * 21 + 39" } },
+        { content: "3", position: [269, 390], color: { l: "$filter2effect1 * 21 + 39" } },
+
+        { content: "1", position: [333, 390], color: { l: "$filter0effect2 * 21 + 39" } },
+        { content: "2", position: [349, 390], color: { l: "$filter1effect2 * 21 + 39" } },
+        { content: "3", position: [365, 390], color: { l: "$filter2effect2 * 21 + 39" } },
+
+        // Effect
+        { content: "1", position: [157, 412], color: { l: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 21 + 39" } },
+        { content: "2", position: [253, 412], color: { l: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 21 + 39" } },
+        { content: "3", position: [349, 412], color: { l: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 21 + 39" } },
+        
+        // Effect
+        { content: "1", position: [141, 490], color: { l: "max($filter0effect0, max($filter1effect0, $filter2effect0)) * 21 + 39" } },
+        { content: "2", position: [141, 468], color: { l: "max($filter0effect1, max($filter1effect1, $filter2effect1)) * 21 + 39" } },
+        { content: "3", position: [141, 446], color: { l: "max($filter0effect2, max($filter1effect2, $filter2effect2)) * 21 + 39" } },
+        
+        { content: "1", position: [365, 490], color: { l: "$effect0out * 21 + 39" } },
+        { content: "2", position: [365, 468], color: { l: "$effect1out * 21 + 39" } },
+        { content: "3", position: [365, 446], color: { l: "$effect2out * 21 + 39" } },
+
+      ]
+    }
+  }
+}
+foreground: {}
+
+// ------------------------------------------------
+
+$toggle: {
+  rect-dimensions: [3, 3, 8, 8] 
+  rects: [{
+    rect-fill: $main-color-dark
+  }, {
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      a: $value * 255
+    }
+  }]
+}
+
+// ------------------------------------------------
+
+$topology: {
+  layers: {
+    0: {
+      if: $index == 0
+      rect-fill: {
+        transition: $transition
+        value: $main-color-dark
+        selected: $main-color
+      }
+      rects: [
+        [4, 10, 4, 4]
+        [10, 10, 4, 4]
+        [16, 10, 4, 4]
+      ]
+    },
+    1: {
+      if: $index == 1
+      rect-fill: {
+        transition: $transition
+        value: $main-color-dark
+        selected: $main-color
+      }
+      rects: [
+        [3, 5, 2, 14]
+        [3, 5, 5, 2]
+        [3, 11, 5, 2]
+        [3, 17, 5, 2]
+        [10, 4, 4, 4]
+        [10, 10, 4, 4]
+        [10, 16, 4, 4]
+        [19, 5, 2, 14]
+        [16, 5, 5, 2]
+        [16, 11, 5, 2]
+        [16, 17, 5, 2]
+      ]
+    }
+    2: {
+      if: $index == 2
+      rect-fill: {
+        transition: $transition
+        value: $main-color-dark
+        selected: $main-color
+      }
+      rects: [
+        [11, 5, 2, 12]
+        [11, 5, 4, 2]
+        [9, 11, 4, 2]
+        [11, 17, 4, 2]
+        [3, 10, 4, 4]
+        [17, 4, 4, 4]
+        [17, 16, 4, 4]
+      ]
+    }
+    3: {
+      if: $index == 3
+      rect-fill: {
+        transition: $transition
+        value: $main-color-dark
+        selected: $main-color
+      }
+      rects: [
+        [11, 5, 2, 12]
+        [9, 5, 4, 2]
+        [11, 11, 4, 2]
+        [9, 17, 4, 2]
+        [17, 10, 4, 4]
+        [3, 4, 4, 4]
+        [3, 16, 4, 4]
+      ]
+    }
+  }
+}
+
+// ------------------------------------------------
+
+$combiner: {
+  image: images/combine-type.png
+  frames: 13
+  frames-per-row: 13
+
+  dropdown: {
+    $icons: images/combine-type.png
+    $nof-icons: 13
+    $icon-size: 14
+    extends: components/icon-dropdown.json
+  }
+}
+
+// ------------------------------------------------
+
+feedback: {
+  toggle: $toggle
+
+  delay: components/param/display-value.json
+}
+
+// ------------------------------------------------
+
+effect: {
+  toggle: $toggle
+  topology: $topology
+  
+  pre-level: components/param/tiny-knob.json
+  post-level: components/param/tiny-knob.json
+}
+
+filter: {
+  topology: $topology
+  effect: {
+    toggle: $toggle
+  }
+
+  pre-level: components/param/tiny-knob.json
+  post-level: components/param/tiny-knob.json
+}
+
+// ------------------------------------------------
+
+combiner: {
+  toggle: $toggle
+  combiner: $combiner
+  level: components/param/tiny-knob.json
+
+  filter: {
+    toggle: $toggle
+  }
+}
+
+// ------------------------------------------------
+
+table: {
+  button: {
+    background-color: {
+      transition: $transition
+      value: [255, 0]
+      hovering: [255, 10]
+    }
+  }
+}
+
+oscillator: {
+  toggle: $toggle
+
+  spectral-chain: {
+    toggle: $toggle
+    layered-toggle: components/layered-toggle.json
+    combiner: components/param/spectral-combiner.json
+    button: {
+      background-color: {
+        transition: $transition
+        value: [255, 0]
+        hovering: [255, 10]
+      }
+    }
+  }
+
+  spectral-param: {
+    toggle: $toggle
+    layered-toggle: components/layered-toggle.json
+    combiner: components/param/spectral-combiner.json
+    button: {
+      background-color: {
+        transition: $transition
+        value: [255, 0]
+        hovering: [255, 10]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

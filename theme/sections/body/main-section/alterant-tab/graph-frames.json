@@ -1,0 +1,14 @@
+
+// ------------------------------------------------
+
+background: {
+  background-color: $display-color
+  rect: {
+    dimensions: [0, 20, 512, 20]
+    fill: $display-dark-color
+  }
+}
+
+extends: components/list/list.json
+
+// ------------------------------------------------

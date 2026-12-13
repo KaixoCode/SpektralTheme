@@ -1,0 +1,26 @@
+
+// ------------------------------------------------
+
+extends: [
+  components/param/param.json
+  components/text-base.json
+]
+
+// ------------------------------------------------
+
+value-position: [0, 15]
+text: $value
+text-color: $dark-text-color
+text-align: center
+text-position: [0, 15]
+layers: {
+  name: {
+    extends: components/text-base.json
+    text: Grid
+    text-color: $text-color
+    text-align: center
+    text-position: [0, -2]
+  }
+}
+
+// ------------------------------------------------

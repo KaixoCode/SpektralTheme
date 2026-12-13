@@ -1,0 +1,16 @@
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    images: [{
+      image: images/background-cable.png
+      image-color: $cable-color
+    }, {
+      image: images/background-cable-transition.png
+      image-color: $cable-transition-color
+    }]
+  }
+}
+
+// ------------------------------------------------

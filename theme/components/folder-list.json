@@ -1,0 +1,103 @@
+
+// ------------------------------------------------
+
+scrollbar: components/scrollbar.json
+
+// ------------------------------------------------
+
+$folder: {
+  extends: components/text-base.json
+  image: images/bank-icon.png
+  image-color: $text-color
+  image-position: [4, 0]
+  text: $text
+  text-align: center-left
+  text-position: [28, 0]
+  text-overflow: dots
+  background-color: {
+    transition: $transition
+    value: $main-color
+    a: {
+      value: 0
+      hovering: 20
+      selected: 20
+    }
+  }
+  
+  rect-dimensions: [0, 0, 2, "$height"]
+  rect-fill: {
+    transition: $transition
+    value: $main-color-dark
+    hovering: $main-color
+    selected: $main-color
+  }
+}
+
+// ------------------------------------------------
+
+all: {
+  extends: $folder
+  image: images/all-presets-icon.png
+}
+
+factory: {
+  extends: $folder
+  image: images/factory-bank-icon.png
+}
+
+favorite: {
+  extends: $folder
+  image: images/favorite-button.png
+}
+
+user: {
+  extends: $folder
+  image: images/user-bank-icon.png
+}
+
+folder: {
+  extends: $folder
+  
+  remove: {
+    image: images/remove.png
+    image-color: {
+      transition: $transition
+      value: $dark-text-color
+      hovering: $text-color
+    }
+  }
+}
+
+add-folder: {
+  extends: components/text-base.json
+  text: "Add Folder"
+  text-align: center-left
+  text-position: [28, 2]
+  background-color: {
+    transition: $transition
+    value: $main-color
+    a: {
+      value: 0
+      hovering: 20
+      selected: 20
+    }
+  }
+  rect-dimensions: [0, 0, 2, "$height"]
+  rect-fill: {
+    transition: $transition
+    value: $main-color-dark
+    hovering: $main-color
+    selected: $main-color
+  }
+
+  layers: {
+    dots: {
+      extends: components/text-base.json
+      text: "..."
+      text-align: center-left
+      text-position: [10, 2]
+    }
+  }
+}
+
+// ------------------------------------------------

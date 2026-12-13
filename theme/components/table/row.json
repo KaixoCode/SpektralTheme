@@ -1,0 +1,9 @@
+
+// ------------------------------------------------
+
+extends: components/text-base.json
+text: $value
+text-align: center-left
+text-position: [8, 2]
+
+// ------------------------------------------------

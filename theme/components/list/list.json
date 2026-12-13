@@ -1,0 +1,31 @@
+
+// ------------------------------------------------
+
+scrollbar: components/horizontal-scrollbar.json
+frame: components/list/frame.json
+
+// ------------------------------------------------
+
+add-frame: {
+  rect-fill: {
+    value: $dark-text-color
+    hovering: $text-color
+  }
+  rects: [
+    [4, 9, 12, 2]
+    [9, 4, 2, 12]
+  ]
+}
+
+add-frames: {
+  extends: components/text-area.json
+
+  background: {
+    rect-stroke: $tooltip-border-color
+    rect-stroke-weight: 2
+    rect-dimensions: [0, 0, "$width", "$height"]
+    rect-fill: $tooltip-background-color
+  }
+}
+
+// ------------------------------------------------

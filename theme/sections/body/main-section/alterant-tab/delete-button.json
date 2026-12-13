@@ -1,0 +1,28 @@
+
+// ------------------------------------------------
+
+rect-dimensions: [4, 4, 10, 10]
+rect-fill: {
+  transition: $transition
+  value: [0, 0]
+  hovering: [25]
+}
+
+// ------------------------------------------------
+
+layers: {
+  cross: {
+    image: images/close-button.png
+    image-align: center
+    image-color: {
+      transition: $transition
+      value: [0, 0]
+      hovering: {
+        value: $text-color
+        a: 255
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

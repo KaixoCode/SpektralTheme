@@ -1,0 +1,42 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  led-background: {
+    rect-dimensions: [0, 0, 344, 16]
+    rect-fill: {
+      value: $main-color-dark
+      a: 80
+    }
+  }
+
+  led: {
+    rect-dimensions: ["$value * 344 - 2", 0, 4, 16]
+    rect-fill: $main-color
+  }
+
+  modulation-light: {
+    if: $modulations != 0
+    rect-dimensions: ["$modulated-value * 344 - 2", 0, 4, 16]
+    rect-fill: {
+      value: $modulation-color
+      disabled: $disabled
+    }
+  }
+
+  modulating-light: {
+    $mod-x: 0
+    $mod-y: 0
+    $mod-width: 344
+    $mod-height: 16
+    extends: components/modulating-overlay.json
+  }
+
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

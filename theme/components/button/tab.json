@@ -1,0 +1,21 @@
+
+// ------------------------------------------------
+
+$sign-width: 44
+$sign-height: 44
+extends: components/button/tab-top.json
+
+layers: {
+  slots: {}
+
+  handle: {
+    layers: {
+      connect: {}
+      sign: {}
+      number: {}
+      icon: {}
+    }
+  }
+}
+
+// ------------------------------------------------

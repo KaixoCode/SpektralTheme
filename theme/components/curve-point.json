@@ -1,0 +1,23 @@
+
+// ------------------------------------------------
+
+extends: components/point.json
+
+// ------------------------------------------------
+
+rect-size: {
+  transition: $transition
+  value: [4, 4]
+  hovering: [8, 8]
+}
+
+layers: {
+  center: {
+    rect: {
+      align: center
+      fill: $main-color
+      size: [2, 2]
+    }
+  }
+}
+// ------------------------------------------------

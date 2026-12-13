@@ -1,0 +1,45 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  roller: {
+    translate: {
+      transition: $transition
+      value: [0, 0]
+      hovering: [0, "$hover-translate"]
+    }
+    layers: {
+      center: {
+        translate: $roller-position
+        rects: [{
+          dimensions: [0, 0, 56, 56]
+          fill: $wheel-border-color
+        }, {
+          dimensions: [4, 4, 48, 48]
+          fill: $wheel-light-color
+        }, {
+          dimensions: [12, 12, 32, 32]
+          fill: $wheel-border-color
+        }]
+      }
+      
+      wheel: {
+        link: $value
+        translate: $roller-position
+        images: [{
+          frames: 8
+          frames-per-row: 8
+          frames-repeat: 10
+          image-color: $wheel-dark-color
+          image: images/big-wheel-dark.png
+        }]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

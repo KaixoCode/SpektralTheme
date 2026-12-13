@@ -1,0 +1,32 @@
+
+// ------------------------------------------------
+
+theme-name: Default
+
+// ------------------------------------------------
+
+variables: variables.json
+
+// ------------------------------------------------
+
+body: sections/body.json
+
+// ------------------------------------------------
+
+licencing: sections/licencing.json
+vumeter: components/vumeter.json
+parameter-modulation-tooltip: { background: {} }
+parameter-value-tooltip: components/text-area.json
+modulation-dragable: components/modulation-dragable.json
+spekpal: components/spekpal.json
+import-file: sections/import-file.json
+piano: sections/piano.json
+context-menu: components/context-menu.json
+save-to-library-view: sections/save-to-library-view.json
+browser-view: sections/browser-view.json
+
+// ------------------------------------------------
+
+demo: images/demo.png
+
+// ------------------------------------------------

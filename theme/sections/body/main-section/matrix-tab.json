@@ -1,0 +1,78 @@
+
+// ------------------------------------------------
+
+background: {
+  background-color: $display-dark-color
+  rect-fill: $display-color
+  rects:[
+    [8, 24, 496, 44]
+  ]
+}
+
+foreground: {}
+
+// ------------------------------------------------
+
+tab-button: {
+  $tab-content: [ "Env", "LFO", "MIDI", "Macro", "MPE", "Spectral" ]
+  extends: components/button/small-tab.json
+}
+
+// ------------------------------------------------
+
+scrollbar: components/scrollbar.json
+
+// ------------------------------------------------
+
+$macro-source-knob: {
+  extends: components/param/modulation-amount.json
+  layers: {
+    name: {
+      text: $short-name
+    }
+  }
+}
+
+sources: {
+  envelope1: components/param/modulation-amount.json
+  envelope2: components/param/modulation-amount.json
+  envelope3: components/param/modulation-amount.json
+  envelope4: components/param/modulation-amount.json
+  envelope5: components/param/modulation-amount.json
+  lfo1: components/param/modulation-amount-bi.json
+  lfo2: components/param/modulation-amount-bi.json
+  lfo3: components/param/modulation-amount-bi.json
+  lfo4: components/param/modulation-amount-bi.json
+  lfo5: components/param/modulation-amount-bi.json
+  spectral1: components/param/modulation-amount-bi.json
+  spectral2: components/param/modulation-amount-bi.json
+  spectral3: components/param/modulation-amount-bi.json
+  spectral4: components/param/modulation-amount-bi.json
+  spectral5: components/param/modulation-amount-bi.json
+  velocity: components/param/modulation-amount.json
+  note: components/param/modulation-amount-bi.json
+  pitch-bend: components/param/modulation-amount-bi.json
+  aftertouch: components/param/modulation-amount.json
+  mod-wheel: components/param/modulation-amount.json
+  macro1: $macro-source-knob
+  macro2: $macro-source-knob
+  macro3: $macro-source-knob
+  macro4: $macro-source-knob
+  random: components/param/modulation-amount-bi.json
+  mpe-pitch: components/param/modulation-amount-bi.json
+  mpe-pressure: components/param/modulation-amount.json
+  mpe-timbre: components/param/modulation-amount.json
+  random-discrete: components/param/modulation-amount-bi.json
+}
+
+// ------------------------------------------------
+
+meta-data: sections/body/main-section/matrix-tab/meta-data.json
+mod-routing: sections/body/main-section/matrix-tab/mod-routing.json
+
+// ------------------------------------------------
+
+modulation: components/param/matrix-modulation.json
+parameter: components/param/matrix-parameter.json
+
+// ------------------------------------------------

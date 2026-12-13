@@ -1,0 +1,108 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-fill: $display-color
+  rects: [
+    [16, 348, 264, 136]
+  ]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+exciter-display: {
+  stroke: {
+    value: $main-color
+    disabled: $disabled
+  }
+  fill: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      a: 64
+      disabled: {
+        value: $disabled
+        a: 64
+      }
+    }, {
+      value: $main-color
+      a: 48
+      disabled: {
+        value: $disabled
+        a: 48
+      }
+    }]
+  }
+  stroke-weight: 2
+}
+
+// ------------------------------------------------
+
+parameters: {
+  decay: components/param/display-value.json
+  frequency-stretch: components/param/display-value.json
+  exciter: components/modulation-overlay.json
+  brightness: components/param/display-value.json
+  freeze: components/param/display-value.json
+
+  frequency-link: {
+    extends: components/param/display-value-bi.json
+    translate: [0, -4]
+    layers: {
+      overlay: {
+        translate: [0, 4]
+      }
+    }
+  }
+
+  decay-link: {
+    extends: components/param/display-value.json
+    translate: [0, -4]
+    layers: {
+      overlay: {
+        translate: [0, 4]
+      }
+    }
+  }
+
+  output-link: {
+    extends: components/param/display-value.json
+    layers: {
+      name: {
+        text: Out Link
+      }
+    }
+  }
+
+  input-link: {
+    extends: components/param/display-value.json
+    layers: {
+      name: {
+        text: In Link
+      }
+    }
+  }
+
+  exciter-type: {
+    extends: [
+      components/param/param.json
+      components/text-base.json
+    ]
+    text: $value Exciter 
+    text-align: center
+  }
+
+  frequency-link-on-trigger: {
+    $toggle-name: Trigger
+    extends: components/param/toggle/display.json
+  }
+
+  decay-link-on-trigger: {
+    $toggle-name: Trigger
+    extends: components/param/toggle/display.json
+  }
+}
+
+// ------------------------------------------------

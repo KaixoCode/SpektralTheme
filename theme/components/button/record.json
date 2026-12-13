@@ -1,0 +1,39 @@
+
+// ------------------------------------------------
+
+$sign-width: 44
+$sign-height: 44
+extends: components/button/tab-left.json
+
+// ------------------------------------------------
+
+context-menu: {
+  button: components/button/simple.json
+}
+
+// ------------------------------------------------
+
+layers: {
+  slots: {}
+
+  handle: {
+    layers: {
+      connect: {}
+
+      sign: {
+        layers: {
+          light: {
+            extends: components/toggle-light/red.json
+          }
+        }
+      }
+
+      icon: {
+        image-position: [16, 16]
+        image: images/record-icon.png
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

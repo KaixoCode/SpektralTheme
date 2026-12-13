@@ -1,0 +1,21 @@
+
+// ------------------------------------------------
+
+background: {
+  layers: {
+    cable: {
+      rect-dimensions: [0, 31, "$width", 2]
+      rects: [{
+        rect-fill: $main-color-dark
+      }, {
+        rect-fill: {
+          transition: $transition
+          value: $main-color
+          a: $value * 255
+        }
+      }]
+    }
+  }
+}
+
+// ------------------------------------------------

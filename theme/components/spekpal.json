@@ -1,0 +1,345 @@
+
+// ------------------------------------------------
+
+shadow: {
+  image: images/shadow.png
+  image-edges: [15, 15, 15, 15]
+}
+
+// ------------------------------------------------
+
+sign: components/tooltip.json
+
+// ------------------------------------------------
+
+$head-size: [40, 22]
+$head-pos: [2, 8]
+$body-size: [20, 18]
+$left-arm-pos: [10, 34]
+$right-arm-pos: [30, 34]
+
+$light-pos: 0
+$mouth-pos: 0
+$eyes-pos: 0
+$eyes-background-pos: 0
+$eyes-closed: 0
+$light-off: 0
+
+$robot: {
+  rects: [{ // Body
+    position: [12, 18]
+    size: $body-size
+    fill: $spekpal-body-fill
+    stroke: $spekpal-body-stroke
+    stroke-weight: 4
+  }, { // antenna
+    position: [16, 0]
+    size: [4, 12]
+    fill: $spekpal-antenna-fill
+  }, { // antenna
+    position: [24, 0]
+    size: [4, 12]
+    fill: $spekpal-antenna-fill
+  }, { // antenna
+    position: [32, 0]
+    size: [4, 12]
+    fill: $spekpal-antenna-fill
+  }, { // Head
+    position: $head-pos
+    size: $head-size
+    fill: $spekpal-head-fill
+    stroke: $spekpal-head-stroke
+    stroke-weight: 4
+  }, { // Left arm
+    position: $left-arm-pos
+    size: [4, 4]
+    fill: $spekpal-arm-fill
+  }, { // Right arm
+    position: $right-arm-pos
+    size: [4, 4]
+    fill: $spekpal-arm-fill
+  }, { // Left eye background
+    position: [12, "16 + $eyes-background-pos"]
+    size: [4, "4 - $eyes-closed * 6"]
+    fill: $spekpal-eye-background
+  }, { // Right eye background
+    position: [28, "16 + $eyes-background-pos"]
+    size: [4, "4 - $eyes-closed * 6"]
+    fill: $spekpal-eye-background
+  }, { // Mouth
+    position: [20, "19 - $mouth-pos"]
+    size: [4, 2]
+    fill: $spekpal-mouth-fill
+  }, { // Left eye fill
+    position: [12, "16 + $eyes-closed * 6 + $eyes-pos"]
+    size: [4, "4 - $eyes-closed * 6"]
+    fill: $spekpal-eye-fill
+  }, { // Right eye fill
+    position: [28, "16 + $eyes-closed * 6 + $eyes-pos"]
+    size: [4, "4 - $eyes-closed * 6"]
+    fill: $spekpal-eye-fill
+  }]
+
+  layers: {
+    light-border: {
+      translate: [0, "14 + $light-pos"]
+      rect: { // Head light border
+        position: $head-pos
+        size: [12, 8]
+        fill: $spekpal-head-stroke
+      }
+    }
+    light-background: {
+      translate: [0, "18 + $light-pos"]
+      rect: { // Head light
+        position: $head-pos
+        size: [8, 4]
+        fill: $toggle-dark-color
+      }
+    }
+    light: {
+      translate: [0, "18 + $light-pos"]
+      rect: { // Head light
+        position: $head-pos
+        size: [8, 4]
+        fill: {
+          value: $toggle-color
+          a: "255 - 255 * $light-off"
+        }
+      }
+    }
+  }
+}
+
+visuals: {
+  front: $robot
+
+  left: {
+    rects: [{ // Body
+      position: [16, 24]
+      size: [14, 12]
+      fill: $spekpal-body-fill
+      stroke: $spekpal-body-stroke
+      stroke-weight: 4
+    }, { // antenna
+      position: [14, 0]
+      size: [4, 12]
+      fill: $spekpal-antenna-fill
+    }, { // Head
+      position: [10, 8]
+      size: [24, 22]
+      fill: $spekpal-head-fill
+      stroke: $spekpal-head-stroke
+      stroke-weight: 4
+    }, { // arm
+      position: [14, 34]
+      size: [4, 4]
+      fill: $spekpal-arm-fill
+    }, { // eye fill
+      position: [14, 16]
+      size: [4, 4]
+      fill: $spekpal-eye-fill
+    }]
+  }
+
+  right: {
+    rects: [{ // Body
+      position: [14, 24]
+      size: [14, 12]
+      fill: $spekpal-body-fill
+      stroke: $spekpal-body-stroke
+      stroke-weight: 4
+    }, { // antenna
+      position: [26, 0]
+      size: [4, 12]
+      fill: $spekpal-antenna-fill
+    }, { // Head
+      position: [10, 8]
+      size: [24, 22]
+      fill: $spekpal-head-fill
+      stroke: $spekpal-head-stroke
+      stroke-weight: 4
+    }, { // arm
+      position: [26, 34]
+      size: [4, 4]
+      fill: $spekpal-arm-fill
+    }, { // eye fill
+      position: [26, 16]
+      size: [4, 4]
+      fill: $spekpal-eye-fill
+    }, { // Head light border
+      position: [26, 22]
+      size: [8, 8]
+      fill: $spekpal-head-stroke
+    }, { // Head light
+      position: [30, 26]
+      size: [4, 4]
+      fill: $toggle-color
+    }]
+  }
+
+  holding-left: {
+    rects: [{
+      fill: $tooltip-border-color
+      dimensions: [0, 24, 8, 4]
+    }, {
+      fill: $tooltip-border-color
+      dimensions: [0, 32, 8, 4]
+    }, {
+      fill: $tooltip-border-color
+      dimensions: [8, 28, 4, 4]
+    }, { // Body
+      position: [16, 24]
+      size: [16, 12]
+      fill: $spekpal-body-fill
+      stroke: $spekpal-body-stroke
+      stroke-weight: 4
+    }, { // antenna
+      position: [17, 0]
+      size: [4, 12]
+      fill: $spekpal-antenna-fill
+    }, { // antenna
+      position: [24, 0]
+      size: [4, 12]
+      fill: $spekpal-antenna-fill
+    }, { // antenna
+      position: [31, 0]
+      size: [4, 12]
+      fill: $spekpal-antenna-fill
+    }, { // Head
+      position: [10, 8]
+      size: [26, 22]
+      fill: $spekpal-head-fill
+      stroke: $spekpal-head-stroke
+      stroke-weight: 4
+    }, { // arm
+      position: [12, 30]
+      size: [4, 4]
+      fill: $spekpal-arm-fill
+    }, { // mouth fill
+      position: [20, 18]
+      size: [3, 2]
+      fill: $spekpal-mouth-fill
+    }, { // eye fill
+      position: [14, 15]
+      size: [4, 4]
+      fill: $spekpal-eye-fill
+    }, { // eye fill
+      position: [25, 15]
+      size: [4, 4]
+      fill: $spekpal-eye-fill
+    }, { // Head light border
+      position: [10, 22]
+      size: [8, 8]
+      fill: $spekpal-head-stroke
+    }, { // Head light
+      position: [10, 26]
+      size: [4, 4]
+      fill: $toggle-color
+    }]
+  }
+
+  holding-right: {
+    rects: [{
+      fill: $tooltip-border-color
+      dimensions: [36, 24, 8, 4]
+    }, {
+      fill: $tooltip-border-color
+      dimensions: [36, 32, 8, 4]
+    }, {
+      fill: $tooltip-border-color
+      dimensions: [32, 28, 4, 4]
+    }, { // Body
+      position: [12, 24]
+      size: [16, 12]
+      fill: $spekpal-body-fill
+      stroke: $spekpal-body-stroke
+      stroke-weight: 4
+    }, { // antenna
+      position: [15, 0]
+      size: [4, 12]
+      fill: $spekpal-antenna-fill
+    }, { // antenna
+      position: [22, 0]
+      size: [4, 12]
+      fill: $spekpal-antenna-fill
+    }, { // antenna
+      position: [29, 0]
+      size: [4, 12]
+      fill: $spekpal-antenna-fill
+    }, { // Head
+      position: [8, 8]
+      size: [26, 22]
+      fill: $spekpal-head-fill
+      stroke: $spekpal-head-stroke
+      stroke-weight: 4
+    }, { // arm
+      position: [28, 30]
+      size: [4, 4]
+      fill: $spekpal-arm-fill
+    }, { // mouth fill
+      position: [21, 18]
+      size: [3, 2]
+      fill: $spekpal-mouth-fill
+    }, { // eye fill
+      position: [15, 15]
+      size: [4, 4]
+      fill: $spekpal-eye-fill
+    }, { // eye fill
+      position: [26, 15]
+      size: [4, 4]
+      fill: $spekpal-eye-fill
+    }, { // Head light border
+      position: [8, 22]
+      size: [12, 8]
+      fill: $spekpal-head-stroke
+    }, { // Head light
+      position: [8, 26]
+      size: [8, 4]
+      fill: $toggle-color
+    }]
+  }
+
+  animation: {
+    blink: {
+      $eyes-closed: $value
+      extends: $robot
+    }
+
+    light: {
+      $light-off: $value
+      extends: $robot
+    }
+
+    power: {
+      extends: $robot
+      image: images/spekpal-power.png
+      $light-pos: "0 - 2"
+      $head-size: [40, 20]
+      $head-pos: [2, 10]
+      $eyes-closed: 0.3
+      $left-arm-pos: [12, 32]
+      $right-arm-pos: [28, 32]
+      image-clip: [0, 0, 20, 4]
+      image-position: [4, 3]
+      frames: 4
+      image-align: top-center
+    }
+
+    wave: {
+      $head-size: [40, 20]
+      $eyes-pos: "0 - 4"
+      $light-pos: "0 - 2"
+      $mouth-pos: "0 - 3"
+      $eyes-closed: 0.3
+      $eyes-background-pos: "0 - 2"
+      $left-arm-pos: [
+        "8 - sin(0.5 * $value * pi) * 4", 
+        "32 - cos(0.5 * $value * pi) * 4",
+      ]
+      extends: $robot
+    }
+  }
+}
+
+// ------------------------------------------------

@@ -1,0 +1,18 @@
+
+// ------------------------------------------------
+
+extends: components/text-area.json
+
+// ------------------------------------------------
+
+background: {
+  background-color: $display-dark-color
+  rect-dimensions: [0, "$height - 2", "$width", 2]
+  rect-fill: {
+    transition: $transition
+    value: $main-color-dark
+    focused: $main-color
+  }
+}
+
+// ------------------------------------------------

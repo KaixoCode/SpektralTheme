@@ -1,0 +1,77 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  name-background: {
+    rect-stroke: $main-section-color
+    rect-stroke-weight: 4
+    rect-fill: $display-color
+    rect-dimensions: [4, 8, 64, 28]
+  }
+
+  name: {
+    extends: components/text-base.json
+    text: $short-name
+    text-color: $text-color
+    text-align: center
+    text-position: [4, -7]
+  }
+
+  value-background: {
+    rect-dimensions: [8, 40, 48, 16]
+    rect-fill: {
+      value: $main-color-dark
+      disabled: $disabled-dark
+    }
+    rect-stroke: $section-background-color
+    rect-stroke-weight: 4
+  }
+
+  led: {
+    rect-dimensions: [12, 44, "40 * $value", 8]
+    rect-fill: {
+      value: $main-color
+      disabled: $disabled
+    }
+  }
+
+  modulated-led-background: {
+    if: $modulations != 0
+    rect-dimensions: {
+      value: [12, 44, 40, 8]
+      pressed: [0, 0, 0, 0]
+    }
+    rect-fill: {
+      value: $modulation-color-dark
+      disabled: $disabled-dark
+    }
+  }
+
+  modulated-led: {
+    if: $modulations != 0
+    rect-dimensions: {
+      value: [12, 44, "40 * $modulated-value", 8]
+      pressed: [0, 0, 0, 0]
+    }
+    rect-fill: {
+      value: $modulation-color
+      disabled: $disabled
+    }
+  }
+
+  modulating-light: {
+    $mod-x: 12
+    $mod-y: 44
+    $mod-width: 40
+    $mod-height: 8
+    extends: components/modulating-overlay.json
+  }
+
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

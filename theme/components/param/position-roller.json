@@ -1,0 +1,40 @@
+
+// ------------------------------------------------
+
+$roller-position: [8, 12]
+$hover-translate: -4
+extends: components/param/big-roller.json
+
+// ------------------------------------------------
+
+layers: {
+  connect: {
+    translate: [12, 4]
+    rects: [{
+      rect-dimensions: [0, 0, 20, 4]
+      rect-fill: $tab-button-connect-outer-color
+    }, {
+      rect-dimensions: [4, 0, 12, 4]
+      rect-fill: $tab-button-connect-inner-color
+    }]
+  }
+
+  background: {
+    rect-dimensions: [4, 8, 44, 44]
+    rect-fill: $tab-button-background-color
+    rect-stroke: $tab-button-edge-color
+    rect-stroke-weight: 4
+  }
+
+  icon: {
+    image: images/position-icon.png 
+    frames: 3
+    frames-per-row: 3
+    image-position: [12, 16, 28, 24]
+    image-color: $tab-button-text-color
+  }
+
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

@@ -1,0 +1,78 @@
+
+// ------------------------------------------------
+
+$fill: {
+  value: [40]
+  hovering: [50]
+  selected: [80]
+}
+
+// ------------------------------------------------
+
+layers: {
+  five: {
+    if: floor($i / 5) % 2 == 0
+    background-color: [255, 5]
+  }
+
+  outside: {
+    if: $i < $start || $i > $end - 1
+    rect-fill: $fill
+    rect-dimensions: [7, 7, 6, 6]
+  }
+
+  middle: {
+    if: $i > $start && $i < $end - 1
+    rect-fill: $fill
+    rect-dimensions: [0, 5, 20, 10]
+  }
+
+  both: {
+    if: $i == $start && $i == $end - 1
+    rect-fill: $fill
+    rect-dimensions: [5, 5, 10, 10]
+  }
+
+  start: {
+    if: $i == $start && $i != $end - 1 && $end != $start
+    rect-fill: $fill
+    rect-dimensions: [5, 5, 15, 10]
+  }
+
+  end: {
+    if: $i != $start && $i == $end - 1 && $end != $start
+    rect-fill: $fill
+    rect-dimensions:  [0, 5, 15, 10]
+  }
+  
+  underline: {
+    rect-fill: {
+      value: [0, 0]
+      enabled: $main-color
+    }
+    rect-dimensions: [0, "$height - 2", "$width", 2]
+  }
+
+  caret-hover: {
+    if: $between
+    rect-fill: {
+      value: [100, 0]
+      hovering: [100]
+    }
+    rect-dimensions: [-1, 4, 2, "$height - 8"]
+  }
+
+  caret: {
+    if: $i == $start && $i == $end
+    rect-fill: [120]
+    rect-dimensions: [-1, 4, 2, "$height - 8"]
+  }
+  
+  caret-after: {
+    if: $i + 1 == $start && $i + 1 == $end
+    rect-fill: [120]
+    rect-dimensions: ["$width - 1", 4, 2, "$height - 8"]
+  }
+}
+
+// ------------------------------------------------
