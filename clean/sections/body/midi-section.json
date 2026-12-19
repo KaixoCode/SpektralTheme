@@ -30,7 +30,7 @@ parameters: {
     $handle-height: 16
     $knob-thickness: 4
     $name: Bend
-    extends: components/param/main-knob.json 
+    extends: components/param/main-knob-bi.json 
   }
   
   mod-wheel: {
@@ -43,7 +43,7 @@ parameters: {
     $handle-height: 16
     $knob-thickness: 4
     $name: Mod
-    extends: components/param/main-knob.json 
+    extends: components/param/main-knob-bi.json 
   }
 
   volume: {
