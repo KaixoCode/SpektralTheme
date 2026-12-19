@@ -1,0 +1,43 @@
+
+// ------------------------------------------------
+
+extends: components/text-base.json
+
+// ------------------------------------------------
+
+text-color: {
+  transition: $transition
+  selected: $text-color
+  value: $dark-text-color
+  disabled: $disabled-text-color
+}
+text: $text
+text-align: center
+
+rect-dimensions: [0, "$height - 2", "$width", 2]
+rect-fill: {
+  transition: $transition
+  value: $main-color-dark
+  hovering: $main-color
+  selected: $main-color
+  disabled: $main-color-dark
+}
+
+background-color: {
+  transition: $transition
+  a: 0
+  value: $main-color-dark
+  hovering: {
+    value: $main-color
+    a: 20
+  }
+  selected: {
+    value: $main-color
+    a: 20
+  }
+  disabled: {
+    a: 0
+  }
+}
+
+// ------------------------------------------------

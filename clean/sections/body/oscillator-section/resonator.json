@@ -1,0 +1,134 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    dimensions: [16, 224, 372, 128]
+    fill: $display-color
+  }, {
+    dimensions: [300, 232, 80, 72]
+    fill: $display-discrete-param-background-color
+  }, {
+    dimensions: [216, 232, 76, 72]
+    fill: $display-discrete-param-background-color
+  }]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+exciter-display: {
+  position: [16, 124, 372, 100]
+  stroke: {
+    value: $main-color
+    disabled: $disabled
+  }
+  fill: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      a: 64
+      disabled: {
+        value: $disabled
+        a: 64
+      }
+    }, {
+      value: $main-color
+      a: 48
+      disabled: {
+        value: $disabled
+        a: 48
+      }
+    }]
+  }
+  stroke-weight: 2
+}
+
+// ------------------------------------------------
+
+parameters: {
+  decay: {
+    position: [148, 224, 64, 64]
+    extends: components/param/display-value.json
+  }
+
+  frequency-stretch: {
+    position: [148, 288, 64, 64]
+    extends: components/param/display-value.json
+  }
+  
+  exciter: {
+    extends: components/modulation-overlay.json
+    position: [16, 124, 372, 100]
+  }
+
+  brightness: {
+    position: [20, 288, 64, 64]
+    extends: components/param/display-value.json
+  }
+
+  freeze: {
+    position: [84, 288, 64, 64]
+    extends: components/param/display-value.json
+  }
+
+  frequency-link: {
+    position: [308, 232, 64, 64]
+    $short-name: Amount
+    extends: components/param/display-value-bi.json
+  }
+
+  decay-link: {
+    position: [222, 232, 64, 64]
+    $short-name: Amount
+    extends: components/param/display-value.json
+  }
+
+  output-link: {
+    position: [84, 224, 64, 64]
+    extends: components/param/display-value.json
+    layers: {
+      name: {
+        text: Out Link
+      }
+    }
+  }
+
+  input-link: {
+    position: [20, 224, 64, 64]
+    extends: components/param/display-value.json
+    layers: {
+      name: {
+        text: In Link
+      }
+    }
+  }
+
+  exciter-type: {
+    position: [16, 100, 372, 24]
+    extends: [
+      components/param/param.json
+      components/text-base.json
+    ]
+    text: $value Exciter 
+    text-align: center
+  }
+
+  frequency-link-on-trigger: {
+    position: [300, 292, 80, 52]
+    $name: Frequency
+    $value: ["Continuous", "Trigger"]
+    extends: components/param/display-discrete-param.json
+  }
+
+  decay-link-on-trigger: {
+    position: [216, 292, 76, 52]
+    $name: Decay
+    $value: ["Continuous", "Trigger"]
+    extends: components/param/display-discrete-param.json
+  }
+}
+
+// ------------------------------------------------

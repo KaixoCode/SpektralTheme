@@ -1,0 +1,17 @@
+rect-fill: $display-dark-color
+rect-dimensions: [0, 0, 14, 14]
+
+layers: {
+  icon: {
+    image: images/combiner-type.png
+    frames: 6
+    frames-per-row: 6
+  }
+}
+
+dropdown: {
+  $icons: images/combiner-type.png
+  $nof-icons: 6
+  $icon-size: 14
+  extends: components/icon-dropdown.json
+}

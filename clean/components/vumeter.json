@@ -1,0 +1,92 @@
+
+// ------------------------------------------------
+
+$left-position: [16, 0]
+$right-position: [28, 0]
+$meter-width: 8
+$left-value: clamp($left * 0.5, 0, 1)
+$right-value: clamp($right * 0.5, 0, 1)
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rect-fill: $section-pattern-color
+    rect-dimensions: [12, 8, "$width - 24", "$height - 16"]
+  }
+  
+  background-left: {
+    translate: $left-position
+    rect-fill: $display-dark-color
+    rect-dimensions: [0, 12, "$meter-width", "$height - 24"]
+  }
+
+  background-right: {
+    translate: $right-position
+    rect-fill: $display-dark-color
+    rect-dimensions: [0, 12, "$meter-width", "$height - 24"]
+  }
+
+  zero-right: {
+    translate: $right-position
+    rect-fill: [30]
+    rect-dimensions: [0, "($height - 26) * 0.5 + 12", "$meter-width", 2]
+  }
+
+  zero-left: {
+    translate: $left-position
+    rect-fill: [30]
+    rect-dimensions: [0, "($height - 26) * 0.5 + 12", "$meter-width", 2]
+  }
+
+  left: {
+    if: $modulations == 0
+    translate: $left-position
+    rect-dimensions: [0, "$height - $left-value * ($height - 24) - 12", "$meter-width", "$left-value * ($height - 24)"]
+    rect-fill: $main-color
+  }
+
+  right: {
+    if: $modulations == 0
+    translate: $right-position
+    rect-dimensions: [0, "$height - $right-value * ($height - 24) - 12", "$meter-width", "$right-value * ($height - 24)"]
+    rect-fill: $main-color
+  }
+
+  modulated-left: {
+    if: $modulations != 0
+    translate: $left-position
+    rect-dimensions: [0, "$height - $left-value * ($height - 24) - 12", "$meter-width", "$left-value * ($height - 24)"]
+    rect-fill: $modulation-color
+  }
+
+  modulated-right: {
+    if: $modulations != 0
+    translate: $right-position
+    rect-dimensions: [0, "$height - $right-value * ($height - 24) - 12", "$meter-width", "$right-value * ($height - 24)"]
+    rect-fill: $modulation-color
+  }
+
+  left-red: {
+    if: $left-value > 0.5
+    translate: $left-position
+    rect-dimensions: [0, "$height - $left-value * ($height - 24) - 12", "$meter-width", "$left-value * ($height - 24)"]
+    rect-fill: $red
+  }
+
+  right-red: {
+    if: $right-value > 0.5
+    translate: $right-position
+    rect-dimensions: [0, "$height - $right-value * ($height - 24) - 12", "$meter-width", "$right-value * ($height - 24)"]
+    rect-fill: $red
+  }
+
+  level: {
+    rect-fill: [80]
+    rect-dimensions: [12, "($height - 20) * (1 - $value) + 8", "$width - 24", 4]
+  }
+
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

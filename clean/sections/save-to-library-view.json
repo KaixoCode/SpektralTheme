@@ -1,0 +1,51 @@
+
+// ------------------------------------------------
+
+background: {
+  extends: components/text-base.json
+  background-color: $tooltip-background-color
+  text: $text
+  text-align: top-center
+  text-position: [0, 12]
+}
+
+foreground: {
+  rect-stroke: $tooltip-border-color
+  rect-stroke-weight: 2
+  rect-dimensions: [0, 0, "$width", "$height"]
+  rect-fill: [0, 0]
+}
+
+// ------------------------------------------------
+
+name: components/underlined-text-area.json
+author: components/underlined-text-area.json
+abort: components/button/simple.json
+save: components/button/simple.json
+
+// ------------------------------------------------
+
+folder: {
+  $icon: images/bank-icon.png
+  extends: components/select.json
+}
+
+// ------------------------------------------------
+
+error-popup: {
+  background: $tooltip-background-color
+
+  foreground: {
+    rect-stroke: $tooltip-border-color
+    rect-stroke-weight: 2
+    rect-dimensions: [0, 0, "$width", "$height"]
+    rect-fill: [0, 0]
+  }
+
+  line-1: components/text-area.json
+  line-2: components/text-area.json
+  okay: components/button/simple.json
+  cancel: components/button/simple.json
+}
+  
+// ------------------------------------------------

@@ -1,0 +1,269 @@
+
+// ------------------------------------------------
+
+$transition: 80
+$border-radius: 2
+
+// ------------------------------------------------
+
+$blue: [40, 93, 168]
+$blue-dark: [39, 45, 53]
+$yellow: [198, 188, 21]
+$yellow-dark: [45, 44, 33]
+$orange: [181, 104, 48]
+$orange-dark: [62, 49, 40]
+$green: [7, 130, 60]
+$green-dark: [37, 47, 37]
+$red: [168, 30, 50]
+$red-dark: [49, 29, 30]
+$disabled: [88]
+$disabled-dark: [40]
+
+// ------------------------------------------------
+
+$main-color: $blue
+$main-color-dark: $blue-dark
+$toggle-color: $green
+$toggle-color-dark: $green-dark
+$modulation-color: $orange
+$modulation-color-dark: $orange-dark
+
+// ------------------------------------------------
+
+$main-hue: 215
+$main-sat: 0
+$main-brightness: 1.125
+$main-display-brightness: 1.2
+$darker: 0.8
+$brighter: 1.24
+
+$section-color-base: {
+  transition: $transition
+  hsl: ["$main-hue", "$main-sat", "$brightness * $main-brightness"] 
+  selected: ["$main-hue", "$main-sat", "$brighter * $brightness * $main-brightness"] 
+  disabled: ["$main-hue", "$main-sat", "$darker * $brightness * $main-brightness"] 
+}
+
+$display-color-base: {
+  transition: $transition
+  hsl: [215, 0, "10 * $brightness * $main-display-brightness"] 
+  disabled: [215, 0, "11 * $brightness * $main-display-brightness"] 
+}
+
+// ------------------------------------------------
+
+$background-color: { hsl: ["$main-hue", "$main-sat", 12] }
+
+$text-color: { 
+  transition: $transition
+  hsl: [0, 0, 63] 
+  disabled: [0, 0, 40]
+}
+
+$dark-text-color: { 
+  transition: $transition
+  hsl: [0, 0, 40] 
+  disabled: [0, 0, 28]
+}
+
+$disabled-text-color: { hsl: [0, 0, 17] }
+
+$grid-color: { hsl: [0, 0, 14] }
+
+$cable-color: { hsl: ["$main-hue", "$main-sat", 14] }
+$cable-transition-color: { hsl: ["$main-hue", "$main-sat", 16] }
+
+$section-background-color: {
+  extends: $section-color-base
+  $brightness: 25
+}
+
+$section-pattern-color: { 
+  extends: $section-color-base
+  $brightness: 20
+}
+
+$decoration-background-color: {
+  extends: $section-color-base
+  $brightness: 19
+}
+
+$parameter-name-background: {
+  extends: $section-color-base
+  $darker: 0.8
+  $brightness: 19.5
+}
+
+$parameter-name-edge: {
+  extends: $section-color-base
+  $brightness: 22
+}
+
+$main-section-color: { 
+  extends: $section-color-base
+  $brightness: 31
+}
+
+$display-color: { 
+  extends: $display-color-base
+  $brightness: 1.0
+}
+
+$display-discrete-param-background-color: { 
+  $brightness: 0.85
+  transition: $transition
+  hsl: [215, 0, "10 * $brightness * $main-display-brightness"] 
+  disabled: [215, 0, "14.5 * $brightness * $main-display-brightness"] 
+}
+
+$discrete-param-background-color: { 
+  $brightness: 1.0
+  transition: $transition
+  hsl: [215, 0, "10 * $brightness * $main-display-brightness"] 
+  disabled: [215, 0, "13 * $brightness * $main-display-brightness"] 
+}
+
+$display-dark-color: { 
+  extends: $display-color-base
+  $brightness: 0.8
+}
+
+$display-black-color: {
+  extends: $display-color-base
+  $brightness: 0.4
+}
+
+$discrete-parameter-name-background: {
+  extends: $display-color-base
+  $brightness: 1.4
+}
+
+$display-discrete-parameter-name-background: {
+  $brightness: 1.2
+  transition: $transition
+  hsl: [215, 0, "10 * $brightness * $main-display-brightness"] 
+  disabled: [215, 0, "11.5 * $brightness * $main-display-brightness"] 
+}
+
+$display-dark-parameter-name-background: {
+  $brightness: 1.2
+  transition: $transition
+  hsl: [215, 0, "10 * $brightness * $main-display-brightness"] 
+  disabled: [215, 0, "9 * $brightness * $main-display-brightness"] 
+}
+
+$display-pattern-color: { 
+  extends: $display-color-base
+  $brightness: 0.8
+}
+
+$decoration-display-color: {
+  extends: $display-color-base
+  $brightness: 1.25
+}
+
+$wheel-center-dark-color: {
+  transition: $transition
+  hsl: ["$main-hue", "$main-sat", 12]
+  disabled: ["$main-hue", "$main-sat", 10]
+}
+
+$wheel-center-light-color: {
+  transition: $transition
+  hsl: ["$main-hue", "$main-sat", 18] 
+  disabled: ["$main-hue", "$main-sat", 18]
+}
+
+$wheel-light-color: { 
+  transition: $transition
+  hsl: ["$main-hue", 0, 53] 
+  disabled: ["$main-hue", 0, 33] 
+}
+
+$wheel-dark-color: { 
+  transition: $transition
+  hsl: ["$main-hue", 0, 47] 
+  disabled: ["$main-hue", 0, 30] 
+}
+
+$wheel-border-color: { 
+  transition: $transition
+  hsl: ["$main-hue", 0, 47] 
+  disabled: ["$main-hue", 0, 30] 
+}
+
+$wheel-modulation-handle-color: { 
+  hsl: ["$main-hue", "$main-sat", 31] 
+}
+
+$matrix-parameter-background-color: $display-dark-color
+$matrix-parameter-idle-background-color: { hsl: ["$main-hue", "$main-sat", 12] }
+$matrix-parameter-hovering-background-color: { hsl: ["$main-hue", "$main-sat", 14] }
+$matrix-parameter-selected-background-color: { hsl: ["$main-hue", "$main-sat", 16] }
+
+$parameter-value-edge-color: {
+  $main-brightness: 1.0
+  $darker: 0.8
+  $brighter: 1
+  extends: $section-color-base
+  $brightness: 30
+}
+
+$tab-button-edge-color: {
+  $main-brightness: 1.0
+  $darker: 1
+  $brighter: 1.1
+  extends: $section-color-base
+  $brightness: 28.5
+}
+
+$tab-button-background-color: { 
+  $main-display-brightness: 1.2
+  extends: $display-color-base
+  $brightness: 1.0
+}
+
+$tab-button-text-color: { 
+  transition: $transition
+  hsl: [0, 0, 70] 
+  disabled: [0, 0, 47]
+}
+
+$knob-color: {
+  transition: $transition
+  value: [30]
+  disabled: [34]
+}
+
+$knob-handle-color: {
+  transition: $transition
+  value: [180]
+  disabled: [100]
+}
+
+$knob-shadow-color: {
+  transition: $transition
+  value: [0, 40]
+  disabled: [0, 20]
+}
+
+$tab-button-dark-text-color: { hsl: [0, 0, 33] }
+$tab-button-disabled-text-color: { hsl: [0, 0, 33] }
+$tab-button-top-handle-color: $main-section-color
+$tab-button-connect-inner-color: { hsl: ["$main-hue", "$main-sat", 12.5] }
+$tab-button-connect-outer-color: { hsl: ["$main-hue", "$main-sat", 17] }
+
+$tooltip-background-color: $display-color
+$tooltip-border-color: $main-section-color
+
+$spekpal-head-fill: $display-color
+$spekpal-head-stroke: { hsl: ["$main-hue", "$main-sat", 31] }
+$spekpal-body-fill: { hsl: ["$main-hue", "$main-sat", 20] }
+$spekpal-body-stroke: { hsl: ["$main-hue", "$main-sat", 20] }
+$spekpal-arm-fill: { hsl: ["$main-hue", "$main-sat", 40] }
+$spekpal-antenna-fill: { hsl: ["$main-hue", "$main-sat", 40] }
+$spekpal-eye-background: $display-dark-color
+$spekpal-eye-fill: { hsl: ["$main-hue", "$main-sat", 60] }
+$spekpal-mouth-fill: { hsl: ["$main-hue", "$main-sat", 60] }
+
+// ------------------------------------------------

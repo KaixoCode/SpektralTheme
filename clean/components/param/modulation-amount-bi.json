@@ -1,0 +1,24 @@
+
+// ------------------------------------------------
+
+extends: components/param/modulation-amount.json
+
+// ------------------------------------------------
+
+layers: {
+  led: {
+    if: $value < 0.5
+    rect-border-radius: $border-radius
+    rect-dimensions: ["$value * 64", 22, "32 - $value * 64", 8]
+    rect-fill: $main-color
+  }
+  
+  led-2: {
+    if: $value >= 0.5
+    rect-border-radius: $border-radius
+    rect-dimensions: [32, 22, "$value * 64 - 32", 8]
+    rect-fill: $main-color
+  }
+}
+
+// ------------------------------------------------

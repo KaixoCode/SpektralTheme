@@ -1,0 +1,91 @@
+
+// ------------------------------------------------
+
+background: {}
+foreground: {}
+
+// ------------------------------------------------
+
+display: {
+  position: [116, 28, 128, 52]
+
+  graph: {
+    grid: $grid-color
+    stroke: {
+      value: $main-color
+      disabled: $disabled
+    }
+    fill: {
+      value: {
+        value: $main-color
+        disabled: $disabled
+      }
+      a: {
+        value: 45
+        disabled: 45
+      }
+    }
+    stroke-weight: 2
+  }
+}
+
+
+// ------------------------------------------------
+
+parameters: {
+  type: {
+    $name: Type
+    extends: components/param/discrete-param.json
+    position: [252, 28, 100, 52]
+  }
+
+  drive: {
+    position: [8, 84, 80, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob-bi.json
+  }
+
+  color: {
+    position: [96, 84, 80, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob.json
+  }
+
+  bias: {
+    position: [184, 84, 80, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob-bi.json
+  }
+
+  mix: {
+    position: [272, 84, 80, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob.json
+  }
+}
+
+// ------------------------------------------------

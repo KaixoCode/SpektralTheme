@@ -1,0 +1,45 @@
+
+// ------------------------------------------------
+
+extends: components/text-base.json
+
+// ------------------------------------------------
+
+text: $name
+text-align: left
+text-position: [8, 0]
+
+// ------------------------------------------------
+
+hovering: { background-color: [255, 10] }
+
+// ------------------------------------------------
+
+rect-dimensions: [0, "$height - 2", "$width", 2]
+rect-fill: {
+  transition: $transition
+  value: $main-color-dark
+  selected: $main-color
+}
+
+// ------------------------------------------------
+
+layers: {
+  up: {
+    if: $sorted == 1
+    image: images/arrow-down.png
+    image-position: [-2, 0]
+    image-color: $text-color
+    image-align: right
+  }
+
+  down: {
+    if: $sorted == (0-1)
+    image: images/arrow-up.png
+    image-position: [-2, 0]
+    image-color: $text-color
+    image-align: right
+  }
+}
+
+// ------------------------------------------------

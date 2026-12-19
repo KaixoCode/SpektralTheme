@@ -1,0 +1,33 @@
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rect-border-radius: $border-radius
+    rects: [{
+      dimensions: [0, 4, "$width", "$height - 4"]
+      fill: $section-background-color
+    }, {
+      dimensions: [4, 8, "$width - 8", "$height - 12"]
+      fill: $display-color
+    }]
+  }
+
+  logo: {
+    images: [{
+      image: images/logo-banner.png
+      image-color: $tab-button-text-color
+      image-position: [92, 20]
+    }, {
+      image: images/logo-icon.png
+      image-color: $dark-text-color
+      image-position: [16, 20]
+    }, {
+      image: images/logo-icon.png
+      image-color: $dark-text-color
+      image-position: [368, 20]
+    }]
+  }
+}
+
+// ------------------------------------------------

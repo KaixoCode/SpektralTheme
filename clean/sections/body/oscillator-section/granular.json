@@ -1,0 +1,178 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    dimensions: [316, 100, 80, 252]
+    fill: $display-color
+  }, {
+    dimensions: [16, 264, 292, 88]
+    fill: $display-color
+  }, {
+    dimensions: [100, 272, 124, 64]
+    fill: $display-discrete-param-background-color
+  }]
+}
+
+foreground: {}
+
+// ------------------------------------------------
+
+waveform-display: {
+  position: [16, 100, 292, 164]
+  history-color: {
+    value: $main-color
+    a: 15
+    disabled: {
+      value: $disabled
+      a: 15
+    }
+  }
+
+  color: {
+    value: $main-color
+    disabled: $disabled
+  }
+
+  stroke-weight: 2
+}
+
+// ------------------------------------------------
+
+parameters: {
+  extends: sections/body/oscillator-section/waveform-parameters.json
+
+  distortion-amount: {
+    position: [100, 296, 124, 48]
+    
+    extends: components/param/param.json
+
+    value-position: [0, 27]
+    value-align: top-center
+
+    layers: {
+      value: {
+        extends: components/text-base.json
+        text-color: $dark-text-color
+        text: $value
+        text-position: [0, 8]
+        text-align: top-center
+      }
+
+      led-background: {
+        rect-dimensions: [0, "$height - 24", "$width", 8]
+        rect-fill: {
+          transition: $transition
+          value: $main-color-dark
+          disabled: $disabled-dark
+        }
+      }
+
+      led: {
+        if: $value < $midpoint
+        rect-dimensions:  ["$value * $width", "$height - 24", "$midpoint * $width - $value * $width" , 8]
+        rect-fill: {
+          transition: $transition
+          value: $main-color
+          disabled: $disabled
+        }
+      }
+
+      led-2: {
+        if: $value >= $midpoint
+        rect-dimensions: ["$midpoint * $width", "$height - 24", "$value * $width - $midpoint * $width", 8]
+        rect-fill: {
+          transition: $transition
+          value: $main-color
+          disabled: $disabled
+        }
+      }
+
+      modulation-light-background: {
+        if: $modulations != 0
+        translate: {
+          value: [0, 0]
+          pressed: [0, 10000]
+        }
+        rect-dimensions: [0, "$height - 24", "$width", 8]
+        rect-fill: {
+          transition: $transition
+          value: $modulation-color-dark
+          disabled: $disabled-dark
+        }
+      }
+
+      modulation-light: {
+        if: $modulations != 0 && $modulated-value < $midpoint
+        translate: {
+          value: [0, 0]
+          pressed: [0, 10000]
+        }
+        rect-dimensions: ["$modulated-value * $width", "$height - 24", "$midpoint * $width - $modulated-value * $width" , 8]
+        rect-fill: {
+          transition: $transition
+          value: $modulation-color
+          disabled: $disabled
+        }
+      }
+
+      modulation-light-2: {
+        if: $modulations != 0 && $modulated-value >= $midpoint
+        translate: {
+          value: [0, 0]
+          pressed: [0, 10000]
+        }
+        rect-dimensions: ["$midpoint * $width", "$height - 24", "$modulated-value * $width - $midpoint * $width", 8]
+        rect-fill: {
+          transition: $transition
+          value: $modulation-color
+          disabled: $disabled
+        }
+      }
+      
+      modulating-light: {
+        $mod-x: 0
+        $mod-y: "$height - 24"
+        $mod-width: $width
+        $mod-height: 8
+        extends: components/modulating-overlay.json
+      }
+
+      name: {
+        extends: components/text-base.json
+        text-color: $text-color
+        text: Phase Distortion
+        text-position: [0, -2]
+        text-align: bottom-center
+
+        rect: {
+          border-radius: $border-radius
+          dimensions: [0, "$height - 20", 124, 20]
+          fill: $display-discrete-parameter-name-background
+        }
+      }
+
+      overlay: components/modulation-overlay.json
+    }
+  }
+
+  phase-offset: {
+    position: [24, 288]
+    extends: components/param/display-value-bi.json
+  }
+
+  phase-distortion: {
+    position: [100, 272, 124, 24]
+    extends: [
+      components/param/param.json
+      components/text-base.json
+    ]
+    text-color: $text-color
+    text: $value
+    text-position: [0, 2]
+    text-align: center
+  }
+}
+
+// ------------------------------------------------

@@ -1,0 +1,55 @@
+
+// ------------------------------------------------
+
+extends: components/tooltip.json
+
+// ------------------------------------------------
+
+text-align: center-left
+text-position: [22, 2]
+text: $text
+
+rect-dimensions: [0, 0, 2, "$height"]
+rect-fill: {
+  transition: $transition
+  value: $main-color-dark
+  hovering: $main-color
+  selected: $main-color
+}
+
+background-color: {
+  transition: $transition
+  value: $main-color
+  a: {
+    value: 0
+    hovering: 20
+    selected: 20
+  }
+}
+
+// ------------------------------------------------
+
+layers: {
+  icon: {
+    image: $icons
+    image-align: center
+    image-position: [-48, 0]
+    image-size: ["$icon-size", "$icon-size"]
+    image-color: $text-color
+    frames: $nof-icons
+    frames-per-row: $nof-icons
+  }
+  fallback-icon: {
+    if: $nof-icons == 0
+    rect-dimensions: [8, 0, 8, 8]
+    rect-align: center-left
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      selected: $main-color
+      disabled: $main-color-dark
+    }
+  }
+}
+
+// ------------------------------------------------

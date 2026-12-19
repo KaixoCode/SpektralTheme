@@ -1,0 +1,66 @@
+
+// ------------------------------------------------
+
+background: {
+  background-color: $display-dark-color
+  rect-fill: $display-color
+  rects:[
+    [0, 0, 496, 224]
+  ]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+name: components/text-area.json
+
+// ------------------------------------------------
+
+bipolar: {
+  extends: components/text-base.json
+  text: Bipolar
+  text-color: {
+    value: $dark-text-color
+    selected: $text-color
+  }
+}
+
+multiply: {
+  extends: components/text-base.json
+  text: Multiply
+  text-color: {
+    value: $dark-text-color
+    selected: $text-color
+  }
+}
+
+// ------------------------------------------------
+
+grid-x: {
+  extends: components/text-base.json
+  text: $value
+}
+
+grid-y: {
+  extends: components/text-base.json
+  text: $value
+}
+
+// ------------------------------------------------
+
+graph-browser-location: [540, 212, 512, 512]
+
+// ------------------------------------------------
+
+graph: {
+  extends: components/graph.json
+  background: $display-dark-color
+  phase: {
+    color: $main-color
+  }
+  line: {
+    fill: [0, 0]
+  }
+}
+
+// ------------------------------------------------

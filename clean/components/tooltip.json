@@ -1,0 +1,22 @@
+
+// ------------------------------------------------
+
+extends: components/text-base.json
+
+// ------------------------------------------------
+
+background: {
+  rect-stroke: $tooltip-border-color
+  rect-stroke-weight: 2
+  rect-dimensions: [0, 0, "$width", "$height"]
+  rect-fill: $tooltip-background-color
+}
+
+foreground: {
+  rect-stroke: $tooltip-border-color
+  rect-stroke-weight: 2
+  rect-dimensions: [0, 0, "$width", "$height"]
+  rect-fill: [0, 0]
+}
+
+// ------------------------------------------------

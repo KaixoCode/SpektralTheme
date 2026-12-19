@@ -1,0 +1,56 @@
+
+// ------------------------------------------------
+
+background-color: $background-color
+
+// ------------------------------------------------
+
+layers: {
+  description-background: {
+    rect-border-radius: $border-radius
+    rects: [{
+      dimensions: [956, 4, 304, 84]
+      fill: $section-background-color
+    }, {
+      dimensions: [960, 8, 296, 76]
+      fill: $display-color
+    }]
+  }
+
+  vumeter-background: {
+    rect-border-radius: $border-radius
+    rects: [{
+      dimensions: [1264, 4, 52, 84]
+      fill: $section-background-color
+    }]
+  }
+
+  piano-background: {
+
+    layers: {
+      sections: {
+        rect-border-radius: $border-radius
+        rect-fill: $section-background-color
+        rects: [
+          [4, 748, 1312, 8]
+          [4, 748, 52, 52]
+          [1264, 748, 52, 52]
+        ]
+      }
+      patterns: {
+        rect-border-radius: $border-radius
+        rect-fill: $section-pattern-color
+        rects: [
+          [16, 764, 28, 4]
+          [16, 772, 28, 4]
+          [16, 780, 28, 4]
+          [1276, 764, 28, 4]
+          [1276, 772, 28, 4]
+          [1276, 780, 28, 4]
+        ]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

@@ -1,0 +1,48 @@
+
+// ------------------------------------------------
+
+rect-dimensions: [0, 0, 2, "$height"]
+rect-fill: {
+  transition: $transition
+  value: $main-color-dark
+  hovering: $main-color
+  selected: $main-color
+  disabled: $main-color-dark
+}
+
+background-color: {
+  transition: $transition
+  a: 0
+  value: $main-color-dark
+  hovering: {
+    value: $main-color
+    a: 20
+  }
+  selected: {
+    value: $main-color
+    a: 20
+  }
+  disabled: {
+    a: 0
+  }
+}
+
+layers: {
+  name: {
+    extends: components/text-base.json
+    text: $short-name: 
+    text-align: center-left
+    text-position: [8, 0]
+    text-color: $dark-text-color
+  }
+
+  value: {
+    extends: components/text-base.json
+    text: $value
+    text-align: center-left
+    text-position: [70, 0]
+    text-color: $text-color
+  }
+}
+
+// ------------------------------------------------

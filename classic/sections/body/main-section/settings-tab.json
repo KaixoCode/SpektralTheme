@@ -1,0 +1,333 @@
+
+// ------------------------------------------------
+
+background: $display-color
+foreground: {}
+
+// ------------------------------------------------
+
+$settings-item: {
+  layers: {
+    background: {
+      background-color: $display-dark-color
+    }
+
+    hover: {
+      background-color: {
+        value: $main-color
+        a: 0
+        hovering: {
+          a: 20
+        }
+      }
+      rect-dimensions: [0, 0, 2, "$height"]
+      rect-fill: {
+        transition: $transition
+        value: $main-color-dark
+        hovering: $main-color
+      }
+    }
+
+    select: {
+      if: $toggle == 1
+      rect-align: center-left
+      rect-dimensions: [154, 0, 8, 8]
+      rect-fill: {
+        transition: $transition
+        value: $main-color-dark
+        selected: $main-color
+      }
+    }
+
+    shows-value-bg: {
+      if: $showsValue == 1
+      rect-align: center-left
+      rect-dimensions: [154, 0, 8, 8]
+      rect-fill: $main-color-dark
+    }
+
+    shows-value: {
+      if: $showsValue == 1
+      rect-align: center-left
+      rect-dimensions: [154, 0, "$value * 8", 8]
+      rect-fill: $main-color
+    }
+
+    name: {
+      extends: components/text-base.json
+      text: $name
+      text-align: center-left
+      text-color: $text-color
+      text-position: [30, 1]
+      text-overflow: dots
+    }
+
+    icon: {
+      image: $icon
+      image-color: $text-color
+      image-align: center-left
+      image-position: [5, 0]
+    }
+
+    value: {
+      extends: components/text-base.json
+      text: $text
+      text-color: $text-color
+      text-align: center-left
+      text-position: [170, 1]
+      text-overflow: dots
+    }
+  }
+}
+
+$toggle-item: {
+  $text: ["Disabled", "Enabled"]
+  extends: $settings-item
+}
+
+$value-item: {
+  extends: [
+    components/param/param.json
+    $settings-item
+  ]
+  
+  layers: {
+    value: {
+      text: $value
+    }
+  }
+}
+
+$theme-item: {
+  layers: {
+    background: {
+      background-color: $display-dark-color
+    }
+
+    hover: {
+      background-color: {
+        value: $main-color
+        a: 0
+        hovering: {
+          a: 20
+        }
+      }
+    }
+
+    name: {
+      extends: components/text-base.json
+      text: $name
+      text-align: center-left
+      text-color: {
+        value: $dark-text-color
+        selected: $text-color
+      }
+      text-position: [10, 1]
+      text-overflow: dots
+    }
+  }
+}
+
+// ------------------------------------------------
+
+preset-folder: {
+  $name: Preset Folder
+  $icon: images/bank-icon.png
+  extends: $settings-item
+}
+
+graph-folder: {
+  $name: Graph Folder
+  $icon: images/bank-icon.png
+  extends: $settings-item
+}
+
+table-folder: {
+  $name: Table Folder
+  $icon: images/bank-icon.png
+  extends: $settings-item
+}
+
+open-default-theme: {
+  $name: Open Default
+  $icon: {}
+  layers: {
+    background: {
+      background-color: $display-dark-color
+    }
+
+    hover: {
+      rect-dimensions: [0, 0, 2, "$height"]
+      rect-fill: $main-color-dark
+    }
+
+    name: {
+      extends: components/text-base.json
+      text: $name
+      text-align: center-left
+      text-color: $text-color
+      text-position: [30, 1]
+      text-overflow: dots
+    }
+  }
+}
+
+classic-theme: {
+  $name: Classic
+  extends: $theme-item
+}
+
+clean-theme: {
+  $name: Clean
+  extends: $theme-item
+}
+
+custom-theme: {
+  $name: Create Theme...
+  extends: $theme-item
+}
+
+reload-theme: {
+  $name: Reload Theme
+  $icon: images/reload.png
+  extends: $settings-item
+}
+
+theme: {
+  $name: Theme
+  $icon: images/theme-icon.png
+  extends: $settings-item
+}
+
+show-piano: {
+  $toggle: 1
+  $name: Show Piano
+  $icon: images/piano-icon.png
+  extends: $toggle-item
+}
+
+touch-mode: {
+  $toggle: 1
+  $name: Touch Mode
+  $icon: images/touch-icon.png
+  extends: $toggle-item
+}
+
+zoom: {
+  $showsValue: 1
+  $name: Zoom
+  $icon: images/zoom-icon.png
+  extends: $value-item
+}
+
+ui-animations: {
+  $toggle: 1
+  $name: UI Animations
+  $icon: images/animation-icon.png
+  extends: $toggle-item
+}
+
+ui-decorations: {
+  $toggle: 1
+  $name: UI Decorations
+  $icon: images/decoration-icon.png
+  extends: $toggle-item
+}
+
+ui-displays: {
+  $toggle: 1
+  $name: UI Displays
+  $icon: images/display-icon.png
+  extends: $toggle-item
+}
+
+spekpal: {
+  $toggle: 1
+  $name: Spekpal
+  $icon: images/spekpal-icon.png
+  extends: $toggle-item
+}
+
+auto-bipolar: {
+  $toggle: 1
+  $name: Auto Bipolar
+  $icon: images/auto-bipolar-icon.png
+  extends: $toggle-item
+}
+
+threading: {
+  $toggle: 1
+  $name: Threading
+  $icon: images/threading-icon.png
+  extends: $toggle-item
+}
+
+live-quality: {
+  $showsValue: 1
+  $name: Quality
+  $icon: images/quality-icon.png
+  $text: ["Low", "Medium", "High", "Ultra"]
+  extends: $value-item
+}
+
+export-quality: {
+  $showsValue: 1
+  $name: Export Quality
+  $icon: images/export-quality-icon.png
+  $text: ["Low", "Medium", "High", "Ultra"]
+  extends: $value-item
+}
+
+live-quality-demo: {
+  $name: Quality
+  $icon: images/quality-icon.png
+  $text: "Low"
+  extends: $settings-item
+}
+
+export-quality-demo: {
+  $name: Export Quality
+  $icon: images/export-quality-icon.png
+  $text: "Low"
+  extends: $settings-item
+}
+
+// ------------------------------------------------
+
+cpu-usage: {
+  $name: Audio CPU Usage
+  $icon: images/cpu-usage-icon.png
+  extends: $settings-item
+}
+
+gui-usage: {
+  $name: GUI CPU Usage
+  $icon: images/gui-usage-icon.png
+  extends: $settings-item
+}
+
+active-voices: {
+  $name: Active Voices
+  $icon: images/voices-icon.png
+  extends: $settings-item
+}
+
+sample-rate: {
+  $name: Sample Rate
+  $icon: images/sample-rate-icon.png
+  extends: $settings-item
+}
+
+optimizations: {
+  $name: CPU Intrinsics
+  $icon: images/optimizations-icon.png
+  extends: $settings-item
+}
+
+synth-version: {
+  $name: Version
+  $icon: images/version-icon.png
+  extends: $settings-item
+}
+
+// ------------------------------------------------

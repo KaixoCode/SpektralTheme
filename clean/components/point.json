@@ -1,0 +1,31 @@
+
+// ------------------------------------------------
+
+rect: {
+  align: center
+  stroke: $main-color
+  stroke-weight: {
+    transition: $transition
+    value: 5
+    hovering: 2
+    selected: 2
+  }
+  size: {
+    transition: $transition
+    value: [8, 8]
+    hovering: [12, 12]
+    selected: [12, 12]
+  }
+}
+
+layers: {
+  center: {
+    rect: {
+      align: center
+      fill: $main-color
+      size: [4, 4]
+    }
+  }
+}
+
+// ------------------------------------------------

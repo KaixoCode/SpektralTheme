@@ -1,0 +1,70 @@
+
+// ------------------------------------------------
+
+tab-button: {
+  $icon: images/table-tab-icon.png
+  extends: components/button/tab.json
+}
+
+// ------------------------------------------------
+
+table-browser-location: [590, 124, 512, 400]
+
+// ------------------------------------------------
+
+parameters: {
+  position: components/param/position-roller.json
+  record: components/button/record.json
+
+  record-type: {
+    extends: components/param/display-value-text.json
+
+    layers: {
+      value: {
+        text-position: [0, 10]
+        text-align: center
+      }
+      name: {
+        text: Table
+        text-position: [0, -6]
+        text-align: center
+      }
+    }
+  }
+
+  record-overlap: {
+    extends: components/param/display-value-text.json
+    
+    layers: {
+      value: {
+        text-position: [0, 10]
+        text-align: center
+      }
+
+      name: {
+        text: Overlap
+        text-position: [0, -6]
+        text-align: center
+      }
+    }
+  }
+
+  record-stereo: {
+    extends: components/param/display-value-text.json
+    
+    layers: {
+      value: {
+        text-position: [0, 8]
+        text-align: center
+      }
+
+      name: {
+        text: Stereo
+        text-position: [0, -8]
+        text-align: center
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

@@ -1,0 +1,12 @@
+
+// ------------------------------------------------
+
+background-color: $display-color
+extends: components/text-base.json
+text: New Version Available!
+text-color: {
+  value: $text-color
+  hovering: $dark-text-color
+}
+  
+// ------------------------------------------------

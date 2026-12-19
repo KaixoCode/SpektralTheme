@@ -1,0 +1,33 @@
+
+// ------------------------------------------------
+
+extends: components/table/table.json
+
+// ------------------------------------------------
+
+background: {
+  extends: components/text-base.json
+  text: $title
+  text-align: top-left
+  text-position: [4, 8]
+}
+
+// ------------------------------------------------
+
+message-popup: {
+  background: $tooltip-background-color
+
+  foreground: {
+    rect-stroke: $tooltip-border-color
+    rect-stroke-weight: 2
+    rect-dimensions: [0, 0, "$width", "$height"]
+    rect-fill: [0, 0]
+  }
+
+  line-1: components/text-area.json
+  line-2: components/text-area.json
+  okay: components/button/simple.json
+  cancel: components/button/simple.json
+}
+
+// ------------------------------------------------

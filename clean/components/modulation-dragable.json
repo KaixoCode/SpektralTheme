@@ -1,0 +1,38 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  led-background: {
+    rect-dimensions: [0, 2, 80, 12]
+    rect-fill: {
+      value: $modulation-color-dark
+      a: 100
+    }
+    rect-stroke-weight: 2
+    rect-stroke: {
+      value: $modulation-color
+    }
+  }
+
+  led-0: {
+    if: $value < 0.5
+    rect-dimensions: ["2 + $value * 76", 4, "38 - $value * 76", 8]
+    rect-fill: {
+      value: $modulation-color
+    }
+  }
+  
+  led-1: {
+    if: $value >= 0.5
+    rect-dimensions: [40, 4, "$value * 76 - 38", 8]
+    rect-fill: {
+      value: $modulation-color
+    }
+  }
+}
+
+// ------------------------------------------------

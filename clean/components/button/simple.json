@@ -1,0 +1,17 @@
+
+// ------------------------------------------------
+
+extends: components/text-base.json
+
+// ------------------------------------------------
+
+text: $text
+
+text-color: {
+  transition: $transition
+  value: $dark-text-color
+  hovering: $text-color
+  selected: $text-color
+}
+
+// ------------------------------------------------

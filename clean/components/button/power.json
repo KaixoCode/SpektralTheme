@@ -1,0 +1,9 @@
+
+// ------------------------------------------------
+
+extends: components/toggle-light/green.json
+rect-border-radius: $border-radius
+rect-position: [6, 6]
+rect-size: [12, 12]
+
+// ------------------------------------------------

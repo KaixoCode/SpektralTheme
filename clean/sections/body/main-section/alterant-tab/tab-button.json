@@ -1,0 +1,56 @@
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rect-fill: $display-dark-color
+    rect-dimensions: [8, 8, 48, 48]
+  }
+
+  border: {
+    image: images/alterant-dragable.png
+    image-align: bottom-center
+    image-position: [0, -4]
+    image-color: {
+      transition: $transition
+      value: $dark-text-color
+      selected: $text-color
+    }
+  }
+  
+  icon: {
+    image: images/alterant-type.png
+    image-align: center
+    image-position: [0, -8]
+    image-color: {
+      transition: $transition
+      value: $dark-text-color
+      selected: $text-color
+    }
+    frames: 17
+    frames-per-row: 17
+  }
+  
+  type: {
+    extends: components/text-base.json
+    text: ["Off", "Level", "Limit", "Gate", "Filter", "Remap", "Env", "Blur", "Dyna", "Rand", "Scat", "Phys", "Mod", "Pitchmap", "SnH", "Compress", "$user"]
+    text-align: bottom-center
+    text-position: [0, -12]
+    text-color: {
+      transition: $transition
+      value: $dark-text-color
+      selected: $text-color
+    }
+  }
+  
+  underline: {
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      selected: $main-color
+    }
+    rect-dimensions: [0, "$height - 2", "$width", 2]
+  }
+}
+
+// ------------------------------------------------

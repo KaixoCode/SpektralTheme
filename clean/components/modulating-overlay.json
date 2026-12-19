@@ -1,0 +1,19 @@
+
+// ------------------------------------------------
+
+if: $modulating != 0
+rects: [{
+  fill: {
+    value: $modulation-color
+    disabled: $disabled
+  }
+  dimensions: ["$mod-x + clamp($modulating-begin, 0, 1) * ($mod-width - 2)", "$mod-y - 4", 2, "$mod-height + 8"]
+}, {
+  fill: {
+    value: $modulation-color
+    disabled: $disabled
+  }
+  dimensions: ["$mod-x + clamp($modulating-end, 0, 1) * ($mod-width - 2)", "$mod-y - 4", 2, "$mod-height + 8"]
+}]
+
+// ------------------------------------------------

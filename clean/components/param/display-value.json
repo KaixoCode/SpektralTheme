@@ -1,0 +1,117 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+value-position: [0, 27]
+value-align: top-center
+
+// ------------------------------------------------
+
+layers: {
+  name: {
+    extends: components/text-base.json
+    text: $short-name
+    text-position: [0, 12]
+    text-align: top-center
+  }
+  
+  value: {
+    extends: components/text-base.json
+    text-color: $dark-text-color
+    text: $value
+    text-position: [0, 29]
+    text-align: top-center
+  }
+
+  led-background: {
+    rect-border-radius: $border-radius
+    rect-dimensions: [4, 46, 56, 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      disabled: $disabled-dark
+    }
+  }
+
+  led: {
+    if: $value < $midpoint
+    rect-border-radius: $border-radius
+    rect-dimensions:  ["$value * 56 + 4", 46, "$midpoint * 56 - $value * 56" , 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      disabled: $disabled
+    }
+  }
+
+  led-2: {
+    if: $value >= $midpoint
+    rect-border-radius: $border-radius
+    rect-dimensions: ["$midpoint * 56 + 4", 46, "$value * 56 - $midpoint * 56", 8]
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      disabled: $disabled
+    }
+  }
+
+  modulation-light-background: {
+    if: $modulations != 0
+    translate: {
+      value: [0, 0]
+      pressed: [0, 10000]
+    }
+    rect-border-radius: $border-radius
+    rect-dimensions: [4, 46, 56, 8]
+    rect-fill: {
+      transition: $transition
+      value: $modulation-color-dark
+      disabled: $disabled-dark
+    }
+  }
+
+  modulation-light: {
+    if: $modulations != 0 && $modulated-value < $midpoint
+    translate: {
+      value: [0, 0]
+      pressed: [0, 10000]
+    }
+    rect-border-radius: $border-radius
+    rect-dimensions: ["$modulated-value * 56 + 4", 46, "$midpoint * 56 - $modulated-value * 56" , 8]
+    rect-fill: {
+      transition: $transition
+      value: $modulation-color
+      disabled: $disabled
+    }
+  }
+
+  modulation-light-2: {
+    if: $modulations != 0 && $modulated-value >= $midpoint
+    translate: {
+      value: [0, 0]
+      pressed: [0, 10000]
+    }
+    rect-border-radius: $border-radius
+    rect-dimensions: ["$midpoint * 56 + 4", 46, "$modulated-value * 56 - $midpoint * 56", 8]
+    rect-fill: {
+      transition: $transition
+      value: $modulation-color
+      disabled: $disabled
+    }
+  }
+  
+  modulating-light: {
+    $mod-x: 4
+    $mod-y: 46
+    $mod-width: 56
+    $mod-height: 8
+    extends: components/modulating-overlay.json
+  }
+
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

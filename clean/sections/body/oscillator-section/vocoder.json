@@ -1,0 +1,140 @@
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    dimensions: [316, 100, 80, 252]
+    fill: $display-color
+  }, {
+    dimensions: [16, 224, 292, 128]
+    fill: $display-color
+  }]
+}
+
+foreground: {}
+
+// ------------------------------------------------
+
+waveform-tab: {
+  background: {
+    rect-border-radius: $border-radius
+    rects: [{
+      dimensions: [24, 232, 136, 64]
+      fill: $display-discrete-param-background-color
+    }]
+  }
+}
+
+noise-tab: {
+  background: {
+    rect-border-radius: $border-radius
+    rects: [{
+      dimensions: [24, 232, 136, 64]
+      fill: $display-discrete-param-background-color
+    }]
+  }
+}
+
+vocoder-tab: {
+  background: {
+    rect-border-radius: $border-radius
+    rects: [{
+      dimensions: [24, 232, 136, 64]
+      fill: $display-discrete-param-background-color
+    }]
+  }
+}
+
+// ------------------------------------------------
+
+tabs: {
+  $tab-content: ["Waveform", "Noise", "Vocoder"]
+  extends: components/button/small-tab.json
+  position: ["($width - 80) / 2 + ($i - 1.5) * 96", 100, 96, 24]
+}
+
+// ------------------------------------------------
+
+noise-eq: {
+  position: [16, 124, 292, 100]
+  extends: components/eq-display.json 
+}
+
+waveform-eq: {
+  position: [16, 124, 292, 100]
+  extends: components/eq-display.json
+}
+
+// ------------------------------------------------
+
+vocoder-display: {
+  position: [16, 124, 292, 100]
+
+  stroke-weight: 0
+
+  fill: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      disabled: $disabled
+      a: {
+        value: 128
+        disabled: 16
+      }
+    }, {
+      value: $main-color
+      disabled: $disabled
+      a: {
+        value: 64
+        disabled: 12
+      }
+    }]
+  }
+}
+
+// ------------------------------------------------
+
+parameters: {
+  extends: sections/body/oscillator-section/waveform-parameters.json
+
+  frequency-link-on-trigger: {
+    position: [24, 292, 136, 52]
+    $name: Frequency
+    $value: ["Continuous", "Trigger"]
+    extends: components/param/display-discrete-param.json
+  }
+
+  resonance: {
+    position: [168, 224]
+    extends: components/param/display-value.json
+  }
+
+  keytrack: {
+    position: [236, 288]
+    extends: components/param/display-value.json
+  }
+
+  resonance-link: {
+    position: [168, 288]
+    extends: components/param/display-value.json
+  }
+
+  frequency-link: {
+    position: [60, 232, 64, 64]
+    extends: components/param/display-value-bi.json
+  }
+
+  offset: {
+    position: []
+    extends: components/param/display-value.json
+  }
+
+  shift: {
+    position: [236, 224]
+    extends: components/param/display-value-bi.json
+  }
+}
+
+// ------------------------------------------------

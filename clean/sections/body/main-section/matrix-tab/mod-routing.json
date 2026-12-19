@@ -1,0 +1,61 @@
+
+// ------------------------------------------------
+
+background: {
+  background-color: $display-dark-color
+  rect-fill: $display-color
+  rects:[
+    [0, 0, 496, 224]
+  ]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+name: components/text-area.json
+
+// ------------------------------------------------
+
+sources: {
+  background: {
+    background-color: $display-dark-color
+    rect-dimensions: [-8, 0, 2, "$height"]
+    rect-align: top-center
+    rect-fill: $main-color
+  }
+  scrollbar: components/scrollbar.json
+  source: {
+    extends: components/text-base.json
+    background-color: $display-dark-color
+
+    layers: {
+      mult: {
+        if: $multiplicative == 1
+        extends: components/text-base.json
+        text: * $name
+      }
+
+      add: {
+        if: $multiplicative == 0
+        extends: components/text-base.json
+        text: + $name
+      }
+      
+      draggable: {
+        rect-align: center-left
+        rect-fill: $text-color
+        translate: [0, -3]
+        rects: [
+          [0, 0, 2, 2]
+          [3, 0, 2, 2]
+          [0, 3, 2, 2]
+          [3, 3, 2, 2]
+          [0, 6, 2, 2]
+          [3, 6, 2, 2]
+        ]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

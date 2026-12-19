@@ -1,0 +1,25 @@
+
+// ------------------------------------------------
+
+position: [956, 260, 360, 340]
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    dimensions: [0, 20, "$width", "$height - 40"]
+    fill: $section-background-color
+  }, {
+    dimensions: [8, 36, "$width - 16", "$height - 72"]
+    fill: $display-dark-color
+  }]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+envelope: sections/body/modulation-section/envelope.json
+lfo: sections/body/modulation-section/lfo.json
+
+// ------------------------------------------------

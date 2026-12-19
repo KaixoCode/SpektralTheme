@@ -1,0 +1,128 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+value-position: [0, -2]
+value-align: center
+
+// ------------------------------------------------
+
+edit-value-popup: {
+  extends: components/text-area.json
+  background: $matrix-parameter-selected-background-color
+}
+
+// ------------------------------------------------
+
+layers: {
+  viewing: {
+    rect-border-radius: $border-radius
+    rect-dimensions: [0, 0, "$width", "$height"]
+    rect-fill: {
+      transition: $transition
+      a: 255
+      value: $matrix-parameter-background-color
+      hovering: $matrix-parameter-hovering-background-color
+      selected: $matrix-parameter-selected-background-color
+      disabled: {
+        a: 0
+      }
+    }
+  }
+
+  led-background: {
+    rect-border-radius: $border-radius
+    rect-dimensions: [0, 24, 64, 8]
+    rect-fill: $main-color-dark
+  }
+
+  value: {
+    extends: components/text-base.json
+    text: $value
+    text-align: center
+    text-position: [0, -3]
+  }
+
+  led-0: {
+    if: $value < 0.5
+    rect-border-radius: $border-radius
+    rect-dimensions: ["$value * 64", 24, "32 - $value * 64", 8]
+    rect-fill: $main-color
+  }
+
+  led-1: {
+    if: $value > 0.5
+    rect-border-radius: $border-radius
+    rect-dimensions: [32, 24, "$value * 64 - 32", 8]
+    rect-fill: $main-color
+  }
+
+  modulation-light-background: {
+    if: $modulations != 0
+    rect-border-radius: $border-radius
+    rect-dimensions: {
+      value: [0, 24, 64, 8]
+      pressed: [0, 0, 0, 0]
+    }
+    rect-fill: {
+      value: $modulation-color-dark
+      disabled: $disabled-dark
+    }
+  }
+
+  modulation-light: {
+    if: $modulations != 0 && $modulated-value < 0.5
+    rect-border-radius: $border-radius
+    rect-dimensions: {
+      value: ["$modulated-value * 64", 24, "32 - $modulated-value * 64", 8]
+      pressed: [0, 0, 0, 0]
+    }
+    rect-fill: {
+      value: $modulation-color
+      disabled: $disabled
+    }
+  }
+
+  modulation-light-2: {
+    if: $modulations != 0 && $modulated-value >= 0.5
+    rect-border-radius: $border-radius
+    rect-dimensions: {
+      value: [32, 24, "$modulated-value * 64 - 32", 8]
+      pressed: [0, 0, 0, 0]
+    }
+    rect-fill: {
+      value: $modulation-color
+      disabled: $disabled
+    }
+  }
+
+  modulating-light: {
+    $mod-x: 0
+    $mod-y: 24
+    $mod-width: 64
+    $mod-height: 8
+    extends: components/modulating-overlay.json
+  }
+
+  idle: {
+    rect-border-radius: $border-radius
+    rect-dimensions: [0, 0, "$width", "$height"]
+    rect-fill: {
+      transition: $transition
+      a: 0
+      value: $matrix-parameter-idle-background-color
+      hovering: $matrix-parameter-hovering-background-color
+      selected: $matrix-parameter-selected-background-color
+      disabled: {
+        a: 255
+      }
+    }
+  }
+  
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

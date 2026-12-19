@@ -1,0 +1,223 @@
+
+// ------------------------------------------------
+
+graph-browser-location: [590, 124, 512, 400]
+
+// ------------------------------------------------
+
+scrollbar: {
+  background: $display-black-color
+  handle: components/horizontal-scrollbar.json
+}
+
+// ------------------------------------------------
+
+spectral-display: {
+  left-color: $red
+  right-color: $green
+  overlap-color: $yellow
+  left-stroke: $red
+  right-stroke: $green
+  overlap-stroke: $yellow
+  stroke-weight: 0
+}
+
+// ------------------------------------------------
+
+graph-frames: sections/body/main-section/alterant-tab/graph-frames.json
+
+// ------------------------------------------------
+
+$graph-curve: {
+  fill: [0, 0]
+  stroke-weight: 2
+  stroke: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      a: 50
+    }, {
+      value: $main-color
+      a: 100
+    }]
+  }
+}
+
+graph-curve-left: $graph-curve
+graph-curve-right: $graph-curve
+
+// ------------------------------------------------
+
+line-graph: sections/body/main-section/alterant-tab/line-graph.json
+eq-graph: sections/body/main-section/alterant-tab/line-graph.json
+bar-graph: sections/body/main-section/alterant-tab/bar-graph.json
+cepstrum-window: sections/body/main-section/alterant-tab/line-graph.json
+
+// ------------------------------------------------
+
+grid-x: sections/body/main-section/alterant-tab/grid-knob.json
+grid-y: sections/body/main-section/alterant-tab/grid-knob.json
+
+type: {
+  $tab-content: ""
+  extends: components/button/small-tab.json
+  image: images/graph-type.png
+  frames: 4
+  frames-per-row: 4
+  image-color: {
+    value: $dark-text-color
+    selected: $text-color
+  }
+
+  context-menu: {
+    $icons: images/graph-type.png
+    $nof-icons: 4
+    $icon-size: 24
+    extends: components/icon-dropdown.json
+  }
+}
+
+cepstral-window-tab: {
+  $tab-content: "W"
+  extends: components/button/small-tab.json
+}
+
+wrap: {
+  $tab-content: ""
+  extends: components/button/small-tab.json
+  image: images/wrap-icon.png
+  image-align: center
+  image-color: {
+    transition: $transition
+    value: $dark-text-color
+    selected: $text-color
+  }
+}
+
+logarithmic: {
+  $tab-content: "log"
+  extends: components/button/small-tab.json
+
+  layers: {
+    name: {
+      translate: [0, 1]
+    }
+  }
+}
+
+sync: {
+  $toggle-name: Sync
+  translate: [4, 5]
+  extends: components/param/toggle/display.json  
+}
+
+deterministic: {
+  $toggle-name: Fixed
+  translate: [4, 1]
+  extends: components/param/toggle/display.json
+}
+
+data-type: {
+  $toggle-name: Cepstral
+  translate: [4, -1]
+  extends: components/param/toggle/display.json
+}
+
+graph-morph: components/param/display-value.json
+
+stereo: {
+  translate: [0, -1]
+  $toggle-name: Stereo
+  image: images/link-icon.png
+  image-align: center
+  image-color: {
+    transition: $transition
+    value: $text-color
+    a: {
+      transition: $transition
+      value: 255
+      selected: 100
+      hovering: 180
+    }
+  }
+}
+
+channel-select: {
+  left: {
+    $tab-content: "L"
+    extends: components/button/small-tab.json
+  }
+
+  right: {
+    $tab-content: "R"
+    extends: components/button/small-tab.json
+  }
+
+  mid: {
+    $tab-content: "M"
+    extends: components/button/small-tab.json
+  }
+
+  side: {
+    $tab-content: "S"
+    extends: components/button/small-tab.json
+  }
+
+  $stereo: {
+    layers: {
+      left: {
+        text-position: [-16, 0]
+        extends: components/text-base.json
+        text: $left
+        text-align: center
+        text-color: {
+          transition: $transition
+          value: $dark-text-color
+          selected: $text-color
+        }
+      }
+
+      right: {
+        text-position: [16, 0]
+        extends: components/text-base.json
+        text: $right
+        text-align: center
+        text-color: {
+          transition: $transition
+          value: $dark-text-color
+          selected: $text-color
+        }
+      }
+      
+      underline: {
+        rect-fill: {
+          transition: $transition
+          value: $main-color-dark
+          disabled: $disabled-dark
+          hovering: {
+            value: $main-color
+            a: 128
+          }
+          selected: $main-color
+          selected-disabled: $disabled
+        }
+        rect-dimensions: [0, "$height - 2", "$width", 2]
+      }
+    }
+  }
+
+  left-right: {
+    $left: "L"
+    $right: "R"
+    extends: $stereo
+  }
+
+  mid-side: {
+    $left: "M"
+    $right: "S"
+    extends: $stereo
+  }
+}
+
+// ------------------------------------------------

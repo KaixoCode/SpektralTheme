@@ -1,0 +1,97 @@
+
+// ------------------------------------------------
+
+unison-amount: {
+  position: [324, 224, 64, 64]
+  extends: components/param/display-value.json
+}
+
+unison-mode: {
+  position: [324, 168, 64, 52]
+  $name: Mode
+  extends: components/param/display-discrete-param.json 
+}
+
+unison-voices: {
+  position: [324, 108, 64, 52]
+  extends: components/param/param.json
+  $name: Unison
+  extends: components/param/display-discrete-param.json 
+}
+
+width: {
+  position: [324, 288, 64, 64]
+  extends: components/param/display-value.json
+}
+
+// ------------------------------------------------
+
+freeze: {
+  position: [236, 288]
+  extends: components/param/display-value.json
+}
+
+feedback: {
+  position: [168, 288]
+  extends: components/param/display-value.json
+}
+
+// ------------------------------------------------
+
+waveform: {
+  position: [236, 232, 64, 48]
+  $name: "Wave"
+  extends: components/param/display-discrete-param.json
+}
+
+waveform-level: {
+  position: [168, 224]
+  extends: components/param/display-value.json
+}
+
+waveform-lowpass: {
+  position: [60, 232, 64, 64]
+  extends: components/param/display-value.json
+}
+
+waveform-filter: {
+  position: [24, 292, 136, 52]
+  $name: Filter
+  extends: components/param/display-discrete-param.json
+}
+
+// ------------------------------------------------
+
+noise-highpass: {
+  position: [28, 232, 64, 64]
+  extends: components/param/display-value.json
+}
+
+noise-lowpass: {
+  position: [92, 232, 64, 64]
+  extends: components/param/display-value.json
+}
+
+noise-width: {
+  position: [236, 288]
+  extends: components/param/display-value.json
+}
+
+noise-shaping: {
+  position: [168, 288, 64, 64]
+  extends: components/param/display-value.json
+}
+
+noise-level: {
+  position: [202, 224, 64, 64]
+  $short-name: Noise
+  extends: components/param/display-value.json
+}
+
+noise-filter: {
+  position: [24, 292, 136, 52]
+  $name: Filter
+  extends: components/param/display-discrete-param.json
+}
+
+// ------------------------------------------------

@@ -1,0 +1,139 @@
+
+// ------------------------------------------------
+
+position: [104, 604, 440, 140]
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    dimensions: [0, 20, 440, 120]
+    fill: $section-background-color
+  }, {
+    dimensions: [152, 44, 136, 64]
+    fill: $display-color
+  }]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+parameters: {
+  pitch-bend: {
+    position: [8, 36, 64, 96]
+    $knob-position: 10
+    $knob-width: 38
+    $knob-height: 38
+    $handle-padding: 32
+    $handle-width: 16
+    $handle-height: 16
+    $knob-thickness: 4
+    $name: Bend
+    extends: components/param/main-knob.json 
+  }
+  
+  mod-wheel: {
+    position: [80, 36, 64, 96]
+    $knob-position: 10
+    $knob-width: 38
+    $knob-height: 38
+    $handle-padding: 32
+    $handle-width: 16
+    $handle-height: 16
+    $knob-thickness: 4
+    $name: Mod
+    extends: components/param/main-knob.json 
+  }
+
+  volume: {
+    position: [368, 36, 64, 96]
+    $knob-position: 10
+    $knob-width: 38
+    $knob-height: 38
+    $handle-padding: 32
+    $handle-width: 16
+    $handle-height: 16
+    $knob-thickness: 4
+    $name: Volume
+    extends: components/param/main-knob.json 
+  }
+
+  transpose: {
+    position: [296, 36, 64, 96]
+    $knob-position: 10
+    $knob-width: 38
+    $knob-height: 38
+    $handle-padding: 32
+    $handle-width: 16
+    $handle-height: 16
+    $knob-thickness: 4
+    $name: Pitch
+    extends: components/param/main-knob.json 
+  }
+
+  voices: {
+    position: [224, 52, 56, 48]
+    extends: components/param/discrete-param.json
+  }
+
+  glide: {
+    position: [156, 44, 64, 64]
+    value-position: [0, 14]
+    extends: components/param/display-value.json
+  }
+
+  glide-mode: {
+    position: [152, 116, 64, 16]
+    $toggle-name: Always
+    extends: components/param/toggle/simple.json
+  }
+
+  legato: {
+    position: [224, 116, 64, 16]
+    $toggle-name: Legato
+    extends: components/param/toggle/simple.json
+  }
+}
+
+// ------------------------------------------------
+
+sources: {
+  random: {
+    position: [368, 0, 64, 36]
+    $handle-content: "Random"
+    extends: components/button/mod-source-bi.json
+  }
+
+  velocity: {
+    position: [152, 0, 64, 36]
+    $handle-content: "Velocity"
+    extends: components/button/mod-source.json
+  }
+
+  pitch-bend: {
+    position: [8, 0, 64, 36]
+    $handle-content: "Bend"
+    extends: components/button/mod-source-bi.json
+  }
+
+  note: {
+    position: [224, 0, 64, 36]
+    $handle-content: "Note"
+    extends: components/button/mod-source-bi.json
+  }
+
+  aftertouch: {
+    position: [296, 0, 64, 36]
+    $handle-content: "Lift"
+    extends: components/button/mod-source.json
+  }
+
+  mod-wheel: {
+    position: [80, 0, 64, 36]
+    $handle-content: "Mod"
+    extends: components/button/mod-source.json
+  }
+}
+
+// ------------------------------------------------

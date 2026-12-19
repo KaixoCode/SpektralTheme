@@ -1,0 +1,21 @@
+
+// ------------------------------------------------
+
+extends: components/folder-list.json
+
+// ------------------------------------------------
+
+background: {}
+
+// ------------------------------------------------
+
+refresh: {
+  image: images/reload.png
+  image-color: {
+    transition: $transition
+    value: $dark-text-color
+    hovering: $text-color
+  }
+}
+
+// ------------------------------------------------

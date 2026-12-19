@@ -1,0 +1,55 @@
+
+// ------------------------------------------------
+
+background: {
+  rects: [{
+    dimensions: [0, 0, 216, 124]
+    fill: $display-dark-color
+    stroke: $main-section-color
+    stroke-weight: 4
+  }, {
+    dimensions: [8, 28, 200, 88]
+    fill: $display-color
+  }]
+}
+
+foreground: {}
+
+// ------------------------------------------------
+
+config: {
+  tabs: {
+    $tab-content: ["Audio", "Wavetable"]
+    extends: components/button/small-tab.json
+  }
+
+  import-type: components/param/display-value-text.json
+  stereo-type: components/param/display-value-text.json
+  overlap: components/param/display-value-text.json
+  frame-size: components/param/display-value-text.json
+  
+  interpolate: {
+    translate: [52, 2]
+    $toggle-name: $text
+    extends: components/param/toggle/display.json
+  }
+  
+  done: {
+    extends: components/text-base.json
+    text: $text
+
+    animation: {
+      name: $opacity
+      duration: 1
+    }
+
+    text-color: {
+      a: {
+        value: (1 - pow(sin(2 * pi * (1 - $opacity)), 8)) * 200
+        hovering: 200
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

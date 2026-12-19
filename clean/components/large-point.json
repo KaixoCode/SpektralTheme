@@ -1,0 +1,37 @@
+
+// ------------------------------------------------
+
+rect: {
+  align: center
+  stroke: {
+    value: $main-color
+    disabled: $disabled
+  }
+  stroke-weight: {
+    transition: $transition
+    value: 5
+    selected: 5
+    hovering: 2
+  }
+  size: {
+    transition: $transition
+    value: [12, 12]
+    selected: [12, 12]
+    hovering: [16, 16]
+  }
+}
+
+layers: {
+  center: {
+    rect: {
+      align: center
+      fill: {
+        value: $main-color
+        disabled: $disabled
+      }
+      size: [8, 8]
+    }
+  }
+}
+
+// ------------------------------------------------

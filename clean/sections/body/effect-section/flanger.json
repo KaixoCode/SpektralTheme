@@ -1,0 +1,78 @@
+
+// ------------------------------------------------
+
+background: {}
+foreground: {}
+
+// ------------------------------------------------
+
+display: {
+  position: [116, 28, 128, 52]
+
+  display-color: {
+    value: $main-color
+    disabled: $disabled
+  }
+
+  stroke-weight: 2
+}
+
+// ------------------------------------------------
+
+parameters: {
+  invert-phase: {
+    $name: Invert Phase
+    extends: components/param/discrete-param.json
+    position: [252, 28, 100, 52]
+  }
+
+  rate: {
+    position: [8, 84, 80, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob.json
+  }
+
+  depth: {
+    position: [96, 84, 80, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob.json
+  }
+
+  feedback: {
+    position: [184, 84, 80, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob.json
+  }
+
+  mix: {
+    position: [272, 84, 80, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob.json
+  }
+}
+
+// ------------------------------------------------

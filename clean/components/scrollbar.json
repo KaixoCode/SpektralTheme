@@ -1,0 +1,23 @@
+
+// ------------------------------------------------
+
+rect-border-radius: $border-radius
+
+rect-fill: {
+  transition: $transition
+  value: [30]
+  hovering: [65]
+}
+
+rect-dimensions: {
+  x: {
+    transition: $transition
+  }
+  width: {
+    transition: $transition
+  }
+  value: [12, 0, "$width - 12", "$height"]
+  hovering: [0, 0, "$width", "$height"]
+}
+
+// ------------------------------------------------

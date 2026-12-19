@@ -1,0 +1,95 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+value-position: [0, 6]
+transpose-location: [0, 0, "$width", "$height"]
+detune-location: ["$width / 2", 0, "$width / 2", "$height"]
+
+// ------------------------------------------------
+
+layers: {
+  name: {
+    extends: components/text-base.json
+    text: Transpose
+    text-position: [0, 12]
+    text-align: top-center
+  }
+
+  pitch: {
+    extends: components/text-base.json
+    text-color: $dark-text-color
+    text: $semitones
+    text-position: [-16, 29]
+    text-align: top-center
+  }
+
+  detune: {
+    extends: components/text-base.json
+    text-color: $dark-text-color
+    text: $cents
+    text-position: [16, 29]
+    text-align: top-center
+  }
+
+  led-background: {
+    rect-dimensions: [4, 46, 56, 8]
+    rect-fill: $main-color-dark
+    
+    disabled: {
+      rect-fill: $disabled-dark
+    }
+  }
+
+  led: {
+    if: $modulations == 0
+    rect-dimensions: ["$value * 56 + 4", 46, "56 - $value * 56", 8]
+    rect-fill: $main-color
+  }
+
+  led-pressed: {
+    if: $modulations != 0
+    rect-dimensions: ["$value * 56 + 4", 46, "56 - $value * 56", 8]
+    rect-fill: {
+      value: [0, 0]
+      pressed: $main-color
+    }
+  }
+
+  modulation-light-background: {
+    if: $modulations != 0
+    rect-dimensions: {
+      value: [4, 46, 56, 8]
+      pressed: [0, 0, 0, 0]
+    }
+    rect-fill: $modulation-color-dark
+    
+    disabled: {
+      rect-fill: $disabled-dark
+    }
+  }
+  
+  modulation-led: {
+    if: $modulations != 0
+    rect-fill: $modulation-color
+    rect-dimensions: {
+      value: ["$modulated-value * 56 + 4", 46, "56 - $modulated-value * 56", 8]
+      pressed: [0, 0, 0, 0]
+    }
+  }
+
+  modulating-light: {
+    $mod-x: 4
+    $mod-y: 46
+    $mod-width: 56
+    $mod-height: 8
+    extends: components/modulating-overlay.json
+  }
+
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

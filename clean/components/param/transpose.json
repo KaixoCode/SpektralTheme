@@ -1,0 +1,143 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+$midpoint: 0.5
+
+// ------------------------------------------------
+
+value-position: [0, -8]
+transpose-location: [0, 0, "$width", "$height"]
+detune-location: ["$width / 2", 0, "$width / 2", "$height"]
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rects: [{
+      fill: $discrete-param-background-color
+      dimensions: [0, 0, "$width", "$height - 14"]
+      border-radius: $border-radius
+    }]
+  }
+  
+  pitch: {
+    extends: components/text-base.json
+    text-color: $text-color
+    text: $semitones
+    text-align: center
+    text-position: [-24, -8]
+  }
+
+  detune: {
+    extends: components/text-base.json
+    text-color: $text-color
+    text: $cents
+    text-align: center
+    text-position: [24, -8]
+  }
+
+  value: {
+    translate: [0, -4]
+    layers: {
+      led-background: {
+        rect-dimensions: [0, 46, "$width", 4]
+        rect-fill: {
+          transition: $transition
+          value: $main-color-dark
+          disabled: $disabled-dark
+        }
+      }
+
+      led: {
+        if: $value < $midpoint
+        rect-dimensions: ["$value * $width", 46, "$midpoint * $width - $value * $width" , 4]
+        rect-fill: {
+          transition: $transition
+          value: $main-color
+          disabled: $disabled
+        }
+      }
+
+      led-2: {
+        if: $value >= $midpoint
+        rect-dimensions: ["$midpoint * $width", 46, "$value * $width - $midpoint * $width", 4]
+        rect-fill: {
+          transition: $transition
+          value: $main-color
+          disabled: $disabled
+        }
+      }
+
+      modulation-light-background: {
+        if: $modulations != 0
+        translate: {
+          value: [0, 0]
+          pressed: [0, 10000]
+        }
+        rect-dimensions: [0, 46, "$width", 4]
+        rect-fill: {
+          transition: $transition
+          value: $modulation-color-dark
+          disabled: $disabled-dark
+        }
+      }
+
+      modulation-light: {
+        if: $modulations != 0 && $modulated-value < $midpoint
+        translate: {
+          value: [0, 0]
+          pressed: [0, 10000]
+        }
+        rect-dimensions: ["$modulated-value * $width", 46, "$midpoint * $width - $modulated-value * $width" , 4]
+        rect-fill: {
+          transition: $transition
+          value: $modulation-color
+          disabled: $disabled
+        }
+      }
+
+      modulation-light-2: {
+        if: $modulations != 0 && $modulated-value >= $midpoint
+        translate: {
+          value: [0, 0]
+          pressed: [0, 10000]
+        }
+        rect-dimensions: ["$midpoint * $width", 46, "$modulated-value * $width - $midpoint * $width", 4]
+        rect-fill: {
+          transition: $transition
+          value: $modulation-color
+          disabled: $disabled
+        }
+      }
+      
+      modulating-light: {
+        $mod-x: 0
+        $mod-y: 46
+        $mod-width: $width
+        $mod-height: 4
+        extends: components/modulating-overlay.json
+      }
+    }
+  }
+
+  name: {
+    extends: components/text-base.json
+    text-align: bottom-center
+    text-position: [0, -2]
+    text: Pitch
+
+    rects:[{
+      fill: $discrete-parameter-name-background
+      dimensions: [0, "$height - 18", "$width", 18]
+      border-radius: $border-radius
+    }]
+  }
+  
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

@@ -1,0 +1,38 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rect-border-radius: $border-radius
+    rects: [{
+      dimensions: [0, 0, "$width", "$height"]
+      fill: {
+        transition: $transition
+        value: [50]
+        hovering: [52]
+        selected: [55]
+        disabled: [40]
+        disabled-hovering: [42]
+        disabled-selected: [45]
+      }
+    }]
+  }
+
+  name: {
+    extends: components/text-base.json
+    text: $toggle-name
+    text-position: [0, 1]
+    text-color: {
+      transition: $transition
+      value: $dark-text-color
+      selected: $text-color
+      selected-disabled: $dark-text-color
+    }
+  }
+}
+
+// ------------------------------------------------

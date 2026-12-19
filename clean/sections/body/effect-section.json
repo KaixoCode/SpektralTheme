@@ -1,0 +1,55 @@
+
+// ------------------------------------------------
+
+position: [956, 92, 360, 164]
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    dimensions: [0, 20, 360, 144]
+    fill: $section-background-color
+  }, {
+    dimensions: [0, 0, 24, 24]
+    fill: $section-background-color
+  }, {
+    dimensions: [116, 28, 128, 52]
+    fill: $display-color
+  }]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+tab-button: {
+  $tab-content: ["Effect 1", "Effect 2", "Effect 3"]
+  extends: components/button/tab.json
+  position: ["32 + $i * 96", 0, 88, 24]
+}
+
+// ------------------------------------------------
+
+parameters: {
+  enable: {
+    position: [0, 0, 24, 24]
+    extends: components/button/power.json
+  }
+  
+  effect: {
+    position: [8, 28, 100, 52]
+    extends: components/param/discrete-param.json
+  }
+}
+
+// ------------------------------------------------
+
+chorus: sections/body/effect-section/chorus.json
+flanger: sections/body/effect-section/flanger.json
+delay: sections/body/effect-section/delay.json
+reverb: sections/body/effect-section/reverb.json
+distortion: sections/body/effect-section/distortion.json
+filter: sections/body/effect-section/filter.json
+compressor: sections/body/effect-section/compressor.json
+
+// ------------------------------------------------

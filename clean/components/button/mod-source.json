@@ -1,0 +1,68 @@
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rects: [{
+      dimensions: [0, 0, "$width", 20]
+      fill: {
+        transition: $transition
+        a: 0
+        value: $main-color-dark
+        hovering: {
+          value: $main-color-dark
+          a: 80
+        }
+        disabled-hovering: {
+          value: $disabled-dark
+          a: 80
+        }
+      }
+    }]
+  }
+
+  underline: {
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      disabled: $disabled-dark
+      selected: $main-color
+      selected-disabled: $disabled
+    }
+    rect-dimensions: [0, 18, "$width", 2]
+  }
+
+  level-indicator: {
+    if: !$modulations
+    rect-border-radius: $border-radius
+    rects: [{
+      rect-dimensions: [4, 24, "$width - 8", 8]
+      rect-fill: $main-color-dark
+    }, {
+      rect-dimensions: [4, 24, "($width - 8) * $level", 8]
+      rect-fill: $main-color
+    }]
+  }
+  
+  active-level-indicator: {
+    if: $modulations
+    rect-border-radius: $border-radius
+    rects: [{
+      rect-dimensions: [4, 24, "$width - 8", 8]
+      rect-fill: $modulation-color-dark
+    }, {
+      rect-dimensions: [4, 24, "($width - 8) * $level", 8]
+      rect-fill: $modulation-color
+    }]
+  }
+
+  name: {
+    extends: components/text-base.json
+    text: $handle-content
+    text-align: top-center
+    text-position: [0, 4]
+    text-color: $text-color
+  }
+}
+
+// ------------------------------------------------

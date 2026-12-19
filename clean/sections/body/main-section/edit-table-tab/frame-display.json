@@ -1,0 +1,60 @@
+
+// ------------------------------------------------
+
+background: {
+  background-color: [0]
+  rects: [{
+    dimensions: [0, 452, 512, 20]
+    fill: $display-dark-color
+  }, {
+    dimensions: [0, 472, 512, 20]
+    fill: $display-color
+  }]
+}
+
+// ------------------------------------------------
+
+edit-value: {
+  background: {
+    rect-stroke: $tooltip-border-color
+    rect-stroke-weight: 2
+    rect-dimensions: [0, 0, "$width", "$height"]
+    rect-fill: $tooltip-background-color
+  }
+  extends: components/text-area.json
+}
+
+// ------------------------------------------------
+
+frame-name: components/text-area.json
+
+// ------------------------------------------------
+
+stereo-edit-button: {
+  $tab-content: $text
+  extends: components/button/small-tab.json
+}
+
+layer-edit-button: {
+  $tab-content: $text
+  extends: components/button/small-tab.json
+}
+
+// ------------------------------------------------
+
+left-color: $red
+right-color: $green
+overlap-color: $yellow
+left-stroke: $red
+right-stroke: $green
+overlap-stroke: $yellow
+stroke-weight: 0
+
+// ------------------------------------------------
+
+scrollbar: {
+  background: $display-black-color
+  handle: components/horizontal-scrollbar.json
+}
+
+// ------------------------------------------------

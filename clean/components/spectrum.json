@@ -1,0 +1,26 @@
+
+// ------------------------------------------------
+
+stroke-weight: 0
+stroke: [0, 0]
+fill: {
+  start: [0, 0]
+  end: [0, "$height"]
+  colors: [{
+    value: $main-color
+    disabled: $disabled
+    a: {
+      value: 128
+      disabled: 128
+    }
+  }, {
+    value: $main-color
+    disabled: $disabled
+    a: {
+      value: 64
+      disabled: 64
+    }
+  }]
+}
+
+// ------------------------------------------------

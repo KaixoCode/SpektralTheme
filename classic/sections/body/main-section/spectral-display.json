@@ -1,0 +1,82 @@
+
+// ------------------------------------------------
+
+fill: $main-color
+
+// ------------------------------------------------
+
+table-browser-location: [590, 124, 512, 400]
+
+// ------------------------------------------------
+
+tab-button: {
+  background-color: {
+    transition: $transition
+    value: [20, 220]
+    disabled: [20, 0]
+  }
+  layers: {
+    background: {
+      background-color: {
+        transition: $transition
+        a: 0
+        value: $main-color-dark
+        hovering: {
+          value: $main-color-dark
+          a: 80
+        }
+        disabled: {
+          a: 0
+        }
+      }
+    }
+
+    underline: {
+      rect-fill: {
+        transition: $transition
+        value: $main-color-dark
+        selected: $main-color
+        disabled: [0, 0]
+      }
+      rect-dimensions: [0, "$height - 2", "$width", 2]
+    }
+
+    name: {
+      extends: components/text-base.json
+      text: $text
+      text-align: center
+      text-color: {
+        transition: $transition
+        value: $dark-text-color
+        selected: $text-color
+        disabled: [0, 0]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------
+
+scrollbar: {
+  background: {}
+  handle: {
+    rect-fill: {
+      transition: $transition
+      value: [0, 0]
+      selected: [80, 200]
+      hovering: [80, 255]
+    }
+    rect-dimensions: {
+      y: {
+        transition: $transition
+      }
+      height: {
+        transition: $transition
+      }
+      value: [4, 12, "$width - 8", "$height - 16"]
+      hovering: [4, 0, "$width - 8", "$height - 4"]
+    }
+  }
+}
+
+// ------------------------------------------------

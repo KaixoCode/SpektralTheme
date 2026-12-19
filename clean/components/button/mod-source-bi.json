@@ -1,0 +1,86 @@
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rects: [{
+      dimensions: [0, 0, "$width", 20]
+      fill: {
+        transition: $transition
+        a: 0
+        value: $main-color-dark
+        hovering: {
+          value: $main-color-dark
+          a: 80
+        }
+        disabled-hovering: {
+          value: $disabled-dark
+          a: 80
+        }
+      }
+    }]
+  }
+
+  underline: {
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      disabled: $disabled-dark
+      selected: $main-color
+      selected-disabled: $disabled
+    }
+    rect-dimensions: [0, 18, "$width", 2]
+  }
+
+  level-indicator-background: {
+    if: !$modulations
+    rect-border-radius: $border-radius
+    rect-dimensions: [4, 24, "$width - 8", 8]
+    rect-fill: $main-color-dark
+  }
+  
+  level-indicator-left: {
+    if: $level < 0.5 && !$modulations
+    rect-border-radius: $border-radius
+    rect-dimensions: ["$level * ($width - 8) + 4", 24, "0.5 * ($width - 8) - $level * ($width - 8)", 8]
+    rect-fill: $main-color
+  }
+
+  level-indicator-right: {
+    if: $level >= 0.5 && !$modulations
+    rect-border-radius: $border-radius
+    rect-dimensions: ["0.5 * ($width - 8) + 4", 24, "$level * ($width - 8) - 0.5 * ($width - 8)", 8]
+    rect-fill: $main-color
+  }
+  
+  active-level-indicator-background: {
+    if: $modulations
+    rect-border-radius: $border-radius
+    rect-dimensions: [4, 24, "$width - 8", 8]
+    rect-fill: $modulation-color-dark
+  }
+  
+  active-level-indicator-left: {
+    if: $level < 0.5 && $modulations
+    rect-border-radius: $border-radius
+    rect-dimensions: ["$level * ($width - 8) + 4", 24, "0.5 * ($width - 8) - $level * ($width - 8)", 8]
+    rect-fill: $modulation-color
+  }
+
+  active-level-indicator-right: {
+    if: $level >= 0.5 && $modulations
+    rect-border-radius: $border-radius
+    rect-dimensions: ["0.5 * ($width - 8) + 4", 24, "$level * ($width - 8) - 0.5 * ($width - 8)", 8]
+    rect-fill: $modulation-color
+  }
+
+  name: {
+    extends: components/text-base.json
+    text: $handle-content
+    text-align: top-center
+    text-position: [0, 4]
+    text-color: $text-color
+  }
+}
+
+// ------------------------------------------------

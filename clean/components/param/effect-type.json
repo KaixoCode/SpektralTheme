@@ -1,0 +1,32 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rects: [{
+      fill: $display-parameter-name-background
+      dimensions: [0, 34, 100, 18]
+      border-radius: $border-radius
+    }]
+  }
+  
+  title: {
+    extends: components/text-base.json
+    text-align: center
+    text-position: [0, 18]
+    text: "Effect"
+  }
+
+  name: {
+    extends: components/text-base.json
+    text-align: center
+    text-position: [0, -8]
+    text: ["Chorus", "Flanger", "Delay", "Reverb", "Saturation", "Filter", "Compressor"]
+  }
+}
+
+// ------------------------------------------------

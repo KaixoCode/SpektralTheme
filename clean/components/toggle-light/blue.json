@@ -1,0 +1,14 @@
+
+// ------------------------------------------------
+
+rect-size: [12, 12]
+rect-fill: {
+  transition: $transition
+  value: $main-color-dark
+  disabled: $disabled-dark
+  hovering: $main-color-dark
+  selected: $main-color
+  selected-disabled: $disabled
+}
+
+// ------------------------------------------------

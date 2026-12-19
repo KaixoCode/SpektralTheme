@@ -1,0 +1,43 @@
+
+// ------------------------------------------------
+
+position: [12, 584, 512, 8]
+
+// ------------------------------------------------
+
+layers: {
+  main: {
+    if: $modulations == 0
+    background-color: $main-color-dark
+  }
+  
+  modulated: {
+    if: $modulations != 0
+    background-color: $modulation-color-dark
+  }
+
+  position: {
+    rect: {
+      fill: $main-color
+      dimensions: ["$value * ($width - 4)", 0, 4, "$height"]
+    }
+  }
+
+  modulated-position: {
+    if: $modulations != 0
+    rect: {
+      fill: $modulation-color
+      dimensions: ["$modulated-value * ($width - 4)", 0, 4, "$height"]
+    }
+  }
+
+  modulating-light: {
+    $mod-x: 0
+    $mod-y: 0
+    $mod-width: $width
+    $mod-height: $height
+    extends: components/modulating-overlay.json
+  }
+}
+
+// ------------------------------------------------

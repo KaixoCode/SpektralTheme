@@ -1,0 +1,15 @@
+
+// ------------------------------------------------
+
+extends: components/text-base.json
+
+// ------------------------------------------------
+
+caret-color: $text-color
+selection-color: [ 100, 160, 255, 50 ]
+placeholder-color: {
+  value: $text-color
+  a: 100
+}
+
+// ------------------------------------------------

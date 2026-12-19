@@ -1,0 +1,35 @@
+
+// ------------------------------------------------
+
+position: [12, 68]
+
+// ------------------------------------------------
+
+background: {
+  
+  rect: {
+    border-radius: $border-radius
+    dimensions: [0, 0, "$width", "$height"]
+    fill: $display-color
+  }
+
+  layers: {
+    dark: {
+      rect-border-radius: $border-radius
+      rect-fill: $display-dark-color
+      rects: [
+        [8, 8, 240, 184]
+        [8, 248, 496, 256]
+      ]
+    }
+  }
+}
+foreground: {}
+
+// ------------------------------------------------
+
+preset-table: sections/body/main-section/presets-tab/preset-table.json
+preset-bank: sections/body/main-section/presets-tab/preset-bank.json
+save-preset: sections/body/main-section/presets-tab/save-preset.json
+
+// ------------------------------------------------

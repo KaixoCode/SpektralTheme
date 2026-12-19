@@ -1,0 +1,43 @@
+
+// ------------------------------------------------
+
+background: {}
+foreground: {}
+
+// ------------------------------------------------
+
+name: components/underlined-text-area.json
+author: components/underlined-text-area.json
+type: components/underlined-text-area.json
+description: components/underlined-text-area.json
+save-button: {
+  $text: Save Preset...
+  extends: components/button/simple.json
+}
+
+// ------------------------------------------------
+
+folder: {
+  $icon: images/bank-icon.png
+  extends: components/select.json
+}
+
+// ------------------------------------------------
+
+popup: {
+  background: {
+    background-color: $display-dark-color
+    rect-dimensions: [0, "$height - 2", "$width", 2]
+    rect-fill: $main-color
+  }
+  foreground: {}
+
+  message: {
+    line1: components/text-area.json
+    line2: components/text-area.json
+  }
+
+  option: components/button/simple.json
+}
+
+// ------------------------------------------------

@@ -1,0 +1,67 @@
+
+// ------------------------------------------------
+
+position: [956, 604, 360, 140]
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    dimensions: [0, 20, 360, 120]
+    fill: $section-background-color
+  }]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+modulation-handle: {
+  position: ["8 + 88 * $i", 0, 80, 80]
+  $handle-content: ["Macro 1", "Macro 2", "Macro 3", "Macro 4"]
+  extends: components/button/mod-source.json
+}
+
+// ------------------------------------------------
+
+edit-name: {
+  position: ["8 + 88 * $i", 116, 80, 24]
+  extends: components/text-area.json
+}
+
+// ------------------------------------------------
+
+$macro-roller: {
+  $knob-position: 10
+  $knob-width: 38
+  $knob-height: 38
+  $handle-padding: 32
+  $handle-width: 16
+  $handle-height: 16
+  $knob-thickness: 4
+  extends: components/param/macro-knob.json
+}
+
+parameters: {
+  macro1: {
+    position: [8, 36, 80, 96]
+    extends: $macro-roller
+  }
+
+  macro2: {
+    position: [96, 36, 80, 96]
+    extends: $macro-roller
+  }
+
+  macro3: {
+    position: [184, 36, 80, 96]
+    extends: $macro-roller
+  }
+
+  macro4: {
+    position: [272, 36, 80, 96]
+    extends: $macro-roller
+  }
+}
+
+// ------------------------------------------------

@@ -1,0 +1,188 @@
+
+// ------------------------------------------------
+
+position: [548, 60, 404, 436]
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    dimensions: [0, 20, 404, 416]
+    fill: $section-background-color
+  }, {
+    dimensions: [0, 0, 24, 24]
+    fill: $section-background-color
+  }, {
+    dimensions: [8, 100, 388, 252]
+    fill: $display-dark-color
+  }, {
+    dimensions: [8, 96, 90, 8]
+    fill: $display-dark-color
+  }]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+tab-button: {
+  $tab-content: ["Oscillator 1", "Oscillator 2"]
+  extends: components/button/tab.json
+  position: ["32 + $i * 112", 0, 104, 24]
+
+  cepstral-window: {
+    graph-browser-location: [496, 384, 512, 356]
+
+    background: {
+      layers: {
+        background: {
+          rect-stroke: $tooltip-border-color
+          rect-stroke-weight: 2
+          rect-dimensions: [0, 0, "$width", "$height"]
+          rect-fill: $tooltip-background-color
+        }
+        
+        graph-background: {
+          rect-dimensions: [4, 24, "$width - 8", "$height - 28"]
+          rect-fill: $display-dark-color
+        }
+
+        title-bar: {
+          extends: components/text-base.json
+          text: Oscillator Cepstral Window
+          text-position: [8, 8]
+          text-align: top-left
+        }
+      }
+    }
+
+    spectral-display: {
+      left-color: $red
+      right-color: $green
+      overlap-color: $yellow
+      left-stroke: $red
+      right-stroke: $green
+      overlap-stroke: $yellow
+      stroke-weight: 0
+    }
+
+    close: {
+      image: images/remove.png
+      image-align: center 
+      image-position: [3, -3]
+      image-color: {
+        value: $text-color
+        hovering: $dark-text-color
+      }
+    }
+
+    graph: sections/body/main-section/alterant-tab/line-graph.json
+  }
+}
+
+// ------------------------------------------------
+
+additive: sections/body/oscillator-section/additive.json
+granular: sections/body/oscillator-section/granular.json
+wavetable: sections/body/oscillator-section/wavetable.json
+vocoder: sections/body/oscillator-section/vocoder.json
+resonator: sections/body/oscillator-section/resonator.json
+
+// ------------------------------------------------lk
+
+parameters: {
+  enable: {
+    position: [0, 0, 24, 24]
+    extends: components/button/power.json
+  }
+
+  transpose: {
+    position: [107, 28, 90, 64]
+    extends: components/param/transpose.json
+  }
+
+  level: {
+    position: [207, 20, 90, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob.json
+  }
+
+  pan: {
+    position: [306, 20, 90, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob-bi.json
+  }
+
+  algorithm: { 
+    position: [8, 52, 90, 48]
+    extends: components/param/discrete-param-inverted.json
+  }
+
+  attack: { 
+    position: [207, 356, 90, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob.json
+  }
+
+  release: { 
+    position: [306, 356, 90, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob.json 
+  }
+
+  offset: { 
+    position: [8, 356, 90, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob-bi.json
+  }
+
+  shift: { 
+    position: [107, 356, 90, 72]
+    $knob-position: 8
+    $knob-width: 32
+    $knob-height: 32
+    $handle-padding: 28
+    $handle-width: 12
+    $handle-height: 12
+    $knob-thickness: 4
+    extends: components/param/main-knob-bi.json
+  }
+  
+  normalize: {
+    position: [8, 28, 90, 16]
+    $toggle-name: Normalize
+    extends: components/param/toggle/simple.json
+  }
+}
+
+// ------------------------------------------------

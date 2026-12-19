@@ -1,0 +1,123 @@
+
+// ------------------------------------------------
+
+background: {
+  layers: {
+    background: {
+      rect-fill: $display-dark-color
+      rects: [
+        [8, 9, 14, 14]
+        [8, 25, 14, 14]
+        [8, 41, 14, 14]
+        [30, 9, 14, 14]
+        [30, 25, 14, 14]
+        [30, 41, 14, 14]
+        [48, 25, 14, 14]
+      ]
+    }
+
+    numbers: {
+      extends: components/text-base.json
+      text-align: top-left
+      texts: [{
+        content: "1"
+        position: [12, 11]
+        color: {
+          transition: $transition
+          value: $text-color
+          l: $input1 * 21 + 39
+        }
+      }, {
+        content: "2"
+        position: [12, 27]
+        color: {
+          transition: $transition
+          value: $text-color
+          l: $input2 * 21 + 39
+        }
+      }, {
+        content: "3"
+        position: [12, 43]
+        color: {
+          transition: $transition
+          value: $text-color
+          l: $input3 * 21 + 39
+        }
+      }]
+    }
+
+    cables: {
+      image-color: $main-color-dark
+      images: [
+        "images/spectral-chain-input-line-0.png"
+        "images/spectral-chain-input-line-1.png"
+        "images/spectral-chain-input-line-2.png"
+        "images/spectral-chain-input-line-any.png"
+      ]
+    }
+
+    inputs: {
+      images: [{
+        source: images/spectral-chain-input-line-any.png
+        color: {
+          transition: $transition
+          value: $main-color
+          a: ($input1 || $input2 || $input3) * 255
+        }
+      }, {
+        source: images/spectral-chain-input-line-0.png
+        color: {
+          transition: $transition
+          value: $main-color
+          a: $input1 * 255
+        }
+      }, {
+        source: images/spectral-chain-input-line-1.png
+        color: {
+          transition: $transition
+          value: $main-color
+          a: $input2 * 255
+        }
+      }, {
+        source: images/spectral-chain-input-line-2.png
+        color: {
+          transition: $transition
+          value: $main-color
+          a: $input3 * 255
+        }
+      }]
+    }
+  }
+}
+
+// ------------------------------------------------
+
+layered-toggle: components/layered-toggle.json
+toggle: {
+  rect-dimensions: [3, 3, 8, 8] 
+  rects: [{
+    rect-fill: $main-color-dark
+  }, {
+    rect-fill: {
+      transition: $transition
+      value: $main-color
+      a: $value * 255
+    }
+  }]
+}
+
+// ------------------------------------------------
+
+button: {
+  background-color: {
+    transition: $transition
+    value: [255, 0]
+    hovering: [255, 10]
+  }
+}
+
+// ------------------------------------------------
+
+combiner: components/param/spectral-combiner.json
+
+// ------------------------------------------------

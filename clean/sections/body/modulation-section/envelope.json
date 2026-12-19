@@ -1,0 +1,96 @@
+
+// ------------------------------------------------
+
+position: [0, 36, "$width", "$height - 72"]
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rect-fill: $display-color
+  rect-dimensions: [16, 60, 328, 80]
+}
+
+foreground: {
+  rect-fill: $section-background-color
+  rect-dimensions: [8, 304, 344, 4]
+}
+
+// ------------------------------------------------
+
+modulation-handle: {
+  position: ["8 + $i * 70", 0, 64, 36]
+}
+
+tab-button: components/button/envelope-tab.json
+
+// ------------------------------------------------
+
+tabs: {
+  $tab-content: ["Time", "Level", "Curve"]
+  extends: components/button/small-tab.json
+  position: ["($i - 1.5) * 64 + $width / 2", 36]
+}
+
+// ------------------------------------------------
+
+graph: {
+  position: [8, 112, "$width - 16", "$height - 104"]
+  extends: components/envelope-graph.json
+}
+
+// ------------------------------------------------
+
+parameters: {
+  delay: {
+    position: [20, 32]
+    extends: components/param/display-value.json
+  }
+
+  attack: {
+    position: [84, 32]
+    extends: components/param/display-value.json
+  }
+
+  attack-level: {
+    position: [84, 32]
+    extends: components/param/display-value.json
+  }
+
+  attack-curve: {
+    position: [84, 32]
+    extends: components/param/display-value.json
+  }
+
+  decay: {
+    position: [148, 32]
+    extends: components/param/display-value.json
+  }
+
+  decay-level: {
+    position: [148, 32]
+    extends: components/param/display-value.json
+  }
+
+  decay-curve: {
+    position: [148, 32]
+    extends: components/param/display-value.json
+  }
+
+  sustain: {
+    position: [212, 32]
+    extends: components/param/display-value.json
+  }
+
+  release: {
+    position: [276, 32]
+    extends: components/param/display-value.json
+  }
+
+  release-curve: {
+    position: [276, 32]
+    extends: components/param/display-value.json
+  }
+}
+
+// ------------------------------------------------

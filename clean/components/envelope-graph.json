@@ -1,0 +1,34 @@
+
+// ------------------------------------------------
+
+extends: components/graph.json
+
+// ------------------------------------------------
+
+main-point: {
+  rect: {
+    stroke-weight: {
+      transition: $transition
+      value: 5
+      selected: 5
+      hovering: 2
+    }
+    size: {
+      transition: $transition
+      value: [8, 8]
+      selected: [8, 8]
+      hovering: [12, 12]
+    }
+  }
+  layers: {
+    center: {
+      rect: {
+        align: center
+        fill: $main-color
+        size: [4, 4]
+      }
+    }
+  }
+}
+
+// ------------------------------------------------

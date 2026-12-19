@@ -1,0 +1,32 @@
+
+// ------------------------------------------------
+
+alterant-browser-location: [16, 160, 504, 356]
+
+// ------------------------------------------------
+
+translate: {
+  transition: $transition
+  value: [0, 0]
+  hovering: [0, -4]
+}
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rect-dimensions: [0, 0, 24, 24]
+    rect-align: center
+    rect-fill: $display-dark-color
+  }
+
+  icon: {
+    image: images/add-alterant-button.png
+    image-color: {
+      value: $dark-text-color
+      hovering: $text-color
+    }
+  }
+}
+
+// ------------------------------------------------

@@ -84,8 +84,22 @@
                 "background": {
                   "$ref": "#\/$defs\/drawable"
                 },
-                "display-color": {
-                  "$ref": "#\/$defs\/brush"
+                "display": {
+                  "type": "object",
+                  "name": "theme.body.effect-section.chorus.display",
+                  "unevaluatedProperties": false,
+                  "patternProperties": {
+                    "^\\$.+$": true
+                  },
+                  "properties": {
+                    "extend": true,
+                    "display-color": {
+                      "$ref": "#\/$defs\/brush"
+                    },
+                    "position": {
+                      "$ref": "#\/$defs\/rect"
+                    }
+                  }
                 },
                 "foreground": {
                   "$ref": "#\/$defs\/drawable"
@@ -130,8 +144,22 @@
                 "background": {
                   "$ref": "#\/$defs\/drawable"
                 },
-                "display-color": {
-                  "$ref": "#\/$defs\/brush"
+                "display": {
+                  "type": "object",
+                  "name": "theme.body.effect-section.compressor.display",
+                  "unevaluatedProperties": false,
+                  "patternProperties": {
+                    "^\\$.+$": true
+                  },
+                  "properties": {
+                    "extend": true,
+                    "display-color": {
+                      "$ref": "#\/$defs\/brush"
+                    },
+                    "position": {
+                      "$ref": "#\/$defs\/rect"
+                    }
+                  }
                 },
                 "foreground": {
                   "$ref": "#\/$defs\/drawable"
@@ -176,8 +204,8 @@
                 "background": {
                   "$ref": "#\/$defs\/drawable"
                 },
-                "display-color": {
-                  "$ref": "#\/$defs\/brush"
+                "display": {
+                  "$ref": "#\/$defs\/drawable"
                 },
                 "foreground": {
                   "$ref": "#\/$defs\/drawable"
@@ -222,31 +250,45 @@
                 "background": {
                   "$ref": "#\/$defs\/drawable"
                 },
-                "foreground": {
-                  "$ref": "#\/$defs\/drawable"
-                },
-                "graph": {
+                "display": {
                   "type": "object",
-                  "name": "theme.body.effect-section.distortion.graph",
+                  "name": "theme.body.effect-section.distortion.display",
                   "unevaluatedProperties": false,
                   "patternProperties": {
                     "^\\$.+$": true
                   },
                   "properties": {
                     "extend": true,
-                    "fill": {
-                      "$ref": "#\/$defs\/brush"
+                    "graph": {
+                      "type": "object",
+                      "name": "theme.body.effect-section.distortion.display.graph",
+                      "unevaluatedProperties": false,
+                      "patternProperties": {
+                        "^\\$.+$": true
+                      },
+                      "properties": {
+                        "extend": true,
+                        "fill": {
+                          "$ref": "#\/$defs\/brush"
+                        },
+                        "grid": {
+                          "$ref": "#\/$defs\/brush"
+                        },
+                        "stroke": {
+                          "$ref": "#\/$defs\/brush"
+                        },
+                        "stroke-weight": {
+                          "$ref": "#\/$defs\/value"
+                        }
+                      }
                     },
-                    "grid": {
-                      "$ref": "#\/$defs\/brush"
-                    },
-                    "stroke": {
-                      "$ref": "#\/$defs\/brush"
-                    },
-                    "stroke-weight": {
-                      "$ref": "#\/$defs\/value"
+                    "position": {
+                      "$ref": "#\/$defs\/rect"
                     }
                   }
+                },
+                "foreground": {
+                  "$ref": "#\/$defs\/drawable"
                 },
                 "parameters": {
                   "type": "object",
@@ -288,28 +330,42 @@
                 "background": {
                   "$ref": "#\/$defs\/drawable"
                 },
-                "foreground": {
-                  "$ref": "#\/$defs\/drawable"
-                },
-                "graph": {
+                "display": {
                   "type": "object",
-                  "name": "theme.body.effect-section.filter.graph",
+                  "name": "theme.body.effect-section.filter.display",
                   "unevaluatedProperties": false,
                   "patternProperties": {
                     "^\\$.+$": true
                   },
                   "properties": {
                     "extend": true,
-                    "fill": {
-                      "$ref": "#\/$defs\/brush"
+                    "graph": {
+                      "type": "object",
+                      "name": "theme.body.effect-section.filter.display.graph",
+                      "unevaluatedProperties": false,
+                      "patternProperties": {
+                        "^\\$.+$": true
+                      },
+                      "properties": {
+                        "extend": true,
+                        "fill": {
+                          "$ref": "#\/$defs\/brush"
+                        },
+                        "stroke": {
+                          "$ref": "#\/$defs\/brush"
+                        },
+                        "stroke-weight": {
+                          "$ref": "#\/$defs\/value"
+                        }
+                      }
                     },
-                    "stroke": {
-                      "$ref": "#\/$defs\/brush"
-                    },
-                    "stroke-weight": {
-                      "$ref": "#\/$defs\/value"
+                    "position": {
+                      "$ref": "#\/$defs\/rect"
                     }
                   }
+                },
+                "foreground": {
+                  "$ref": "#\/$defs\/drawable"
                 },
                 "parameters": {
                   "type": "object",
@@ -374,8 +430,25 @@
                 "background": {
                   "$ref": "#\/$defs\/drawable"
                 },
-                "display-color": {
-                  "$ref": "#\/$defs\/brush"
+                "display": {
+                  "type": "object",
+                  "name": "theme.body.effect-section.flanger.display",
+                  "unevaluatedProperties": false,
+                  "patternProperties": {
+                    "^\\$.+$": true
+                  },
+                  "properties": {
+                    "extend": true,
+                    "display-color": {
+                      "$ref": "#\/$defs\/brush"
+                    },
+                    "position": {
+                      "$ref": "#\/$defs\/rect"
+                    },
+                    "stroke-weight": {
+                      "$ref": "#\/$defs\/value"
+                    }
+                  }
                 },
                 "foreground": {
                   "$ref": "#\/$defs\/drawable"
@@ -405,9 +478,6 @@
                       "$ref": "#\/$defs\/drawable"
                     }
                   }
-                },
-                "stroke-weight": {
-                  "$ref": "#\/$defs\/value"
                 }
               }
             },
@@ -446,8 +516,22 @@
                 "background": {
                   "$ref": "#\/$defs\/drawable"
                 },
-                "display-color": {
-                  "$ref": "#\/$defs\/color"
+                "display": {
+                  "type": "object",
+                  "name": "theme.body.effect-section.reverb.display",
+                  "unevaluatedProperties": false,
+                  "patternProperties": {
+                    "^\\$.+$": true
+                  },
+                  "properties": {
+                    "extend": true,
+                    "display-color": {
+                      "$ref": "#\/$defs\/color"
+                    },
+                    "position": {
+                      "$ref": "#\/$defs\/rect"
+                    }
+                  }
                 },
                 "foreground": {
                   "$ref": "#\/$defs\/drawable"
@@ -677,6 +761,9 @@
                       "$ref": "#\/$defs\/value"
                     }
                   }
+                },
+                "show-value-tooltip": {
+                  "$ref": "#\/$defs\/value"
                 },
                 "stretch": {
                   "type": "object",
@@ -922,6 +1009,9 @@
                         },
                         "fill": {
                           "$ref": "#\/$defs\/brush"
+                        },
+                        "graph-browser-location": {
+                          "$ref": "#\/$defs\/rect"
                         },
                         "grid": {
                           "type": "object",
@@ -1448,6 +1538,9 @@
                           }
                         }
                       }
+                    },
+                    "graph-browser-location": {
+                      "$ref": "#\/$defs\/rect"
                     },
                     "graph-curve-left": {
                       "type": "object",
@@ -2376,6 +2469,9 @@
                         }
                       }
                     },
+                    "graph-browser-location": {
+                      "$ref": "#\/$defs\/rect"
+                    },
                     "grid-x": {
                       "$ref": "#\/$defs\/drawable"
                     },
@@ -3073,10 +3169,16 @@
                 "background": {
                   "$ref": "#\/$defs\/drawable"
                 },
+                "classic-theme": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "clean-theme": {
+                  "$ref": "#\/$defs\/drawable"
+                },
                 "cpu-usage": {
                   "$ref": "#\/$defs\/drawable"
                 },
-                "default-theme": {
+                "custom-theme": {
                   "$ref": "#\/$defs\/drawable"
                 },
                 "export-quality": {
@@ -3092,6 +3194,9 @@
                   "$ref": "#\/$defs\/drawable"
                 },
                 "live-quality": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "open-default-theme": {
                   "$ref": "#\/$defs\/drawable"
                 },
                 "position": {
@@ -3192,6 +3297,9 @@
                 },
                 "tab-button": {
                   "$ref": "#\/$defs\/drawable"
+                },
+                "table-browser-location": {
+                  "$ref": "#\/$defs\/rect"
                 }
               }
             },
@@ -3255,6 +3363,9 @@
                 },
                 "tab-button": {
                   "$ref": "#\/$defs\/drawable"
+                },
+                "table-browser-location": {
+                  "$ref": "#\/$defs\/rect"
                 }
               }
             },
@@ -3659,6 +3770,9 @@
                     }
                   }
                 },
+                "position": {
+                  "$ref": "#\/$defs\/rect"
+                },
                 "tab-button": {
                   "$ref": "#\/$defs\/drawable"
                 },
@@ -3915,6 +4029,9 @@
                     }
                   }
                 },
+                "graph-browser-location": {
+                  "$ref": "#\/$defs\/rect"
+                },
                 "modulation-handle": {
                   "type": "object",
                   "name": "theme.body.modulation-section.lfo.modulation-handle",
@@ -3969,6 +4086,9 @@
                       "$ref": "#\/$defs\/drawable"
                     }
                   }
+                },
+                "position": {
+                  "$ref": "#\/$defs\/rect"
                 },
                 "tab-button": {
                   "$ref": "#\/$defs\/drawable"
@@ -5496,6 +5616,9 @@
         },
         "position": {
           "$ref": "#\/$defs\/rect"
+        },
+        "title-bar": {
+          "$ref": "#\/$defs\/drawable"
         }
       }
     },
@@ -5637,14 +5760,125 @@
             },
             "scrollbar": {
               "$ref": "#\/$defs\/drawable"
+            },
+            "user": {
+              "$ref": "#\/$defs\/drawable"
             }
           }
         },
         "foreground": {
           "$ref": "#\/$defs\/drawable"
         },
+        "graphs": {
+          "type": "object",
+          "name": "theme.browser-view.graphs",
+          "unevaluatedProperties": false,
+          "patternProperties": {
+            "^\\$.+$": true
+          },
+          "properties": {
+            "extend": true,
+            "column": {
+              "type": "object",
+              "name": "theme.browser-view.graphs.column",
+              "unevaluatedProperties": false,
+              "patternProperties": {
+                "^\\$.+$": true
+              },
+              "properties": {
+                "extend": true,
+                "author": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "favorite": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "name": {
+                  "$ref": "#\/$defs\/drawable"
+                }
+              }
+            },
+            "row": {
+              "type": "object",
+              "name": "theme.browser-view.graphs.row",
+              "unevaluatedProperties": false,
+              "patternProperties": {
+                "^\\$.+$": true
+              },
+              "properties": {
+                "extend": true,
+                "author": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "background": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "favorite": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "name": {
+                  "$ref": "#\/$defs\/drawable"
+                }
+              }
+            }
+          }
+        },
         "position": {
           "$ref": "#\/$defs\/rect"
+        },
+        "tables": {
+          "type": "object",
+          "name": "theme.browser-view.tables",
+          "unevaluatedProperties": false,
+          "patternProperties": {
+            "^\\$.+$": true
+          },
+          "properties": {
+            "extend": true,
+            "column": {
+              "type": "object",
+              "name": "theme.browser-view.tables.column",
+              "unevaluatedProperties": false,
+              "patternProperties": {
+                "^\\$.+$": true
+              },
+              "properties": {
+                "extend": true,
+                "author": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "favorite": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "name": {
+                  "$ref": "#\/$defs\/drawable"
+                }
+              }
+            },
+            "row": {
+              "type": "object",
+              "name": "theme.browser-view.tables.row",
+              "unevaluatedProperties": false,
+              "patternProperties": {
+                "^\\$.+$": true
+              },
+              "properties": {
+                "extend": true,
+                "author": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "background": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "favorite": {
+                  "$ref": "#\/$defs\/drawable"
+                },
+                "name": {
+                  "$ref": "#\/$defs\/drawable"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -5775,6 +6009,27 @@
         },
         "position": {
           "$ref": "#\/$defs\/rect"
+        },
+        "show-value-tooltip": {
+          "$ref": "#\/$defs\/value"
+        },
+        "tooltip": {
+          "type": "object",
+          "name": "theme.parameter-modulation-tooltip.tooltip",
+          "unevaluatedProperties": false,
+          "patternProperties": {
+            "^\\$.+$": true
+          },
+          "properties": {
+            "extend": true,
+            "background": {
+              "$ref": "#\/$defs\/drawable"
+            },
+            "font": true,
+            "text-color": {
+              "$ref": "#\/$defs\/brush"
+            }
+          }
         }
       }
     },
@@ -7204,6 +7459,12 @@
                   "type": "string"
                 },
                 "translate": {
+                  "$ref": "#\/$defs\/point"
+                },
+                "rotate": {
+                  "$ref": "#\/$defs\/point"
+                },
+                "scale": {
                   "$ref": "#\/$defs\/point"
                 },
                 "background-color": {

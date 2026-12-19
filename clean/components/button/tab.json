@@ -1,0 +1,50 @@
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rect: {
+      dimensions: [0, 0, "$width", "$height - 4"]
+      fill: {
+        transition: $transition
+        a: 0
+        value: $main-color-dark
+        hovering: {
+          value: $main-color-dark
+          a: 80
+        }
+        disabled-hovering: {
+          value: $disabled-dark
+          a: 80
+        }
+      }
+    }
+  }
+
+  underline: {
+    rect-fill: {
+      transition: $transition
+      value: $main-color-dark
+      disabled: $disabled-dark
+      selected: $main-color
+      selected-disabled: $disabled
+    }
+    rect-dimensions: [0, "$height - 6", "$width", 2]
+  }
+
+  name: {
+    extends: components/text-base.json
+    text: $tab-content
+    text-align: left
+    text-position: [6, -2]
+    text-color: {
+      transition: $transition
+      value: $dark-text-color
+      selected: $text-color
+      disabled: $disabled-text-color
+      disabled-selected: $dark-text-color
+    }
+  }
+}
+
+// ------------------------------------------------

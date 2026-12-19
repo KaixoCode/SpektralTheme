@@ -1,0 +1,260 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+show-value-tooltip: 0
+value-position: [0, "$height - 15"]
+value-align: top-center
+
+edit-value-popup: {
+  background: {
+    background-color: $section-background-color
+    rects: [{
+      dimensions: [0, 0, "$width", 15]
+      fill: $parameter-name-background
+    }]
+  }
+}
+
+// ------------------------------------------------
+
+layers: {
+  shadow: {
+    rects: [{
+      rect-border-radius: $border-radius
+      dimensions: [0, "0 - $knob-position + 2", "$handle-width + $handle-padding", "$handle-height + $handle-padding"]
+      align: center
+      fill: $knob-shadow-color
+    }]
+  }
+  
+  knob: {
+    translate: {
+      transition: $transition
+      value: [0, 0]
+      hovering: [0, -2]
+    }
+    
+    layers: {
+      knob: {
+        rects: [{
+          rect-border-radius: $border-radius
+          dimensions: [0, "0 - $knob-position", "$handle-width + $handle-padding", "$handle-height + $handle-padding"]
+          align: center
+          fill: $knob-color
+        }]
+      }
+
+      led-background: {
+        translate: ["$width / 2 - $knob-width / 2", "$height / 2 - $knob-height / 2 - $knob-position"]
+        rect-border-radius: $border-radius
+        rect-fill: {
+          transition: $transition
+          value: $main-color-dark
+          disabled: $disabled-dark
+        }
+        rects: [
+          [0, 0, "$knob-width", "$knob-thickness"]
+          [0, 0, "$knob-thickness", "$knob-height"]
+          ["$knob-width - $knob-thickness", 0, "$knob-thickness", "$knob-height"]
+          [0, "$knob-height - $knob-thickness", "$knob-width", "$knob-thickness"]
+        ]
+      }
+
+      led: {
+        translate: ["$width / 2 - $knob-width / 2", "$height / 2 - $knob-height / 2 - $knob-position"]
+        rect-fill: {
+          transition: $transition
+          value: $main-color
+          disabled: $disabled
+        }
+        rect-border-radius: $border-radius
+        $knob-border-radius: $border-radius
+
+        rects: [
+          # 1. Bottom-left: bottom center -> bottom-left
+          [
+            "$knob-width / 2 + $knob-border-radius - min(max($value * (2 * $knob-width + 2 * $knob-height), 0), $knob-width / 2 + $knob-border-radius)",
+            "$knob-height - $knob-thickness",
+            "min(max($value * (2 * $knob-width + 2 * $knob-height), 0), $knob-width / 2 + $knob-border-radius)",
+            "$knob-thickness"
+          ],
+
+          # 2. Left: bottom-left -> top-left
+          [
+            "0",
+            "$knob-height - min(max($value * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2, 0), $knob-height)",
+            "$knob-thickness",
+            "min(max($value * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2, 0), $knob-height)"
+          ],
+
+          # 3. Top: top-left -> top-right
+          [
+            "0",
+            "0",
+            "min(max($value * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height), 0), $knob-width)",
+            "$knob-thickness"
+          ],
+
+          # 4. Right: top-right -> bottom-right
+          [
+            "$knob-width - $knob-thickness",
+            "0",
+            "$knob-thickness",
+            "min(max($value * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width), 0), $knob-height)"
+          ],
+
+          # 5. Bottom-right: bottom-right -> bottom center
+          [
+            "$knob-width - min(max($value * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height), 0), $knob-width / 2)",
+            "$knob-height - $knob-thickness",
+            "min(max($value * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height), 0), $knob-width / 2)",
+            "$knob-thickness"
+          ]
+        ]
+      }
+
+      modulated-led-background: {
+        if: $modulations != 0
+        translate: {
+          value: ["$width / 2 - $knob-width / 2", "$height / 2 - $knob-height / 2 - $knob-position"]
+          pressed: [0, 10000]
+        }
+        rect-border-radius: $border-radius
+        rect-fill: {
+          transition: $transition
+          value: $modulation-color-dark
+          disabled: $disabled-dark
+        }
+        rects: [
+          [0, 0, "$knob-width", "$knob-thickness"]
+          [0, 0, "$knob-thickness", "$knob-height"]
+          ["$knob-width - $knob-thickness", 0, "$knob-thickness", "$knob-height"]
+          [0, "$knob-height - $knob-thickness", "$knob-width", "$knob-thickness"]
+        ]
+      }
+
+      modulated-led: {
+        if: $modulations != 0
+        translate: {
+          value: ["$width / 2 - $knob-width / 2", "$height / 2 - $knob-height / 2 - $knob-position"]
+          pressed: [0, 10000]
+        }
+        rect-fill: {
+          transition: $transition
+          value: $modulation-color
+          disabled: $disabled
+        }
+        rect-border-radius: $border-radius
+        $knob-border-radius: $border-radius
+
+        rects: [
+          # 1. Bottom-left: bottom center -> bottom-left
+          [
+            "$knob-width / 2 + $knob-border-radius - min(max($modulated-value * (2 * $knob-width + 2 * $knob-height), 0), $knob-width / 2 + $knob-border-radius)",
+            "$knob-height - $knob-thickness",
+            "min(max($modulated-value * (2 * $knob-width + 2 * $knob-height), 0), $knob-width / 2 + $knob-border-radius)",
+            "$knob-thickness"
+          ],
+
+          # 2. Left: bottom-left -> top-left
+          [
+            "0",
+            "$knob-height - min(max($modulated-value * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2, 0), $knob-height)",
+            "$knob-thickness",
+            "min(max($modulated-value * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2, 0), $knob-height)"
+          ],
+
+          # 3. Top: top-left -> top-right
+          [
+            "0",
+            "0",
+            "min(max($modulated-value * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height), 0), $knob-width)",
+            "$knob-thickness"
+          ],
+
+          # 4. Right: top-right -> bottom-right
+          [
+            "$knob-width - $knob-thickness",
+            "0",
+            "$knob-thickness",
+            "min(max($modulated-value * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width), 0), $knob-height)"
+          ],
+
+          # 5. Bottom-right: bottom-right -> bottom center
+          [
+            "$knob-width - min(max($modulated-value * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height), 0), $knob-width / 2)",
+            "$knob-height - $knob-thickness",
+            "min(max($modulated-value * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height), 0), $knob-width / 2)",
+            "$knob-thickness"
+          ]
+        ]
+      }
+
+      handle: {
+        translate: ["0 - $handle-width / 2", "0 - $knob-position - $handle-height / 2"]
+        rect-align: center
+        rect-fill: $knob-handle-color
+        rect-dimensions: [
+          "min(max($value * (2 * $handle-width + 2 * $handle-height) - ($handle-width / 2 + $handle-height), 0), $handle-width) - min(max($value * (2 * $handle-width + 2 * $handle-height) - ($handle-width / 2 + $handle-height + $handle-width + $handle-height), 0), $handle-width / 2) + min(max($handle-width / 2 - $value * (2 * $handle-width + 2 * $handle-height), 0), $handle-width / 2)",
+          "$handle-height - min(max($value * (2 * $handle-width + 2 * $handle-height) - $handle-width / 2, 0), $handle-height) + min(max($value * (2 * $handle-width + 2 * $handle-height) - ($handle-width / 2 + $handle-height + $handle-width), 0), $handle-height)"
+          4, 4
+        ]
+      }
+
+      modulating-light: {
+        if: $modulating != 0
+        translate: {
+          value: ["$width / 2 - $knob-width / 2", "$height / 2 - $knob-height / 2 - $knob-position"]
+        }
+        rect-fill: {
+          transition: $transition
+          value: $modulation-color
+          disabled: $disabled
+        }
+        
+        $bar-length: 2
+        $bar-thickness: 8
+        
+        rects: [
+          [
+            "min(max($knob-width / 2 - $modulating-begin * (2 * $knob-width + 2 * $knob-height), 0), $knob-width / 2) + min(max($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height), 0), $knob-width) - min(max($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height), 0), $knob-width / 2) - ($bar-thickness + ($bar-length - $bar-thickness) * clamp(1 - clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2 + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1) - clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width) + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1), 0, 1)) / 2",
+            "$knob-height - min(max($modulating-begin * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2, 0), $knob-height) + min(max($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width), 0), $knob-height) - ($bar-length - ($bar-length - $bar-thickness) * clamp(1 - clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2 + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1) - clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width) + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1), 0, 1)) / 2",
+            "$bar-thickness + ($bar-length - $bar-thickness) * clamp(1 - clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2 + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1) - clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width) + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1), 0, 1)",
+            "$bar-length - ($bar-length - $bar-thickness) * clamp(1 - clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2 + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1) - clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width) + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-begin * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1), 0, 1)"
+          ]
+          [
+            "min(max($knob-width / 2 - $modulating-end * (2 * $knob-width + 2 * $knob-height), 0), $knob-width / 2) + min(max($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height), 0), $knob-width) - min(max($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height), 0), $knob-width / 2) - ($bar-thickness + ($bar-length - $bar-thickness) * clamp(1 - clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2 + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1) - clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width) + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1), 0, 1)) / 2",
+            "$knob-height - min(max($modulating-end * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2, 0), $knob-height) + min(max($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width), 0), $knob-height) - ($bar-length - ($bar-length - $bar-thickness) * clamp(1 - clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2 + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1) - clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width) + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1), 0, 1)) / 2",
+            "$bar-thickness + ($bar-length - $bar-thickness) * clamp(1 - clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2 + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1) - clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width) + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1), 0, 1)",
+            "$bar-length - ($bar-length - $bar-thickness) * clamp(1 - clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - $knob-width / 2 + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1) - clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width) + $bar-thickness / 2) / $bar-thickness, 0, 1) + clamp(($modulating-end * (2 * $knob-width + 2 * $knob-height) - ($knob-width / 2 + $knob-height + $knob-width + $knob-height) + $bar-thickness / 2) / $bar-thickness, 0, 1), 0, 1)"
+          ]
+        ]
+      }
+    }
+  }
+
+  name: {
+    extends: components/text-base.json
+    text: $name
+    pressed: {
+      text: $value
+    }
+
+    text-align: bottom-center
+    text-position: [0, -1]
+
+    rects: [{
+      rect-border-radius: $border-radius
+      dimensions: [0, "$height - 16", "$width", 16]
+      fill: $parameter-name-background
+    }]
+  }
+  
+  overlay: components/modulation-overlay.json
+}
+
+// ------------------------------------------------

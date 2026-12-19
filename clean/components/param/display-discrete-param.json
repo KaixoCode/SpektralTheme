@@ -1,0 +1,36 @@
+
+// ------------------------------------------------
+
+extends: components/param/param.json
+
+// ------------------------------------------------
+
+layers: {
+  background: {
+    rects: [{
+      fill: $display-discrete-param-background-color
+      dimensions: [0, 0, "$width", "$height - 14"]
+      border-radius: $border-radius
+    }, {
+      fill: $display-discrete-parameter-name-background
+      dimensions: [0, "$height - 18", "$width", 18]
+      border-radius: $border-radius
+    }]
+  }
+  
+  title: {
+    extends: components/text-base.json
+    text-align: bottom-center
+    text-position: [0, -2]
+    text: $name
+  }
+
+  name: {
+    extends: components/text-base.json
+    text-align: center
+    text-position: [0, -8]
+    text: $value
+  }
+}
+
+// ------------------------------------------------

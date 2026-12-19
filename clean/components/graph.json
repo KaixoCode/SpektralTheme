@@ -1,0 +1,248 @@
+
+// ------------------------------------------------
+
+background: {}
+foreground: {}
+
+// ------------------------------------------------
+
+main-point: components/point.json
+curve-point: components/curve-point.json
+
+// ------------------------------------------------
+
+edit-value: {
+  extends: components/text-area.json
+  background: {
+    rect-stroke: $tooltip-border-color
+    rect-stroke-weight: 2
+    rect-dimensions: [0, 0, "$width", "$height"]
+    rect-fill: $tooltip-background-color
+  }
+}
+
+grid: {
+  stroke-weight: 2
+  color: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors:[{
+      value: $grid-color
+      a: 1
+    },{
+      position: 0.7
+      value: $grid-color
+    }]
+  }
+}
+
+phase: {
+  stroke-weight: 2
+  color: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      a: 0
+    }, {
+      value: $main-color
+      a: {
+        value: 255
+        disabled: 128
+      }
+    }]
+  }
+}
+
+line: {
+  stroke-weight: 2
+  stroke: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      a: {
+        value: 200
+        disabled: 100
+      }
+    }, {
+      value: $main-color
+      a: {
+        value: 255
+        disabled: 128
+      }
+    }]
+  }
+  fill: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $main-color
+      a: {
+        value: 44
+        disabled: 16
+      }
+    }, {
+      value: $main-color
+      a: {
+        value: 32
+        disabled: 12
+      }
+    }]
+  }
+}
+
+select: {
+  stroke-weight: 1
+  stroke: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      transition: $transition
+      value: $modulation-color
+      a: 255
+    }, {
+      transition: $transition
+      value: $modulation-color
+      a: 200
+    }]
+  }
+  fill: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      transition: $transition
+      value: $modulation-color
+      a: 32
+    }, {
+      transition: $transition
+      value: $modulation-color
+      a: 44
+    }]
+  }
+}
+
+stretch: {
+  remap-stroke-weight: 1
+  remap-stroke: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      transition: $transition
+      value: $modulation-color
+      a: 140
+    }, {
+      transition: $transition
+      value: $modulation-color
+      a: 100
+    }]
+  }
+
+  remap-fill: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors: [{
+      value: $modulation-color
+      a: 25
+    }, {
+      value: $modulation-color
+      a: 40
+    }]
+  }
+
+  fill: [0, 0]
+  stroke-weight: 0
+
+  $stretch-icon: {
+    rect: {
+      align: center
+      stroke: {
+        transition: $transition
+        value: $modulation-color
+        a: {
+          value: 255
+          hovering: 255
+        }
+      }
+      stroke-weight: {
+        transition: $transition
+        value: 2
+        hovering: 8
+      }
+      size: {
+        transition: $transition
+        value: [6, 6]
+        hovering: [10, 10]
+      }
+    }
+
+    layers: {
+      center: {
+        rect: {
+          align: center
+          fill: $modulation-color
+          size: {
+            value: [0, 0]
+            hovering: [2, 2]
+          }
+        }
+      }
+    }
+  }
+
+  top: $stretch-icon
+  top-left: $stretch-icon
+  top-right: $stretch-icon
+  bottom: $stretch-icon
+  bottom-left: $stretch-icon
+  bottom-right: $stretch-icon
+  left: $stretch-icon
+  right: $stretch-icon
+}
+
+context-menu: {
+  divider: components/context-menu/divider.json
+  vertical-divider: components/context-menu/vertical-divider.json
+  add-point: {
+    $offset: 0
+    extends: components/context-menu/small-button-icon.json
+  }
+  delete-point: components/context-menu/button.json
+  curve-type: components/context-menu/radio-button.json
+  enter-value: components/context-menu/button.json
+  enter-x: components/context-menu/button.json
+  enter-y: components/context-menu/button.json
+  undo: {
+    $offset: 110
+    extends: components/context-menu/small-button-icon.json
+  }
+  redo: {
+    $offset: 132
+    extends: components/context-menu/small-button-icon.json
+  }
+  flip-horizontal: components/context-menu/button.json
+  flip-vertical: components/context-menu/button.json
+  delete-points: {
+    $offset: 88
+    extends: components/context-menu/small-button-icon.json
+  }
+  copy-points: {
+    $offset: 22
+    extends: components/context-menu/small-button-icon.json
+  }
+  paste-points: {
+    $offset: 44
+    extends: components/context-menu/small-button-icon.json
+  }
+  duplicate-points: {
+    $offset: 66
+    extends: components/context-menu/small-button-icon.json
+  }
+  reset-graph: components/context-menu/button.json
+  copy-graph: components/context-menu/button.json
+  paste-graph: components/context-menu/button.json
+  import-graph: components/context-menu/button.json
+  export-graph: components/context-menu/button.json
+}
+
+// ------------------------------------------------

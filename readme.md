@@ -1439,7 +1439,7 @@ Many components additionally contain a `position` rectangle, this can change the
 - `modulation-dragable`, `vumeter` → [Drawable](#drawable)
 - `parameter-value-tooltip` → [Text Area](#text-area)
 - **`body/`**
-  - `background`, `decoration`, `new-version` → [Drawable](#drawable)
+  - `background`, `decoration`, `new-version`, `title-bar` → [Drawable](#drawable)
   - `description` → [Text Area](#text-area)
   - **`animations/`**
     - `flask1`, `flask2`, `flask3`, `link1`, `link2`, `link3`, `link4`, `link5` → [Drawable](#drawable)
@@ -1447,31 +1447,34 @@ Many components additionally contain a `position` rectangle, this can change the
     - `background`, `foreground`, `tab-button` → [Drawable](#drawable)
     - **`chorus/`**
       - `background`, `foreground` → [Drawable](#drawable)
-      - `display-color` → [Brush](#brush)
+      - **`display/`**
+        - `display-color` → [Brush](#brush)
       - **`parameters/`**
         - `depth`, `feedback`, `mix`, `rate`, `voices` → [Drawable](#drawable)
     - **`compressor/`**
       - `background`, `foreground` → [Drawable](#drawable)
-      - `display-color` → [Brush](#brush)
+      - **`display/`**
+        - `display-color` → [Brush](#brush)
       - **`parameters/`**
         - `attack`, `mix`, `ratio`, `release`, `threshold` → [Drawable](#drawable)
     - **`delay/`**
-      - `background`, `foreground` → [Drawable](#drawable)
-      - `display-color` → [Brush](#brush)
+      - `background`, `display`, `foreground` → [Drawable](#drawable)
       - **`parameters/`**
         - `color`, `feedback`, `mix`, `ping-pong`, `time` → [Drawable](#drawable)
     - **`distortion/`**
       - `background`, `foreground` → [Drawable](#drawable)
-      - **`graph/`**
-        - `fill`, `grid`, `stroke` → [Brush](#brush)
-        - `stroke-weight` → [Value](#value)
+      - **`display/`**
+        - **`graph/`**
+          - `fill`, `grid`, `stroke` → [Brush](#brush)
+          - `stroke-weight` → [Value](#value)
       - **`parameters/`**
         - `bias`, `color`, `drive`, `mix`, `type` → [Drawable](#drawable)
     - **`filter/`**
       - `background`, `foreground` → [Drawable](#drawable)
-      - **`graph/`**
-        - `fill`, `stroke` → [Brush](#brush)
-        - `stroke-weight` → [Value](#value)
+      - **`display/`**
+        - **`graph/`**
+          - `fill`, `stroke` → [Brush](#brush)
+          - `stroke-weight` → [Value](#value)
       - **`parameters/`**
         - `frequency`, `gain`, `mix`, `resonance`, `type` → [Drawable](#drawable)
       - **`spectrum/`**
@@ -1479,15 +1482,17 @@ Many components additionally contain a `position` rectangle, this can change the
         - `stroke-weight` → [Value](#value)
     - **`flanger/`**
       - `background`, `foreground` → [Drawable](#drawable)
-      - `display-color` → [Brush](#brush)
-      - `stroke-weight` → [Value](#value)
+      - **`display/`**
+        - `display-color` → [Brush](#brush)
+        - `stroke-weight` → [Value](#value)
       - **`parameters/`**
         - `depth`, `feedback`, `invert-phase`, `mix`, `rate` → [Drawable](#drawable)
     - **`parameters/`**
       - `effect`, `enable` → [Drawable](#drawable)
     - **`reverb/`**
       - `background`, `foreground` → [Drawable](#drawable)
-      - `display-color` → [Color](#color)
+      - **`display/`**
+        - `display-color` → [Color](#color)
       - **`parameters/`**
         - `color`, `freeze`, `mix`, `size`, `time` → [Drawable](#drawable)
   - **`filter-section/`**
@@ -1495,6 +1500,7 @@ Many components additionally contain a `position` rectangle, this can change the
     - **`graph/`**
       - `background`, `curve-point`, `foreground`, `main-point` → [Drawable](#drawable)
       - `edit-value`, `edit-value-popup` → [Text Area](#text-area)
+      - `show-value-tooltip` → [Value](#value)
       - **`context-menu/`**
         - `add-point`, `copy-graph`, `copy-points`, `curve-type`, `delete-point`, `delete-points`, `divider`, `duplicate-points`, `enter-value`, `enter-x`, `enter-y`, `export-graph`, `flip-horizontal`, `flip-vertical`, `import-graph`, `paste-graph`, `paste-points`, `redo`, `reset-graph`, `undo`, `vertical-divider` → [Drawable](#drawable)
       - **`grid/`**
@@ -1532,9 +1538,11 @@ Many components additionally contain a `position` rectangle, this can change the
       - `add-button`, `background`, `chain-tabs`, `chain-type-tabs`, `delete-button`, `foreground`, `param-chain-tabs`, `param-output`, `parameter`, `tab-button`, `table-chain-tabs`, `table-input` → [Drawable](#drawable)
       - **`graph/`**
         - `cepstral-window-tab`, `data-type`, `deterministic`, `graph-morph`, `grid-x`, `grid-y`, `logarithmic`, `stereo`, `sync`, `type`, `wrap` → [Drawable](#drawable)
+        - `graph-browser-location`, `position` → [Rect](#rect)
         - **`bar-graph/`**
           - `edit-value` → [Text Area](#text-area)
           - `fill`, `stroke` → [Brush](#brush)
+          - `graph-browser-location`, `position` → [Rect](#rect)
           - `stroke-weight` → [Value](#value)
           - **`grid/`**
             - `color` → [Brush](#brush)
@@ -1643,6 +1651,7 @@ Many components additionally contain a `position` rectangle, this can change the
       - `background`, `foreground`, `modulation`, `parameter`, `scrollbar`, `tab-button` → [Drawable](#drawable)
       - **`meta-data/`**
         - `background`, `bipolar`, `foreground`, `grid-x`, `grid-y`, `multiply` → [Drawable](#drawable)
+        - `graph-browser-location`, `position` → [Rect](#rect)
         - `name` → [Text Area](#text-area)
         - **`graph/`**
           - `background`, `curve-point`, `foreground`, `main-point` → [Drawable](#drawable)
@@ -1673,7 +1682,6 @@ Many components additionally contain a `position` rectangle, this can change the
       - **`sources/`**
         - `aftertouch`, `envelope1`, `envelope2`, `envelope3`, `envelope4`, `envelope5`, `lfo1`, `lfo2`, `lfo3`, `lfo4`, `lfo5`, `macro1`, `macro2`, `macro3`, `macro4`, `mod-wheel`, `mpe-pitch`, `mpe-pressure`, `mpe-timbre`, `note`, `pitch-bend`, `random`, `random-discrete`, `spectral1`, `spectral2`, `spectral3`, `spectral4`, `spectral5`, `velocity` → [Drawable](#drawable)
     - **`matrix-tab-button/`**
-      - `position` → [Rect](#rect)
     - **`presets-tab/`**
       - `background`, `foreground` → [Drawable](#drawable)
       - **`preset-bank/`**
@@ -1698,7 +1706,6 @@ Many components additionally contain a `position` rectangle, this can change the
           - **`message/`**
             - `line1`, `line2` → [Text Area](#text-area)
     - **`presets-tab-button/`**
-      - `position` → [Rect](#rect)
     - **`routing-tab/`**
       - `background` → [Drawable](#drawable)
       - **`combiner/`**
@@ -1722,13 +1729,12 @@ Many components additionally contain a `position` rectangle, this can change the
       - **`table/`**
         - `button` → [Drawable](#drawable)
     - **`routing-tab-button/`**
-      - `position` → [Rect](#rect)
     - **`settings-tab/`**
-      - `active-voices`, `auto-bipolar`, `background`, `cpu-usage`, `default-theme`, `export-quality`, `foreground`, `graph-folder`, `gui-usage`, `live-quality`, `preset-folder`, `reload-theme`, `sample-rate`, `show-piano`, `spekpal`, `synth-version`, `table-folder`, `theme`, `threading`, `touch-mode`, `ui-animations`, `ui-decorations`, `ui-displays`, `zoom` → [Drawable](#drawable)
+      - `active-voices`, `auto-bipolar`, `background`, `classic-theme`, `clean-theme`, `cpu-usage`, `custom-theme`, `export-quality`, `foreground`, `graph-folder`, `gui-usage`, `live-quality`, `open-default-theme`, `preset-folder`, `reload-theme`, `sample-rate`, `show-piano`, `spekpal`, `synth-version`, `table-folder`, `theme`, `threading`, `touch-mode`, `ui-animations`, `ui-decorations`, `ui-displays`, `zoom` → [Drawable](#drawable)
     - **`settings-tab-button/`**
-      - `position` → [Rect](#rect)
     - **`spectral-display/`**
       - `fill` → [Color](#color)
+      - `position`, `table-browser-location` → [Rect](#rect)
       - `tab-button` → [Drawable](#drawable)
       - **`scrollbar/`**
         - `background`, `handle` → [Drawable](#drawable)
@@ -1736,6 +1742,7 @@ Many components additionally contain a `position` rectangle, this can change the
       - `background`, `fill` → [Color](#color)
     - **`spectral-table/`**
       - `tab-button` → [Drawable](#drawable)
+      - `table-browser-location` → [Rect](#rect)
       - **`parameters/`**
         - `position`, `record`, `record-overlap`, `record-stereo`, `record-type` → [Drawable](#drawable)
   - **`midi-section/`**
@@ -1770,11 +1777,11 @@ Many components additionally contain a `position` rectangle, this can change the
           - `fill`, `remap-fill`, `remap-stroke`, `stroke` → [Brush](#brush)
           - `remap-stroke-weight`, `stroke-weight` → [Value](#value)
       - **`modulation-handle/`**
-        - `position` → [Rect](#rect)
       - **`parameters/`**
         - `attack`, `attack-curve`, `attack-level`, `decay`, `decay-curve`, `decay-level`, `delay`, `release`, `release-curve`, `sustain` → [Drawable](#drawable)
     - **`lfo/`**
       - `background`, `foreground`, `tab-button` → [Drawable](#drawable)
+      - `graph-browser-location`, `position` → [Rect](#rect)
       - **`graph/`**
         - `background`, `curve-point`, `foreground`, `main-point` → [Drawable](#drawable)
         - `edit-value` → [Text Area](#text-area)
@@ -1797,7 +1804,6 @@ Many components additionally contain a `position` rectangle, this can change the
           - `fill`, `remap-fill`, `remap-stroke`, `stroke` → [Brush](#brush)
           - `remap-stroke-weight`, `stroke-weight` → [Value](#value)
       - **`modulation-handle/`**
-        - `position` → [Rect](#rect)
       - **`parameters/`**
         - `grid-x`, `grid-y`, `mix`, `mode`, `phase`, `smooth`, `sync`, `tempo`, `time`, `transpose` → [Drawable](#drawable)
   - **`oscillator-section/`**
@@ -1942,7 +1948,17 @@ Many components additionally contain a `position` rectangle, this can change the
     - **`rows/`**
       - `background` → [Drawable](#drawable)
   - **`filters/`**
-    - `add-folder`, `all`, `background`, `factory`, `favorite`, `folder`, `scrollbar` → [Drawable](#drawable)
+    - `add-folder`, `all`, `background`, `factory`, `favorite`, `folder`, `scrollbar`, `user` → [Drawable](#drawable)
+  - **`graphs/`**
+    - **`column/`**
+      - `author`, `favorite`, `name` → [Drawable](#drawable)
+    - **`row/`**
+      - `author`, `background`, `favorite`, `name` → [Drawable](#drawable)
+  - **`tables/`**
+    - **`column/`**
+      - `author`, `favorite`, `name` → [Drawable](#drawable)
+    - **`row/`**
+      - `author`, `background`, `favorite`, `name` → [Drawable](#drawable)
 - **`context-menu/`**
   - `background`, `button`, `divider`, `knob`, `radio-button`, `small-button`, `title`, `vertical-divider` → [Drawable](#drawable)
 - **`import-file/`**
@@ -1954,6 +1970,10 @@ Many components additionally contain a `position` rectangle, this can change the
 - **`parameter-modulation-tooltip/`**
   - `background` → [Drawable](#drawable)
   - `edit-value-popup` → [Text Area](#text-area)
+  - `show-value-tooltip` → [Value](#value)
+  - **`tooltip/`**
+    - `background` → [Drawable](#drawable)
+    - `text-color` → [Brush](#brush)
 - **`piano/`**
   - `black-key`, `white-key` → [Drawable](#drawable)
 - **`save-to-library-view/`**
@@ -1970,4 +1990,3 @@ Many components additionally contain a `position` rectangle, this can change the
     - `front`, `holding-left`, `holding-right`, `left`, `right` → [Drawable](#drawable)
     - **`animation/`**
       - `blink`, `light`, `power`, `wave` → [Drawable](#drawable)
-

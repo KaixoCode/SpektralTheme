@@ -1,0 +1,104 @@
+
+// ------------------------------------------------
+
+position: [0, 28, "$width", "$height - 64"]
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    fill: $display-color
+    dimensions: [16, 36, 328, 80]
+  }, {
+    fill: $display-discrete-param-background-color
+    dimensions: [24, 44, 136, 64]
+  }]
+}
+
+foreground: {
+  rect-fill: $section-background-color
+  rect-dimensions: [8, 304, 344, 4]
+}
+
+// ------------------------------------------------
+
+modulation-handle: {
+  position: ["8 + $i * 70", "$height - 36", 64, 36]
+}
+
+tab-button: components/button/lfo-tab.json
+
+// ------------------------------------------------
+
+graph-browser-location: [448, 264, 512, 400]
+
+// ------------------------------------------------
+
+graph: {
+  position: [8, 116, "$width - 16", "$height - 116"]
+  extends: components/graph.json
+}
+
+// ------------------------------------------------
+
+parameters: {
+  grid-x: {
+    position: [284, 16]
+    extends: components/param/grid-x.json
+  }
+
+  grid-y: {
+    position: [284, 56]
+    extends: components/param/grid-y.json
+  }
+  
+  time: {
+    position: [92, 16]
+    extends: components/param/display-value.json
+  }
+
+  tempo: {
+    position: [92, 16]
+    extends: components/param/display-value.json
+  }
+
+  transpose: {
+    position: [92, 16]
+    extends: components/param/lfo-transpose.json
+  }
+
+  smooth: {
+    position: [164, 16]
+    extends: components/param/display-value.json
+  }
+
+  mix: {
+    position: [228, 16]
+    extends: components/param/display-value.json
+  }
+
+  phase: {
+    position: [8, 96]
+    extends: components/param/lfo-phase.json
+  }
+
+  sync: {
+    position: [24, 16, 64, 24]
+    extends: [
+      components/param/param.json
+      components/text-base.json
+    ]
+    text: ["Seconds", "Tempo", "Key Trk"]
+    text-color: $text-color
+    text-align: center
+    text-position: [0, 3]
+  }
+
+  mode: {
+    position: [24, 40, 64, 40]
+    extends: components/param/display-discrete-param.json
+  }
+}
+
+// ------------------------------------------------

@@ -1,0 +1,226 @@
+
+// ------------------------------------------------
+
+extends: components/param/display-value.json
+
+// ------------------------------------------------
+
+$noteButton: {
+  layers: {
+    led-background: {
+      rect-align: center
+      rect-dimensions: [0, 0, 8, 8]
+      rect-fill: {
+        transition: $transition
+        value: $main-color-dark
+        disabled: $disabled-dark
+      }
+    }
+
+    led: {
+      rect-align: center
+      rect-dimensions: [0, 0, 8, 8]
+      rect-fill: {
+        transition: $transition
+        value: $main-color
+        a: $value * 255
+        disabled: {
+          value: $disabled
+          a: $value * 255
+        }
+      }
+    }
+  }
+}
+
+// ------------------------------------------------
+
+scale: {
+  layers: {
+    name: {
+      extends: components/text-base.json
+      text: $short-name
+      text-position: [0, 16]
+      text-align: top-center
+    }
+
+    keyboard-bg: {
+      rect-border-radius: $border-radius
+      rect-dimensions: [8, 32, 48, 20]
+      rect-fill: $display-dark-color
+    }
+
+    midi: {
+      if: $modulated-midi == 1
+      extends: components/text-base.json
+      text: Midi
+      text-position: [0, 36]
+      text-align: top-center
+      text-color: $dark-text-color
+    }
+
+    led-bg: {
+      if: $modulated-midi == 0 && $midi == 0
+      translate: [12, 36]
+      rect-fill: $main-color-dark
+      rects: [
+        [0, 6, 4, 4]
+        [3, 0, 4, 4]
+        [6, 6, 4, 4]
+        [9, 0, 4, 4]
+        [12, 6, 4, 4]
+        [18, 6, 4, 4]
+        [21, 0, 4, 4]
+        [24, 6, 4, 4]
+        [27, 0, 4, 4]
+        [30, 6, 4, 4]
+        [33, 0, 4, 4]
+        [36, 6, 4, 4]
+      ]
+    }
+
+    led: {
+      if: $modulated-midi == 0 && $midi == 0
+      translate: [12, 36]
+      rect-fill: {
+        transition: $transition
+        value: $main-color
+        a: 255
+      }
+      rects: [{
+        dimensions: [0, 6, 4, 4]
+        fill: { a: "$c * 255" }
+      }, {
+        dimensions: [3, 0, 4, 4]
+        fill: { a: "$cs * 255" }
+      }, {
+        dimensions: [6, 6, 4, 4]
+        fill: { a: "$d * 255" }
+      }, {
+        dimensions: [9, 0, 4, 4]
+        fill: { a: "$ds * 255" }
+      }, {
+        dimensions: [12, 6, 4, 4]
+        fill: { a: "$e * 255" }
+      }, {
+        dimensions: [18, 6, 4, 4]
+        fill: { a: "$f * 255" }
+      }, {
+        dimensions: [21, 0, 4, 4]
+        fill: { a: "$fs * 255" }
+      }, {
+        dimensions: [24, 6, 4, 4]
+        fill: { a: "$g * 255" }
+      }, {
+        dimensions: [27, 0, 4, 4]
+        fill: { a: "$gs * 255" }
+      }, {
+        dimensions: [30, 6, 4, 4]
+        fill: { a: "$a * 255" }
+      }, {
+        dimensions: [33, 0, 4, 4]
+        fill: { a: "$as * 255" }
+      }, {
+        dimensions: [36, 6, 4, 4]
+        fill: { a: "$b * 255" }
+      }]
+    }
+
+    modulation-led-bg: {
+      if: $modulated-midi == 0 && $modulations != 0
+      translate: [12, 36]
+      rect-fill: $modulation-color-dark
+      rects: [
+        [0, 6, 4, 4]
+        [3, 0, 4, 4]
+        [6, 6, 4, 4]
+        [9, 0, 4, 4]
+        [12, 6, 4, 4]
+        [18, 6, 4, 4]
+        [21, 0, 4, 4]
+        [24, 6, 4, 4]
+        [27, 0, 4, 4]
+        [30, 6, 4, 4]
+        [33, 0, 4, 4]
+        [36, 6, 4, 4]
+      ]
+    }
+
+    modulation-led: {
+      if: $modulated-midi == 0 && $modulations != 0
+      translate: [12, 36]
+      rect-fill: {
+        transition: $transition
+        value: $modulation-color
+        a: 255
+      }
+      rects: [{
+        dimensions: [0, 6, 4, 4]
+        fill: { a: "$modulated-c * 255" }
+      }, {
+        dimensions: [3, 0, 4, 4]
+        fill: { a: "$modulated-cs * 255" }
+      }, {
+        dimensions: [6, 6, 4, 4]
+        fill: { a: "$modulated-d * 255" }
+      }, {
+        dimensions: [9, 0, 4, 4]
+        fill: { a: "$modulated-ds * 255" }
+      }, {
+        dimensions: [12, 6, 4, 4]
+        fill: { a: "$modulated-e * 255" }
+      }, {
+        dimensions: [18, 6, 4, 4]
+        fill: { a: "$modulated-f * 255" }
+      }, {
+        dimensions: [21, 0, 4, 4]
+        fill: { a: "$modulated-fs * 255" }
+      }, {
+        dimensions: [24, 6, 4, 4]
+        fill: { a: "$modulated-g * 255" }
+      }, {
+        dimensions: [27, 0, 4, 4]
+        fill: { a: "$modulated-gs * 255" }
+      }, {
+        dimensions: [30, 6, 4, 4]
+        fill: { a: "$modulated-a * 255" }
+      }, {
+        dimensions: [33, 0, 4, 4]
+        fill: { a: "$modulated-as * 255" }
+      }, {
+        dimensions: [36, 6, 4, 4]
+        fill: { a: "$modulated-b * 255" }
+      }]
+    }
+
+    overlay: components/modulation-overlay.json
+  }
+}
+
+// ------------------------------------------------
+
+context-menu: {
+  extends: components/tooltip.json
+  c: $noteButton
+  c#: $noteButton
+  d: $noteButton
+  d#: $noteButton
+  e: $noteButton
+  f: $noteButton
+  f#: $noteButton
+  g: $noteButton
+  g#: $noteButton
+  a: $noteButton
+  a#: $noteButton
+  b: $noteButton
+  midi: {
+    translate: [20, 4]
+    $toggle-name: "Midi"
+    extends: components/param/toggle/display.json
+  }
+  
+  // ------------------------------------------------
+
+}
+
+// ------------------------------------------------

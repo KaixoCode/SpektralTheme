@@ -1,0 +1,70 @@
+
+// ------------------------------------------------
+
+extends: components/graph.json
+
+// ------------------------------------------------
+
+graph-browser-location: [590, 124, 512, 400]
+
+// ------------------------------------------------
+
+$grid-color: [255, 15]
+
+grid: {
+  stroke-weight: 2
+  color: {
+    start: [0, 0]
+    end: [0, "$height"]
+    colors:[{
+      value: [255]
+      a: 0
+    },{
+      value: [255]
+      a: {
+        value: 20
+        disabled: 0
+      }
+    }]
+  }
+}
+
+fill: {
+  start: [0, 0]
+  end: [0, "$height"]
+  colors: [{
+    value: $main-color
+    a: {
+      value: 32
+      disabled: 0
+    }
+  }, {
+    value: $main-color
+    a: {
+      value: 24
+      disabled: 0
+    }
+  }]
+}
+
+stroke-weight: 2
+
+stroke: {
+  start: [0, 0]
+  end: [0, "$height"]
+  colors: [{
+    value: $main-color
+    a: {
+      value: 200
+      disabled: 0
+    }
+  }, {
+    value: $main-color
+    a: {
+      value: 255
+      disabled: 0
+    }
+  }]
+}
+
+// ------------------------------------------------

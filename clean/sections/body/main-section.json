@@ -1,0 +1,65 @@
+
+// ------------------------------------------------
+
+position: [0, 0, 548, 748]
+
+// ------------------------------------------------
+
+background: {
+  rect-border-radius: $border-radius
+  rects: [{
+    dimensions: [4, 60, 540, 540]
+    fill: $section-background-color
+  }, {
+    dimensions: [4, 40, 24, 24]
+    fill: $section-background-color
+  }, {
+    dimensions: [10, 46, 12, 2]
+    fill: $section-pattern-color
+  }, {
+    dimensions: [10, 50, 12, 2]
+    fill: $section-pattern-color
+  }, {
+    dimensions: [10, 54, 12, 2]
+    fill: $section-pattern-color
+  }, {
+    dimensions: [4, 596, 96, 148]
+    fill: $section-background-color
+  }, {
+    dimensions: [12, 600, 80, 64]
+    fill: $display-color
+  }]
+}
+foreground: {}
+
+// ------------------------------------------------
+
+tab-button: components/button/main.json
+
+alterant-tab-button: { position: [4, 0, 108, 40] }
+matrix-tab-button: { position: [112, 0, 108, 40] }
+routing-tab-button: { position: [220, 0, 108, 40] }
+presets-tab-button: { position: [328, 0, 108, 40] }
+settings-tab-button: { position: [436, 0, 108, 40] }
+
+// ------------------------------------------------
+
+spectral-table: sections/body/main-section/spectral-table.json
+alterant-tab: sections/body/main-section/alterant-tab.json
+routing-tab: sections/body/main-section/routing-tab.json
+matrix-tab: sections/body/main-section/matrix-tab.json
+presets-tab: sections/body/main-section/presets-tab.json
+settings-tab: sections/body/main-section/settings-tab.json
+edit-table-tab: sections/body/main-section/edit-table-tab.json
+
+// ------------------------------------------------
+
+spectral-display: sections/body/main-section/spectral-display.json
+spectral-position: sections/body/main-section/spectral-position.json
+spectral-indicator: {
+  position: [528, 68, 8, 512]
+  background: $main-color-dark
+  fill: $main-color
+}
+
+// ------------------------------------------------
