@@ -79,7 +79,6 @@ parameters: {
 
   glide: {
     position: [156, 44, 64, 64]
-    value-position: [0, 14]
     extends: components/param/display-value.json
   }
 

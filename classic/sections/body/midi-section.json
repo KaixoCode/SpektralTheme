@@ -50,7 +50,7 @@ parameters: {
   }
 
   glide: {
-    value-position: [0, 14]
+    value-position: [0, 23]
     extends: components/param/display-value-text.json
   }
 
