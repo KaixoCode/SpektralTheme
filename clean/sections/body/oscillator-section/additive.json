@@ -45,6 +45,7 @@ parameters: {
 
   frequency-link: {
     position: [32, 232, 64, 64]
+    $short-name: Amount
     extends: components/param/display-value-bi.json
   }
 
