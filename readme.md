@@ -47,7 +47,8 @@ When modifying an existing theme:
 2. **Identify the element type used there.** Determine whether the value is a [Color](#color), [Brush](#brush), [Font](#font), [Drawable](#drawable), or another documented type.
 3. **Look up its fields and accepted data shapes.** The relevant section explains what each property means and which forms are supported.
 4. **Trace nested or referenced elements.** A drawable may contain layers, shapes, images, text, or other drawables. Follow the links in this reference to understand each part.
-6. **Test the result in Spektral.** After making a change, reload the theme in Spektral to check that it worked.
+6. **Test the result in Spektral.** Open the theme in Spektral by going to the settings tab, and locating the "Theme" section. Clicking on "Theme" will open a file browser, choose the main `theme.json` file. After making a change, click 'Reload Theme'.
+7. **Compile the theme to a single file.** You can compile the entire folder of files into a single json file using this utility: https://kaixo.store/compile-theme
 
 ## **Shared conventions**
 
