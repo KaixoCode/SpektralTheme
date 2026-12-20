@@ -15,8 +15,8 @@ table-browser-location: [540, 124, 512, 400]
 
 parameters: {
   position: {
-    position: [12, 672, 80, 64]
-    $knob-position: 12
+    position: [12, 664, 80, 72]
+    $knob-position: 8
     $knob-width: 32
     $knob-height: 32
     $handle-padding: 28
